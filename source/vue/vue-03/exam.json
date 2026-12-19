@@ -1,0 +1,10 @@
+{
+  "id": "vue-03",
+  "revision": 1,
+  "kind": "subject",
+  "track": "vue",
+  "title": "Vue 3회",
+  "subtitle": "설계 선택과 경계 사례",
+  "practiceMinutes": 60,
+  "sourceScopeVersion": 1
+}
