@@ -18,8 +18,7 @@ TRACKS={"algorithm":{"label":"자료구조와 알고리즘","dir":"dsAlgo","scop
         # enabled False keeps the manuscripts and their checks but publishes nothing: no data files, no manifest entry, no home button.
         "sqld":{"label":"SQLD","dir":"sqld","scope":"scope-sqld.json","enabled":False},
         "spring":{"label":"Spring","dir":"Spring","scope":"scope-spring.json","coverage":"coverage-spring.json"},
-        # Vue stays disabled while its manuscripts are written and checked. Remove enabled to publish it.
-        "vue":{"label":"Vue","dir":"vue","scope":"scope-vue.json","enabled":False}}
+        "vue":{"label":"Vue","dir":"vue","scope":"scope-vue.json"}}
 # Exam kinds that are answered mostly with multiple choice and feed the topic practice sets.
 CHOICE_KINDS=("subject","written")
 

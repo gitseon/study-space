@@ -118,9 +118,7 @@ class PipelineTests(unittest.TestCase):
             folder=ROOT/"source"/info["dir"]
             self.assertTrue((folder/info["scope"]).exists(),track)
             # A track may start with a note only, but it must then own a published note.
-            if track in ("algorithm","frontend","ai","adsp","backend","sqld"): self.assertTrue(list(folder.glob("*/exam.json")),track)
-            # Vue is switched off while its manuscripts are written, so it may not have an exam folder yet.
-            elif track=="vue": self.assertIs(info.get("enabled"),False,track)
+            if track in ("algorithm","frontend","ai","adsp","backend","sqld","vue"): self.assertTrue(list(folder.glob("*/exam.json")),track)
             else: self.assertTrue(list(folder.glob("*/exam.json")) or any(n[3]==track and n[2] for n in m.NOTES),track)
         self.assertEqual(set(m.TRACKS),{"algorithm","frontend","ai","adsp","backend","sqld","spring","vue"})
         self.assertEqual(m.TRACKS["backend"]["label"],"백엔드 · DB")

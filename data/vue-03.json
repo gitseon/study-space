@@ -1,0 +1,1473 @@
+{
+  "id": "vue-03",
+  "revision": 1,
+  "kind": "subject",
+  "track": "vue",
+  "title": "Vue 3회",
+  "subtitle": "설계 선택과 경계 사례",
+  "practiceMinutes": 60,
+  "sourceScopeVersion": 1,
+  "questions": [
+    {
+      "title": "마운트 뒤에 설치한 라우터",
+      "topics": [
+        "foundation"
+      ],
+      "tags": [
+        "app-entry"
+      ],
+      "group": "foundation",
+      "type": "mc",
+      "revision": 1,
+      "sourceRefs": [
+        "VUE-L06 라우트 설정 p.13-14",
+        "VUE-L01 SPA와 Vite p.41-42"
+      ],
+      "difficulty": 3,
+      "verification": "run",
+      "correctChoiceId": "b",
+      "id": "vue-03-q01",
+      "stem": "다음 `main.js`를 실행했다. `App.vue`는 `<RouterView />`만 가지고 있고 `router.js`는 `/`에 `Home`을 등록하며 접속 주소는 `/`이다. 화면과 콘솔의 결과로 알맞은 것은?\n\n```js\nimport { createApp } from 'vue'\nimport App from './App.vue'\nimport router from './router'\n\nconst app = createApp(App)\napp.mount('#app')\napp.use(router)\n```",
+      "solution": "정답 근거: 앱이 처음 렌더링되는 `mount` 시점에 `RouterView`가 전역 컴포넌트로 등록되어 있어야 한다. 풀이: `mount` 뒤에 `use(router)`를 호출하면 `Failed to resolve component: RouterView` 경고가 나오고 `<routerview>` 요소만 남는다. `use`를 `mount` 앞으로 옮기면 `Home`이 표시된다. 주의점: 플러그인 설치는 항상 마운트 전에 끝낸다.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "`Home`이 정상 표시되며 `use`는 `mount` 뒤에 호출해도 이미 그려진 화면에 소급 적용된다"
+        },
+        {
+          "id": "b",
+          "text": "`RouterView`를 찾지 못해 비며 `use`를 `mount` 앞에 둬야 한다"
+        },
+        {
+          "id": "c",
+          "text": "오류로 앱 전체가 멈추며 `mount`가 `use`보다 먼저 호출되면 예외가 던져진다"
+        },
+        {
+          "id": "d",
+          "text": "`Home`이 한 번 더 렌더링된 뒤 표시되며 경로가 바뀌면 갱신된다"
+        }
+      ],
+      "choiceExplanations": {
+        "a": "플러그인은 이미 렌더링된 화면에 소급 적용되지 않는다. 실행해 보면 `Home`이 나타나지 않는다.",
+        "b": "`mount`가 먼저 실행되면 그 시점의 렌더링에서 `RouterView`가 아직 등록되지 않아 알 수 없는 요소가 된다. 플러그인은 `mount` 앞에서 설치해야 한다.",
+        "c": "순서가 어긋나도 예외는 던져지지 않고 경고만 출력되며 해당 컴포넌트만 비어 있다.",
+        "d": "해석에 실패한 컴포넌트는 이후에 경로가 바뀌어도 다시 해석되지 않는다. 화면은 비어 있는 채로 남는다."
+      }
+    },
+    {
+      "title": "루트가 둘인 컴포넌트에 전달한 class",
+      "topics": [
+        "foundation"
+      ],
+      "tags": [
+        "sfc-structure"
+      ],
+      "group": "foundation",
+      "type": "mc",
+      "revision": 1,
+      "sourceRefs": [
+        "VUE-L04 SFC 구성 p.9",
+        "VUE-L04 SFC 구성 p.21"
+      ],
+      "difficulty": 3,
+      "verification": "run",
+      "correctChoiceId": "c",
+      "id": "vue-03-q02",
+      "stem": "다음 부모 `App.vue`와 자식 `Card.vue`를 실행했다. 자식의 템플릿은 최상위 요소가 `<h1>`과 `<p>` 두 개이다. `class=\"big\"`는 어떻게 되는가?\n\n```vue\n<script setup>\nimport Card from './Card.vue'\n</script>\n<template>\n  <Card class=\"big\" />\n</template>\n```\n\n```vue\n<template>\n  <h1>제목</h1>\n  <p>내용</p>\n</template>\n```",
+      "solution": "정답 근거: 부모가 자식에게 넘긴 `class`, `style`, 이벤트 같은 속성은 자식의 단일 루트 요소에 자동으로 붙는다. 풀이: 루트가 `<h1>`과 `<p>`로 둘이어서 자동 전달이 되지 않고 `Extraneous non-props attributes` 경고가 나오며 두 요소 모두 `class`가 없다. 고치려면 루트를 하나로 감싸거나 원하는 요소에 `v-bind=\"$attrs\"`를 직접 붙인다.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "`<h1>`에만 `class`가 붙으며 첫 번째 루트가 속성을 받는다"
+        },
+        {
+          "id": "b",
+          "text": "`<h1>`과 `<p>` 두 요소 모두에 `class`가 붙는다"
+        },
+        {
+          "id": "c",
+          "text": "`class`가 어느 요소에도 붙지 않고 경고가 나온다"
+        },
+        {
+          "id": "d",
+          "text": "`<div>` 래퍼가 자동으로 만들어져 그곳에 `class`가 붙는다"
+        }
+      ],
+      "choiceExplanations": {
+        "a": "루트가 여럿일 때 첫 번째 요소가 속성을 대신 받는 규칙은 없다. 속성은 어떤 요소에도 붙지 않는다.",
+        "b": "속성은 여러 요소에 복사되지 않는다. 두 루트 중 어느 쪽에도 자동으로 붙지 않는다.",
+        "c": "부모가 넘긴 `class`는 루트 요소가 하나일 때만 자동으로 붙는다. 루트가 둘이면 어디에 붙일지 정할 수 없어 경고가 나오고 속성이 버려진다.",
+        "d": "Vue는 래퍼 요소를 자동으로 만들지 않는다. 루트를 하나로 감싸는 것은 작성자가 직접 해야 한다."
+      }
+    },
+    {
+      "title": "보간식이 값을 글자로 바꾸는 방식",
+      "topics": [
+        "template"
+      ],
+      "tags": [
+        "interpolation-binding"
+      ],
+      "group": "template",
+      "type": "mc",
+      "revision": 1,
+      "sourceRefs": [
+        "VUE-L02 템플릿 문법 p.11"
+      ],
+      "difficulty": 3,
+      "verification": "run",
+      "correctChoiceId": "a",
+      "id": "vue-03-q03",
+      "stem": "다음 컴포넌트가 렌더링하는 두 `<p>`의 내용으로 알맞은 것은? 공백은 무시하고 비교한다.\n\n```vue\n<script setup>\nconst a = null\nconst b = 0\nconst c = false\nconst d = { n: 1 }\n</script>\n<template>\n  <p>[{{ a }}][{{ b }}][{{ c }}]</p>\n  <p>{{ d }}</p>\n</template>\n```",
+      "solution": "정답 근거: 보간식은 값을 `toDisplayString`으로 바꾼다. `null`과 `undefined`는 빈 문자열, 객체와 배열은 `JSON.stringify`, 나머지는 `String`으로 변환한다. 풀이: `a`는 빈 문자열, `b`는 `0`, `c`는 `false`이고 `d`는 `{ \"n\": 1 }` 모양이다. 주의점: 조건식처럼 거짓 값을 숨겨 주는 것이 아니므로 `0`이 나오면 `v-if`로 따로 처리한다.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "`[][0][false]`와 JSON 모양 `{ \"n\": 1 }`이 표시된다"
+        },
+        {
+          "id": "b",
+          "text": "`[null][0][false]`와 `[object Object]`가 표시된다"
+        },
+        {
+          "id": "c",
+          "text": "`[][][]`와 빈 줄이 표시되며 거짓 값은 모두 숨겨진다"
+        },
+        {
+          "id": "d",
+          "text": "`[][0][]`와 따옴표 없는 `{ n: 1 }`이 표시된다"
+        }
+      ],
+      "choiceExplanations": {
+        "a": "보간식은 `null`과 `undefined`를 빈 문자열로, `0`과 `false`는 그대로 글자로 바꾸고 객체는 `JSON.stringify`로 보기 좋게 출력한다.",
+        "b": "`null`은 글자 `null`이 아니라 빈 문자열이 되며 객체도 `[object Object]`가 아니라 JSON으로 출력된다.",
+        "c": "`0`과 `false`는 거짓 값이어도 글자 `0`과 `false`로 출력된다. 객체도 빈 줄이 아니다.",
+        "d": "`false`는 빈 문자열이 아니라 `false`로 출력되고 객체의 키는 JSON 규칙에 따라 따옴표로 감싸진다."
+      }
+    },
+    {
+      "title": "자기 자신을 눌렀을 때만 실행하는 수식어",
+      "topics": [
+        "template"
+      ],
+      "tags": [
+        "event-handling"
+      ],
+      "group": "template",
+      "type": "mc",
+      "revision": 1,
+      "sourceRefs": [
+        "VUE-L02 이벤트 처리 p.31"
+      ],
+      "difficulty": 3,
+      "verification": "run",
+      "correctChoiceId": "c",
+      "id": "vue-03-q04",
+      "stem": "다음 컴포넌트에서 `안쪽` 버튼을 한 번 누른 뒤 `div`에서 버튼이 아닌 곳을 한 번 눌렀다. 화면이 갱신된 뒤 `<p>`에 표시되는 내용과 이유로 알맞은 것은?\n\n```vue\n<script setup>\nimport { ref } from 'vue'\nconst n = ref(0)\n</script>\n<template>\n  <div @click.self=\"n++\">\n    <button>안쪽</button>\n  </div>\n  <p>{{ n }}</p>\n</template>\n```",
+      "solution": "정답 근거: `.self` 수식어는 `event.target === event.currentTarget`일 때만 핸들러를 실행한다. 풀이: 버튼 클릭은 `div`로 퍼지지만 대상이 버튼이라 `n`이 그대로 `0`이고 `div`의 빈 곳을 누르면 `1`이 된다. 비교: `.stop`은 퍼지는 것을 막고 `.self`는 퍼져 온 이벤트를 무시한다.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "`2`가 표시되며 클릭이 위로 퍼져 두 번 모두 실행된다"
+        },
+        {
+          "id": "b",
+          "text": "`0`이 표시되며 `.self`가 붙으면 어떤 클릭에도 실행되지 않는다"
+        },
+        {
+          "id": "c",
+          "text": "`1`이 표시되며 `.self`는 대상이 `div` 자신일 때만 실행한다"
+        },
+        {
+          "id": "d",
+          "text": "`1`이 표시되며 `.self`는 안쪽 버튼의 클릭만 센다"
+        }
+      ],
+      "choiceExplanations": {
+        "a": "버튼 클릭은 `div`까지 퍼지지만 `.self` 때문에 대상이 버튼이면 실행되지 않는다.",
+        "b": "`div` 자신이 대상인 클릭에는 정상적으로 실행된다. 그래서 값은 `0`이 아니다.",
+        "c": "`.self`가 붙으면 `event.target`이 그 요소 자신일 때만 핸들러가 실행된다. 버튼 클릭은 `div`까지 퍼져도 대상이 버튼이라 무시되고 빈 곳 클릭만 센다.",
+        "d": "`.self`는 안쪽 요소가 아니라 이 요소 자신이 대상일 때를 센다. 센 것은 빈 곳 클릭이다."
+      }
+    },
+    {
+      "title": "option 값이 문자열인지 숫자인지의 차이",
+      "topics": [
+        "template"
+      ],
+      "tags": [
+        "v-model-form"
+      ],
+      "group": "template",
+      "type": "mc",
+      "revision": 1,
+      "sourceRefs": [
+        "VUE-L02 폼 입력 바인딩 p.39"
+      ],
+      "difficulty": 3,
+      "verification": "run",
+      "correctChoiceId": "b",
+      "id": "vue-03-q05",
+      "stem": "다음 컴포넌트에서 사용자가 `M`을 선택하고 이어서 `S`를 선택했다. 각 선택 직후 `<p>`에 표시되는 내용을 순서대로 나열한 것은?\n\n```vue\n<script setup>\nimport { ref } from 'vue'\nconst size = ref('')\n</script>\n<template>\n  <select v-model=\"size\">\n    <option :value=\"1\">S</option>\n    <option value=\"2\">M</option>\n  </select>\n  <p>{{ typeof size }}</p>\n</template>\n```",
+      "solution": "정답 근거: `option`의 `value=\"...\"`는 문자열이고 `:value=\"...\"`는 표현식의 결과 타입을 그대로 `v-model`에 전달한다. 풀이: `M`은 `\"2\"`이므로 `string`, `S`는 `1`이므로 `number`이다. 주의점: 숫자로 비교하려면 `:value`로 바인딩하거나 `v-model.number`를 쓴다.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "`string`에 이어 `string`이 표시되며 값은 항상 문자열이다"
+        },
+        {
+          "id": "b",
+          "text": "`string`에 이어 `number`가 표시되며 타입이 그대로 유지된다"
+        },
+        {
+          "id": "c",
+          "text": "`number`에 이어 `number`가 표시되며 숫자처럼 보이면 숫자가 된다"
+        },
+        {
+          "id": "d",
+          "text": "`number`에 이어 `string`이 표시되며 먼저 고른 항목만 숫자이다"
+        }
+      ],
+      "choiceExplanations": {
+        "a": "`:value`로 바인딩한 값은 문자열로 바뀌지 않고 원래 타입을 유지하므로 `S`를 선택하면 `number`이다.",
+        "b": "`value=\"2\"`는 문자열이고 `:value=\"1\"`은 숫자 `1`을 바인딩하므로 선택한 `option`의 값 타입이 그대로 `size`에 담긴다.",
+        "c": "`value=\"2\"`처럼 글자로 적은 값은 숫자로 바뀌지 않아 `M`을 선택하면 `string`이다.",
+        "d": "타입은 선택 순서와 무관하며 `option`을 어떻게 적었는지에 따라 정해진다. 순서가 반대이다."
+      }
+    },
+    {
+      "title": "활성 항목만 반복하려는 v-for와 v-if",
+      "topics": [
+        "template"
+      ],
+      "tags": [
+        "directive-choice"
+      ],
+      "group": "template",
+      "type": "mc",
+      "revision": 1,
+      "sourceRefs": [
+        "VUE-L02 디렉티브 p.4",
+        "VUE-L03 조건 렌더링 p.15-16",
+        "VUE-L03 목록 렌더링 p.21-22"
+      ],
+      "difficulty": 3,
+      "verification": "run",
+      "correctChoiceId": "d",
+      "id": "vue-03-q06",
+      "stem": "다음 컴포넌트는 활성 사용자만 목록으로 보여 주려고 한 `<li>`에 `v-for`와 `v-if`를 함께 썼다. 렌더링 중 오류가 난다. 원인과 알맞은 수정을 함께 고른 것은?\n\n```vue\n<script setup>\nconst users = [\n  { name: 'A', active: true },\n  { name: 'B', active: false }\n]\n</script>\n<template>\n  <ul>\n    <li\n      v-for=\"u in users\"\n      v-if=\"u.active\"\n      :key=\"u.name\"\n    >\n      {{ u.name }}\n    </li>\n  </ul>\n</template>\n```",
+      "solution": "정답 근거: Vue 3에서는 같은 요소에 `v-if`와 `v-for`가 함께 있으면 `v-if`가 먼저 평가된다. 풀이: `u`가 아직 없는 상태에서 `u.active`를 읽어 `Cannot read properties of undefined` 오류가 난다. `const actives = computed(() => users.filter((u) => u.active))`로 걸러 낸 뒤 `v-for=\"u in actives\"`로 반복하면 `A`만 표시된다. 주의점: 조건이 반복 변수에 의존하면 반드시 배열을 먼저 거른다.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "`v-for`가 먼저 평가되지만 `key`가 부족해서이므로 `key`를 하나 더 추가한다"
+        },
+        {
+          "id": "b",
+          "text": "`v-if`와 `v-for`는 같은 요소에 쓸 수 없으므로 `v-else`로 바꾼다"
+        },
+        {
+          "id": "c",
+          "text": "`u.active`가 불리언이 아니라서 `Boolean(u.active)`로 바꾸면 된다"
+        },
+        {
+          "id": "d",
+          "text": "`v-if`가 `v-for`보다 먼저 평가되어 `u`가 없으므로 `computed`로 걸러 낸 배열을 반복한다"
+        }
+      ],
+      "choiceExplanations": {
+        "a": "오류의 원인은 평가 순서이며 `key`는 이미 지정되어 있다. `key`를 더해도 오류는 그대로이다.",
+        "b": "같은 요소에 쓸 수 있으며 순서와 우선순위가 문제이다. `v-else`는 앞의 `v-if`가 있어야 쓸 수 있어 해결책이 아니다.",
+        "c": "값의 타입이 아니라 `u`가 정의되기 전에 읽는 것이 원인이다. 형 변환으로는 해결되지 않는다.",
+        "d": "Vue 3에서 같은 요소의 `v-if`는 `v-for`보다 우선한다. 반복 변수 `u`가 아직 없는 상태로 `u.active`를 읽어 오류가 나므로 조건에 맞는 항목만 담은 배열을 만들어 `v-for`에 쓴다."
+      }
+    },
+    {
+      "title": "반응형 객체 변수를 통째로 바꾼 초기화",
+      "topics": [
+        "reactivity"
+      ],
+      "tags": [
+        "ref-reactive"
+      ],
+      "group": "reactivity",
+      "type": "mc",
+      "revision": 1,
+      "sourceRefs": [
+        "VUE-L01 반응성과 ref p.22-23"
+      ],
+      "difficulty": 3,
+      "verification": "run",
+      "correctChoiceId": "b",
+      "id": "vue-03-q07",
+      "stem": "다음 컴포넌트에서 초기화 버튼을 한 번 눌렀다. 화면이 갱신된 뒤 `<p>`에 표시되는 내용과 이유로 알맞은 것은?\n\n```vue\n<script setup>\nimport { reactive } from 'vue'\nlet state = reactive({ n: 0 })\nfunction reset() {\n  state = reactive({ n: 5 })\n}\n</script>\n<template>\n  <button @click=\"reset\">초기화</button>\n  <p>{{ state.n }}</p>\n</template>\n```",
+      "solution": "정답 근거: `reactive`가 반환한 객체는 반응형이지만 그 객체를 담은 일반 변수는 반응형이 아니므로 재대입은 추적되지 않는다. 풀이: 클릭 후에도 템플릿은 이전 객체의 `n`을 읽어 `0`이다. `Object.assign(state, { n: 5 })`로 같은 객체의 속성을 바꾸거나 `ref`에 담고 `.value`를 바꾸면 `5`가 표시된다.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "`5`가 표시되며 새로 만든 `reactive`도 템플릿과 자동으로 연결된다"
+        },
+        {
+          "id": "b",
+          "text": "`0`이 유지되며 변수 재대입은 추적되지 않는다"
+        },
+        {
+          "id": "c",
+          "text": "`5`가 표시되며 `let`으로 선언한 변수는 반응형이 된다"
+        },
+        {
+          "id": "d",
+          "text": "`0`이 유지되며 `reactive`는 함수 안에서 다시 만들 수 없다"
+        }
+      ],
+      "choiceExplanations": {
+        "a": "연결은 객체 단위로 이루어지며 변수가 새 객체를 가리키는 것은 알려지지 않는다. 템플릿은 이전 객체를 읽는 상태로 남는다.",
+        "b": "`reactive`는 객체의 속성 접근을 추적할 뿐 `state` 변수 자체는 반응형이 아니다. 새 객체를 대입해도 템플릿은 이를 알지 못한다. 속성을 바꾸거나 `ref`를 쓴다.",
+        "c": "`let`과 `const`는 반응성과 무관하다. 변수를 반응형으로 만드는 것은 `ref` 같은 API이다.",
+        "d": "함수 안에서도 `reactive`를 만들 수 있다. 새 객체를 만들어도 화면이 갱신되지 않는 것이 문제이다."
+      }
+    },
+    {
+      "title": "의존 값이 없는 계산 속성의 캐시",
+      "topics": [
+        "reactivity"
+      ],
+      "tags": [
+        "computed-cache"
+      ],
+      "group": "reactivity",
+      "type": "mc",
+      "revision": 1,
+      "sourceRefs": [
+        "VUE-L03 계산 속성 p.7-8"
+      ],
+      "difficulty": 3,
+      "verification": "run",
+      "correctChoiceId": "a",
+      "id": "vue-03-q08",
+      "stem": "다음 컴포넌트를 마운트하고 시간이 충분히 지난 뒤 버튼을 눌러 다시 렌더링했다. 이때 `<p>`의 값은 처음과 어떠한가?\n\n```vue\n<script setup>\nimport { ref, computed } from 'vue'\nconst n = ref(0)\nconst t = computed(() => Date.now())\n</script>\n<template>\n  <button @click=\"n++\">\n    {{ n }}\n  </button>\n  <p>{{ t }}</p>\n</template>\n```",
+      "solution": "정답 근거: `computed`는 의존한 반응형 값이 바뀌기 전에는 마지막 결과를 재사용한다. 풀이: `t`는 반응형 의존이 없어 처음에 계산한 `Date.now()` 값이 고정된다. 버튼을 눌러 `n`이 바뀌어 다시 렌더링되어도 `t`는 같다. 비교: 매번 현재 시각이 필요하면 함수로 호출해야 한다.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "처음과 같으며 의존 값이 없어 다시 계산하지 않는다"
+        },
+        {
+          "id": "b",
+          "text": "달라지며 렌더링할 때마다 `computed`가 다시 계산된다"
+        },
+        {
+          "id": "c",
+          "text": "달라지며 시간이 흐르면 `computed`의 캐시가 만료된다"
+        },
+        {
+          "id": "d",
+          "text": "오류가 발생하며 `computed`에서는 `Date.now()`를 쓸 수 없다"
+        }
+      ],
+      "choiceExplanations": {
+        "a": "`computed`는 안에서 읽은 반응형 값이 바뀔 때만 다시 계산한다. `Date.now()`는 반응형이 아니므로 처음 계산한 값이 계속 쓰인다.",
+        "b": "`computed`는 렌더링 횟수와 상관없이 캐시를 쓰며 의존하는 반응형 값이 바뀔 때만 다시 계산한다.",
+        "c": "`computed`의 캐시에는 시간 기반 만료가 없다. 무효화는 의존 값의 변화로만 일어난다.",
+        "d": "`computed` 안에서도 일반 함수를 호출할 수 있다. 다만 시간의 흐름은 추적되지 않는다."
+      }
+    },
+    {
+      "title": "객체 안쪽 변경을 놓치는 ref 감시자",
+      "topics": [
+        "reactivity"
+      ],
+      "tags": [
+        "watch-effect"
+      ],
+      "group": "reactivity",
+      "type": "mc",
+      "revision": 1,
+      "sourceRefs": [
+        "VUE-L03 감시자 p.29-34"
+      ],
+      "difficulty": 3,
+      "verification": "run",
+      "correctChoiceId": "d",
+      "id": "vue-03-q09",
+      "stem": "다음 컴포넌트에서 `+` 버튼을 한 번 눌렀다. 화면이 갱신된 뒤 `<p>`에 표시되는 내용과 알맞은 수정을 함께 고른 것은?\n\n```vue\n<script setup>\nimport { ref, watch } from 'vue'\nconst user = ref({ age: 20 })\nconst calls = ref(0)\nwatch(user, () => {\n  calls.value++\n})\nfunction older() {\n  user.value.age++\n}\n</script>\n<template>\n  <button @click=\"older\">+</button>\n  <p>{{ calls }}</p>\n</template>\n```",
+      "solution": "정답 근거: `watch(ref)`는 `.value`의 교체를 감시하고 안쪽 속성 변경은 `deep: true`일 때 감시한다. 풀이: `user.value.age++`는 같은 객체의 속성만 바꾸므로 콜백이 실행되지 않아 `calls`는 `0`이다. `watch(user, cb, { deep: true })`로 고치면 `1`이 된다. 비교: `reactive` 객체를 직접 감시하면 기본이 깊은 감시이다.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "`1`이 표시되며 `watch`는 객체 안쪽 변경도 기본 설정으로 감시한다"
+        },
+        {
+          "id": "b",
+          "text": "`0`이 유지되며 `ref`는 `watch`의 감시 대상으로 쓸 수 없는 값이다"
+        },
+        {
+          "id": "c",
+          "text": "`1`이 표시되며 `user.value`가 새 객체로 바뀌어서 실행된다"
+        },
+        {
+          "id": "d",
+          "text": "`0`이 유지되며 안쪽 변경까지 감시하려면 `{ deep: true }`를 준다"
+        }
+      ],
+      "choiceExplanations": {
+        "a": "`ref`가 가진 객체의 안쪽 변경은 `deep` 없이는 감시되지 않는다. `reactive` 객체를 직접 감시할 때만 기본이 깊은 감시이다.",
+        "b": "`ref`는 `watch`의 대표적인 감시 대상이다. 문제는 안쪽 변경을 놓친다는 점이다.",
+        "c": "`age++`는 객체를 바꾸지 않고 같은 객체의 속성만 바꾸므로 `.value`의 변경이 아니다.",
+        "d": "`ref`를 감시하면 `.value`가 다른 객체로 바뀔 때만 실행된다. `user.value.age++`처럼 안쪽 속성을 바꾸는 변경은 `deep: true` 옵션이 있어야 감시한다."
+      }
+    },
+    {
+      "title": "숫자를 반복 대상으로 쓴 v-for",
+      "topics": [
+        "reactivity"
+      ],
+      "tags": [
+        "list-render-key"
+      ],
+      "group": "reactivity",
+      "type": "mc",
+      "revision": 1,
+      "sourceRefs": [
+        "VUE-L03 목록 렌더링 p.21-22"
+      ],
+      "difficulty": 2,
+      "verification": "run",
+      "correctChoiceId": "c",
+      "id": "vue-03-q10",
+      "stem": "다음 컴포넌트가 렌더링한 `<span>`들의 내용을 이어 붙인 글자는 무엇인가? 공백은 무시한다.\n\n```vue\n<template>\n  <span v-for=\"n in 3\" :key=\"n\">\n    {{ n }}\n  </span>\n</template>\n```",
+      "solution": "정답 근거: `v-for=\"n in 3\"`은 `1`부터 `3`까지의 값을 순서대로 돌려준다. 풀이: 반복 변수 `n`이 `1`, `2`, `3`이므로 `<span>` 세 개의 글자를 이으면 `123`이다. 주의점: 이 `key`는 반복 값이 서로 달라 안전하며 숫자 범위의 변수는 `1`부터이다.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "`012`이며 숫자를 반복 대상으로 쓰면 0부터 센다"
+        },
+        {
+          "id": "b",
+          "text": "`3`이며 숫자는 반복하지 않고 값 그대로 쓰인다"
+        },
+        {
+          "id": "c",
+          "text": "`123`이며 숫자를 반복 대상으로 쓰면 1부터 센다"
+        },
+        {
+          "id": "d",
+          "text": "아무것도 없으며 숫자는 `v-for`의 대상이 될 수 없다"
+        }
+      ],
+      "choiceExplanations": {
+        "a": "배열의 인덱스는 `0`부터이지만 숫자 범위는 `1`부터 시작한다.",
+        "b": "숫자도 반복 대상이 된다. 범위 `1..3`이 만들어져 요소가 세 개 생긴다.",
+        "c": "`v-for=\"n in 3\"`은 `1`부터 `3`까지 세 번 반복한다. 반복 변수는 `0`이 아니라 `1`에서 시작한다.",
+        "d": "`v-for`는 배열, 객체, 문자열, 숫자를 모두 반복할 수 있다."
+      }
+    },
+    {
+      "title": "값 없이 쓴 Boolean prop",
+      "topics": [
+        "component"
+      ],
+      "tags": [
+        "props-oneway"
+      ],
+      "group": "component",
+      "type": "mc",
+      "revision": 1,
+      "sourceRefs": [
+        "VUE-L04 props p.27"
+      ],
+      "difficulty": 3,
+      "verification": "run",
+      "correctChoiceId": "d",
+      "id": "vue-03-q11",
+      "stem": "다음 `Flag`는 `on`을 `Boolean` 타입으로 선언했다. 부모가 `<Flag on />`과 `<Flag />`를 차례로 렌더링할 때 두 `<p>`에 표시되는 내용으로 알맞은 것은?\n\n```vue\n<script setup>\ndefineProps({ on: Boolean })\n</script>\n<template>\n  <p>[{{ on }}]</p>\n</template>\n```\n\n```vue\n<script setup>\nimport Flag from './Flag.vue'\n</script>\n<template>\n  <Flag on />\n  <Flag />\n</template>\n```",
+      "solution": "정답 근거: `Boolean`으로 선언한 prop은 값 없이 쓴 속성을 `true`로, 생략한 속성을 `false`로 변환한다. 풀이: 첫 `<Flag on />`은 `[true]`이고 `<Flag />`는 `[false]`이다. 비교: 타입 없이 `defineProps(['on'])`로 선언하면 값 없는 속성은 빈 문자열이고 생략하면 `undefined`이다.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "`[]`와 `[]`가 표시되며 값 없는 속성은 빈 문자열이 되고 둘째는 `undefined`이다"
+        },
+        {
+          "id": "b",
+          "text": "`[true]`와 `[]`가 표시되며 둘째는 값을 받지 못해 `undefined`가 된다"
+        },
+        {
+          "id": "c",
+          "text": "오류가 나며 `Boolean` prop은 `true`나 `false` 값을 반드시 적어야 한다"
+        },
+        {
+          "id": "d",
+          "text": "`[true]`와 `[false]`가 표시되며 값이 없는 둘째도 `false`이다"
+        }
+      ],
+      "choiceExplanations": {
+        "a": "그런 결과는 타입을 선언하지 않았을 때이다. `Boolean`으로 선언하면 첫째는 `true`로 변환된다.",
+        "b": "`Boolean` prop은 생략하면 `undefined`가 아니라 `false`가 된다. 둘째는 `[false]`이다.",
+        "c": "값 없이 속성만 적어도 `true`로 해석되는 것이 `Boolean` prop의 규칙이다. 오류가 나지 않는다.",
+        "d": "`Boolean` prop은 속성만 적으면 `true`가 되고 아예 적지 않으면 `undefined`가 아니라 `false`로 처리된다."
+      }
+    },
+    {
+      "title": "선언하지 않은 click 이벤트의 중복 실행",
+      "topics": [
+        "component"
+      ],
+      "tags": [
+        "emit-event"
+      ],
+      "group": "component",
+      "type": "mc",
+      "revision": 1,
+      "sourceRefs": [
+        "VUE-L04 이벤트 p.37-39"
+      ],
+      "difficulty": 3,
+      "verification": "run",
+      "correctChoiceId": "c",
+      "id": "vue-03-q12",
+      "stem": "다음 두 컴포넌트에서 사용자가 `확인` 버튼을 한 번 눌렀다. 자식은 `emits`를 선언하지 않고 `$emit('click')`을 호출한다. 화면이 갱신된 뒤 `<p>`에 표시되는 내용과 이유로 알맞은 것은?\n\n```vue\n<script setup>\nimport { ref } from 'vue'\nimport Key from './Key.vue'\nconst n = ref(0)\n</script>\n<template>\n  <Key @click=\"n++\" />\n  <p>{{ n }}</p>\n</template>\n```\n\n```vue\n<template>\n  <button @click=\"$emit('click')\">\n    확인\n  </button>\n</template>\n```",
+      "solution": "정답 근거: `emits` 옵션에 선언한 이벤트는 컴포넌트 이벤트로만 처리되고 선언하지 않으면 부모의 리스너가 루트 요소에 네이티브 리스너로도 전달된다. 풀이: 버튼 클릭 한 번에 네이티브 리스너가 한 번, `$emit('click')`이 한 번 핸들러를 호출해 `n`이 `2`가 된다. `defineEmits(['click'])`로 선언하면 `1`이 된다.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "`1`이 표시되며 `$emit`이 호출된 횟수만큼만 실행된다"
+        },
+        {
+          "id": "b",
+          "text": "`0`이 표시되며 `click`은 `$emit`으로 보낼 수 없는 예약된 이름이다"
+        },
+        {
+          "id": "c",
+          "text": "`2`가 표시되며 선언하지 않은 `click`은 네이티브 리스너로도 붙는다"
+        },
+        {
+          "id": "d",
+          "text": "`1`이 표시되며 부모의 `@click`은 자식이 보낸 이벤트만 듣는다"
+        }
+      ],
+      "choiceExplanations": {
+        "a": "네이티브 리스너가 따로 붙어 있어 `$emit`과 별개로 한 번 더 실행된다.",
+        "b": "`click`도 `emit`할 수 있는 이름이다. 선언 여부에 따라 중복 실행이 생길 뿐이다.",
+        "c": "`emits`에 선언하지 않은 이벤트는 부모의 `@click`이 자식 루트 요소의 네이티브 클릭 리스너로도 전달된다. 클릭 한 번에 네이티브 리스너와 `$emit` 호출이 각각 핸들러를 실행한다.",
+        "d": "선언하지 않은 이벤트에서는 `@click`이 네이티브 클릭도 듣는다. 그래서 두 번 실행된다."
+      }
+    },
+    {
+      "title": "ref가 아닌 값을 제공한 provide",
+      "topics": [
+        "component"
+      ],
+      "tags": [
+        "provide-inject"
+      ],
+      "group": "component",
+      "type": "mc",
+      "revision": 1,
+      "sourceRefs": [
+        "VUE-L05 provide와 inject p.8-11"
+      ],
+      "difficulty": 3,
+      "verification": "run",
+      "correctChoiceId": "d",
+      "id": "vue-03-q13",
+      "stem": "다음 두 컴포넌트에서 사용자가 `en` 버튼을 한 번 눌렀다. 화면이 갱신된 뒤 `Deep`의 `<p>`에 표시되는 내용과 이유로 알맞은 것은?\n\n```vue\n<script setup>\nimport { ref, provide } from 'vue'\nimport Deep from './Deep.vue'\nconst lang = ref('ko')\nprovide('lang', lang.value)\n</script>\n<template>\n  <button @click=\"lang = 'en'\">\n    en\n  </button>\n  <Deep />\n</template>\n```\n\n```vue\n<script setup>\nimport { inject } from 'vue'\nconst lang = inject('lang')\n</script>\n<template>\n  <p>{{ lang }}</p>\n</template>\n```",
+      "solution": "정답 근거: `provide(key, value)`는 `value`를 그대로 전달하며 `ref`를 넘겨야 자손이 같은 `ref`를 읽어 변화를 따라간다. 풀이: `lang.value`는 글자 `ko`라 `Deep`의 `lang`은 바뀌지 않는다. `provide('lang', lang)`으로 고치면 `en`으로 갱신된다. 주의점: 값을 바꾸는 쪽도 제공자가 함수로 내려주는 편이 책임이 분명하다.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "`en`으로 바뀌며 `provide`한 값은 항상 반응형이다"
+        },
+        {
+          "id": "b",
+          "text": "`ko`가 유지되며 `provide`는 `ref`를 받을 수 없다"
+        },
+        {
+          "id": "c",
+          "text": "`en`으로 바뀌며 `inject`가 호출될 때마다 새 값을 읽는다"
+        },
+        {
+          "id": "d",
+          "text": "`ko`가 유지되며 `lang.value`를 넘겨 `ref`가 아닌 글자가 제공되었다"
+        }
+      ],
+      "choiceExplanations": {
+        "a": "제공된 값이 반응형인지는 어떤 값을 넘겼는지에 달려 있다. 글자를 넘기면 반응성이 없다.",
+        "b": "`ref`를 `provide`할 수 있고 오히려 그렇게 해야 반응성이 유지된다.",
+        "c": "`inject`는 컴포넌트가 만들어질 때 한 번 값을 받아 올 뿐 다시 읽지 않는다.",
+        "d": "`provide`는 받은 값을 그대로 전달한다. `lang.value`는 이미 글자 `ko`여서 이후 `lang`이 바뀌어도 `Deep`은 알 수 없다. 반응성을 유지하려면 `ref` 자체를 `provide`한다."
+      }
+    },
+    {
+      "title": "전달하지 않은 슬롯에 따른 조건 렌더링",
+      "topics": [
+        "component"
+      ],
+      "tags": [
+        "slot-scope"
+      ],
+      "group": "component",
+      "type": "mc",
+      "revision": 1,
+      "sourceRefs": [
+        "VUE-L05 슬롯 p.16-18"
+      ],
+      "difficulty": 3,
+      "verification": "run",
+      "correctChoiceId": "a",
+      "id": "vue-03-q14",
+      "stem": "다음 `Card`는 `title` 슬롯이 전달된 경우에만 `<h1>`을 그린다. 부모가 `<Card>본문</Card>`처럼 기본 슬롯만 채웠을 때 렌더링 결과로 알맞은 것은?\n\n```vue\n<template>\n  <section>\n    <h1 v-if=\"$slots.title\">\n      <slot name=\"title\" />\n    </h1>\n    <slot />\n  </section>\n</template>\n```\n\n```vue\n<script setup>\nimport Card from './Card.vue'\n</script>\n<template>\n  <Card>본문</Card>\n</template>\n```",
+      "solution": "정답 근거: `$slots`에는 부모가 전달한 슬롯만 들어 있으므로 `v-if=\"$slots.title\"`로 선택적으로 렌더링할 수 있다. 풀이: 부모가 기본 슬롯만 채워 `$slots.title`이 없어 `<h1>`은 만들어지지 않고 `section`에는 `본문`만 남는다. 활용: 제목이 없을 때 여백도 만들지 않으려면 이 방식을 쓴다.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "`<h1>` 없이 `본문`만 있고 `$slots.title`이 없어서이다"
+        },
+        {
+          "id": "b",
+          "text": "빈 `<h1>`이 만들어지고 그 뒤에 `본문`이 이어진다"
+        },
+        {
+          "id": "c",
+          "text": "`<h1>`에 기본 내용이 채워지고 그 뒤에 `본문`이 이어진다"
+        },
+        {
+          "id": "d",
+          "text": "오류가 나며 전달하지 않은 슬롯은 `$slots`에서 읽을 수 없다"
+        }
+      ],
+      "choiceExplanations": {
+        "a": "자식은 `$slots`에서 부모가 어떤 슬롯을 채웠는지 알 수 있다. `title`을 채우지 않아 `$slots.title`이 `undefined`이므로 `<h1>`이 만들어지지 않는다.",
+        "b": "`v-if`가 거짓이면 `<h1>`은 렌더링되지 않는다. 빈 요소도 남지 않는다.",
+        "c": "`<slot name=\"title\" />`에는 폴백 내용이 없고 `<h1>` 자체가 만들어지지 않는다.",
+        "d": "`$slots`는 전달된 슬롯만 가진 객체이며 없는 슬롯은 `undefined`로 읽을 수 있고 오류가 나지 않는다."
+      }
+    },
+    {
+      "title": "하위 경로에서 링크가 받는 활성 클래스",
+      "topics": [
+        "router"
+      ],
+      "tags": [
+        "router-link-view"
+      ],
+      "group": "router",
+      "type": "mc",
+      "revision": 1,
+      "sourceRefs": [
+        "VUE-L06 라우트 설정 p.13-14"
+      ],
+      "difficulty": 3,
+      "verification": "run",
+      "correctChoiceId": "d",
+      "id": "vue-03-q15",
+      "stem": "라우트 `/users`의 자식으로 `:id` 라우트가 등록되어 있고 현재 경로가 `/users/1`이다. 다음 컴포넌트의 두 링크가 받는 활성 클래스로 알맞은 것은?\n\n```vue\n<template>\n  <RouterLink to=\"/users\">\n    목록\n  </RouterLink>\n  <RouterLink to=\"/users/1\">\n    상세\n  </RouterLink>\n</template>\n```",
+      "solution": "정답 근거: `RouterLink`는 링크의 라우트가 현재 경로에 일치한 라우트 중에 있으면 `router-link-active`를, 정확히 같은 라우트이면 `router-link-exact-active`도 붙인다. 풀이: `/users/1`에 일치한 라우트는 부모 `/users`와 자식이므로 `목록`에 `active`가 붙고 `상세`는 `active`와 `exact-active`가 모두 붙는다. 활용: 메뉴에서 정확한 현재 항목만 강조하려면 `exact-active`를 쓴다.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "`목록`은 활성 클래스가 없고 `상세`만 `router-link-exact-active`를 가진다"
+        },
+        {
+          "id": "b",
+          "text": "두 링크 모두 `router-link-exact-active`를 가진다"
+        },
+        {
+          "id": "c",
+          "text": "`목록`은 `router-link-exact-active`만, `상세`는 `router-link-active`만 가진다"
+        },
+        {
+          "id": "d",
+          "text": "`목록`은 `router-link-active`만, `상세`는 `active`와 `exact-active` 모두 가진다"
+        }
+      ],
+      "choiceExplanations": {
+        "a": "`/users`는 `/users/1`과 일치한 부모 라우트이므로 `목록`도 `router-link-active`를 가진다.",
+        "b": "정확히 일치하는 링크는 현재 경로와 같은 `상세`뿐이다. `목록`에는 붙지 않는다.",
+        "c": "정확히 일치하는 쪽이 `exact-active`를 가지며 `상세`는 두 클래스를 모두 가진다. 클래스가 서로 바뀌었다.",
+        "d": "`router-link-active`는 링크의 라우트가 현재 경로에 일치한 라우트 중에 있으면 붙고 부모도 포함된다. `router-link-exact-active`는 정확히 같은 라우트일 때만 붙어 `상세`에만 있다."
+      }
+    },
+    {
+      "title": "파라미터만 바뀌는 이동에서 재사용되는 컴포넌트",
+      "topics": [
+        "router"
+      ],
+      "tags": [
+        "params-query"
+      ],
+      "group": "router",
+      "type": "mc",
+      "revision": 1,
+      "sourceRefs": [
+        "VUE-L06 라우트 설정 p.21-22"
+      ],
+      "difficulty": 3,
+      "verification": "run",
+      "correctChoiceId": "b",
+      "id": "vue-03-q16",
+      "stem": "라우트 `/user/:id`에 다음 컴포넌트가 연결되어 있다. `/user/1`로 이동한 뒤 이어서 `/user/2`로 이동하고 화면이 갱신되었다. 콘솔 출력과 `<p>`의 내용으로 알맞은 것은?\n\n```vue\n<script setup>\nimport { onMounted } from 'vue'\nimport { useRoute } from 'vue-router'\nconst route = useRoute()\nonMounted(() => {\n  console.log(route.params.id)\n})\n</script>\n<template>\n  <p>{{ route.params.id }}</p>\n</template>\n```",
+      "solution": "정답 근거: 같은 라우트 레코드를 쓰는 이동은 컴포넌트를 재사용하므로 생명주기 훅이 다시 호출되지 않는다. 풀이: `onMounted`는 `/user/1`에서만 `1`을 출력하고 `route.params.id`는 반응형이라 `<p>`가 `2`로 바뀐다. 파라미터 변화에 맞춰 일을 하려면 `watch(() => route.params.id, ...)`를 쓴다.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "콘솔에 `1`과 `2`가 차례로 출력되고 `<p>`는 `2`로 바뀐다"
+        },
+        {
+          "id": "b",
+          "text": "콘솔에는 `1`만 출력되고 `<p>`는 `2`로 바뀐다"
+        },
+        {
+          "id": "c",
+          "text": "콘솔에는 `1`만 출력되고 `<p>`도 `1`로 남아 갱신되지 않는다"
+        },
+        {
+          "id": "d",
+          "text": "컴포넌트가 새로 만들어져 콘솔에 `2`만 출력되고 `<p>`는 `2`가 된다"
+        }
+      ],
+      "choiceExplanations": {
+        "a": "컴포넌트가 새로 만들어지지 않으므로 `onMounted`는 두 번째 이동에서 다시 실행되지 않는다.",
+        "b": "같은 라우트의 파라미터만 바뀌면 컴포넌트가 재사용되어 `onMounted`는 한 번만 실행된다. `route.params`는 반응형이어서 `<p>`는 갱신된다.",
+        "c": "`route.params`는 반응형이어서 템플릿의 `<p>`는 `2`로 갱신된다. 갱신되지 않는 것은 `onMounted` 안의 코드이다.",
+        "d": "파라미터만 바뀌는 이동에서는 컴포넌트가 새로 만들어지지 않아 `1`이 출력된다."
+      }
+    },
+    {
+      "title": "로그인 경로까지 막아 반복되는 가드",
+      "topics": [
+        "router"
+      ],
+      "tags": [
+        "navigation-guard"
+      ],
+      "group": "router",
+      "type": "mc",
+      "revision": 1,
+      "sourceRefs": [
+        "VUE-L06 내비게이션 가드 p.33-37"
+      ],
+      "difficulty": 3,
+      "verification": "run",
+      "correctChoiceId": "d",
+      "id": "vue-03-q17",
+      "stem": "경로 `/`, `/a`, `/login`(이름 `login`)이 등록되어 있고 `loggedIn`은 `false`이다. 현재 경로가 `/`일 때 다음 가드가 설치된 라우터에서 `router.push('/a')`를 호출했다. 결과로 알맞은 것은?\n\n```js\nrouter.beforeEach((to) => {\n  if (!loggedIn) {\n    return { name: 'login' }\n  }\n})\n```",
+      "solution": "정답 근거: 전역 가드는 리다이렉트로 시작된 이동에서도 다시 실행된다. 풀이: `/login`으로 보내는 이동에서도 `loggedIn`이 거짓이라 또 `login`으로 보내 반복이 이어지고 라우터가 `Infinite redirect in navigation guard` 오류로 `push`를 거부해 현재 경로는 `/`에 남는다. `to.name !== 'login'`을 조건에 더해 로그인 경로는 통과시킨다.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "`/login`으로 이동하며 가드는 `login` 경로로의 이동에서는 실행되지 않는다"
+        },
+        {
+          "id": "b",
+          "text": "`/a`로 이동하며 가드가 반환한 위치는 이동에 반영되지 않는다"
+        },
+        {
+          "id": "c",
+          "text": "`/login`으로 이동하지만 주소에 `redirect` 쿼리가 자동으로 붙는다"
+        },
+        {
+          "id": "d",
+          "text": "무한 리다이렉션으로 이동이 실패하며 `to.name !== 'login'` 조건이 필요하다"
+        }
+      ],
+      "choiceExplanations": {
+        "a": "전역 가드는 모든 이동에서 실행된다. `/login`으로의 이동에서도 다시 실행되어 반복이 일어난다.",
+        "b": "가드가 위치를 반환하면 이동이 그 위치로 바뀐다. 반환값은 무시되지 않는다.",
+        "c": "쿼리는 자동으로 붙지 않으며 작성자가 반환값에 직접 넣어야 한다. 이 코드에서는 `/login`에 도달하지도 못한다.",
+        "d": "`/login`으로 보내도 그 이동에서 가드가 다시 실행되어 같은 곳으로 돌려보내는 일이 끝없이 반복된다. 로그인 경로는 가드의 대상에서 제외해야 한다."
+      }
+    },
+    {
+      "title": "HTTP 오류 상태를 응답한 요청의 흐름",
+      "topics": [
+        "async"
+      ],
+      "tags": [
+        "axios-request"
+      ],
+      "group": "async",
+      "type": "mc",
+      "revision": 1,
+      "sourceRefs": [
+        "VUE-L07 Axios 요청 p.8-11"
+      ],
+      "difficulty": 3,
+      "verification": "run",
+      "correctChoiceId": "a",
+      "id": "vue-03-q18",
+      "stem": "서버가 `url`의 요청에 상태 코드 `404`로 응답한다. 다음 코드를 실행했을 때 콘솔 출력으로 알맞은 것은?\n\n```js\ntry {\n  const res = await axios.get(url)\n  console.log('ok', res.status)\n} catch (e) {\n  const { status } = e.response\n  console.log('fail', status)\n}\n```",
+      "solution": "정답 근거: axios는 `validateStatus`의 기본 규칙으로 상태 코드가 200대일 때만 성공으로 보고 그 밖의 응답은 오류로 던진다. 풀이: `404`는 `await axios.get`에서 예외가 되어 `catch`가 `e.response.status`인 `404`를 출력한다. 주의점: 서버에 연결하지 못한 경우에는 `e.response`가 없으므로 접근하기 전에 확인한다.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "`fail 404`가 출력되며 axios는 2xx가 아닌 상태를 오류로 던진다"
+        },
+        {
+          "id": "b",
+          "text": "`ok 404`가 출력되며 응답이 오기만 하면 상태와 관계없이 성공이다"
+        },
+        {
+          "id": "c",
+          "text": "`fail undefined`가 출력되며 HTTP 오류에는 `response`가 없다"
+        },
+        {
+          "id": "d",
+          "text": "아무것도 출력되지 않으며 `404`는 `await`가 끝나지 않게 만든다"
+        }
+      ],
+      "choiceExplanations": {
+        "a": "axios는 기본 설정에서 상태 코드가 2xx 범위를 벗어나면 약속을 거부한다. `catch`가 실행되고 `e.response.status`에 `404`가 담긴다.",
+        "b": "응답이 와도 상태가 2xx가 아니면 axios는 성공으로 처리하지 않는다. `try` 블록은 끝까지 가지 못한다.",
+        "c": "HTTP 오류 응답은 `e.response`에 상태와 본문을 담는다. `response`가 없는 것은 서버에 닿지 못한 네트워크 오류일 때이다.",
+        "d": "응답이 도착하면 `await`는 정상적으로 끝나고 오류이면 `catch`로 이어진다. 멈추는 일이 없다."
+      }
+    },
+    {
+      "title": "await 뒤에서 등록한 생명주기 훅",
+      "topics": [
+        "async"
+      ],
+      "tags": [
+        "composable-reuse"
+      ],
+      "group": "async",
+      "type": "mc",
+      "revision": 1,
+      "sourceRefs": [
+        "VUE-L07 composable p.19-22",
+        "VUE-L03 생명주기 p.37-40"
+      ],
+      "difficulty": 3,
+      "verification": "run",
+      "correctChoiceId": "c",
+      "id": "vue-03-q19",
+      "stem": "다음 컴포저블을 `<script setup>`에서 호출하고 컴포넌트를 마운트했다. 충분히 기다린 뒤의 결과로 알맞은 것은?\n\n```js\nimport { onMounted } from 'vue'\n\nexport async function useData() {\n  await Promise.resolve()\n  onMounted(() => {\n    console.log('ready')\n  })\n}\n```\n\n```vue\n<script setup>\nimport { useData } from './useData.js'\nuseData()\n</script>\n<template>\n  <p>화면</p>\n</template>\n```",
+      "solution": "정답 근거: `onMounted` 같은 훅은 `setup`이 동기적으로 실행되는 동안 호출해야 현재 컴포넌트에 연결된다. 풀이: `await Promise.resolve()` 뒤에서는 활성 컴포넌트가 없어 `onMounted is called when there is no active component instance` 경고가 나오고 `ready`는 출력되지 않는다. `await` 앞으로 훅 등록을 옮기면 `ready`가 출력된다.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "`ready`가 마운트 직후 출력되며 `await`가 끝나면 훅이 등록된다"
+        },
+        {
+          "id": "b",
+          "text": "`ready`가 두 번 출력되며 컴포저블과 컴포넌트가 각각 훅을 등록한다"
+        },
+        {
+          "id": "c",
+          "text": "`ready`는 출력되지 않으며 `await` 뒤라서 경고가 나온다"
+        },
+        {
+          "id": "d",
+          "text": "오류가 나며 `onMounted`는 컴포저블 안에서 쓸 수 없다"
+        }
+      ],
+      "choiceExplanations": {
+        "a": "`await` 뒤에는 컴포넌트와의 연결이 끊겨 있어 훅이 등록되지 않는다. 출력되지 않는다.",
+        "b": "훅은 컴포넌트마다 등록되며 이 코드에서는 등록 자체가 실패한다. 출력은 없다.",
+        "c": "훅은 `setup`이 동기적으로 실행되는 동안에만 현재 컴포넌트에 등록된다. `await`로 기다린 뒤에는 활성 컴포넌트가 없어 `onMounted`가 등록되지 않고 경고가 난다.",
+        "d": "컴포저블 안에서 `onMounted`를 쓰는 것은 일반적인 방식이다. 문제는 호출 시점이 `await` 뒤라는 점이다."
+      }
+    },
+    {
+      "title": "화살표 함수로 만든 Option 스토어 액션",
+      "topics": [
+        "store"
+      ],
+      "tags": [
+        "pinia-state-action"
+      ],
+      "group": "store",
+      "type": "mc",
+      "revision": 1,
+      "sourceRefs": [
+        "VUE-L09 Pinia p.15"
+      ],
+      "difficulty": 3,
+      "verification": "run",
+      "correctChoiceId": "a",
+      "id": "vue-03-q20",
+      "stem": "다음 Option 스토어를 만든 뒤 `useCount().inc()`를 호출했다. 결과로 알맞은 것은?\n\n```js\nimport { defineStore } from 'pinia'\n\nexport const useCount =\n  defineStore('count', {\n    state: () => ({ n: 0 }),\n    actions: {\n      inc: () => {\n        this.n++\n      }\n    }\n  })\n```",
+      "solution": "정답 근거: Option 스토어의 액션은 호출될 때 `this`가 스토어로 바인딩되는 일반 함수여야 한다. 풀이: 화살표 함수 `inc`는 `this`가 모듈 수준의 `undefined`여서 `this.n++`에서 `TypeError`가 난다. `inc() { this.n++ }`처럼 메서드로 쓰면 `n`이 `1`이 된다. 주의점: 액션과 게터에서 `this`를 쓰면 화살표 함수를 피한다.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "`this`가 없어 `TypeError`가 난다"
+        },
+        {
+          "id": "b",
+          "text": "`n`이 `1`이 되며 화살표 함수에서도 `this`는 스토어를 가리킨다"
+        },
+        {
+          "id": "c",
+          "text": "`n`이 `0`으로 남으며 오류 없이 아무 일도 하지 않는다"
+        },
+        {
+          "id": "d",
+          "text": "`n`이 `1`이 되지만 `this`를 쓴 것에 대한 경고가 출력된다"
+        }
+      ],
+      "choiceExplanations": {
+        "a": "화살표 함수는 자기만의 `this`를 갖지 않아 모듈의 `this`인 `undefined`를 참조한다. 액션에서 스토어를 가리키려면 일반 함수로 써야 한다.",
+        "b": "화살표 함수는 `this`를 바인딩하지 않으므로 스토어를 가리키지 않는다. 호출하면 오류가 난다.",
+        "c": "`undefined`의 속성을 읽는 코드이므로 조용히 넘어가지 않고 `TypeError`가 던져진다.",
+        "d": "경고가 아니라 오류가 던져지고 값도 바뀌지 않는다."
+      }
+    },
+    {
+      "title": "컴포넌트 수명과 상태 수명의 차이",
+      "topics": [
+        "store"
+      ],
+      "tags": [
+        "local-vs-shared"
+      ],
+      "group": "store",
+      "type": "mc",
+      "revision": 1,
+      "sourceRefs": [
+        "VUE-L09 상태 관리 p.7-8",
+        "VUE-L09 Pinia p.12-17"
+      ],
+      "difficulty": 3,
+      "verification": "run",
+      "correctChoiceId": "d",
+      "id": "vue-03-q21",
+      "stem": "다음 `Local`은 컴포넌트의 `ref`를, `Shared`는 Pinia 스토어를 쓴다. 두 버튼을 각각 한 번씩 눌러 `1`로 만든 뒤 토글 버튼을 두 번 눌러 컴포넌트를 껐다 다시 켰다. 다시 나타난 두 버튼의 값으로 알맞은 것은?\n\n```vue\n<script setup>\nimport { ref } from 'vue'\nconst n = ref(0)\n</script>\n<template>\n  <button class=\"l\" @click=\"n++\">\n    {{ n }}\n  </button>\n</template>\n```\n\n```vue\n<script setup>\nimport { useCount } from './count.js'\nconst store = useCount()\n</script>\n<template>\n  <button\n    class=\"s\"\n    @click=\"store.n++\"\n  >\n    {{ store.n }}\n  </button>\n</template>\n```\n\n```vue\n<script setup>\nimport { ref } from 'vue'\nimport Local from './Local.vue'\nimport Shared from './Shared.vue'\nconst show = ref(true)\n</script>\n<template>\n  <button\n    class=\"t\"\n    @click=\"show = !show\"\n  >\n    toggle\n  </button>\n  <template v-if=\"show\">\n    <Local />\n    <Shared />\n  </template>\n</template>\n```",
+      "solution": "정답 근거: 컴포넌트의 지역 상태는 컴포넌트 인스턴스와 수명이 같고 Pinia 스토어의 상태는 앱이 살아 있는 동안 유지된다. 풀이: 토글로 컴포넌트를 제거했다 다시 만들면 `Local`은 새 `ref`가 `0`에서 시작하고 `Shared`는 스토어의 `1`을 그대로 읽는다. 선택 기준: 화면을 떠났다 돌아와도 남겨야 하는 값은 스토어에 둔다.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "둘 다 `1`이며 `v-if`는 컴포넌트의 지역 상태까지 보존한다"
+        },
+        {
+          "id": "b",
+          "text": "둘 다 `0`이며 컴포넌트가 사라지면 스토어도 함께 초기화된다"
+        },
+        {
+          "id": "c",
+          "text": "`Local`은 `1`이고 `Shared`는 `0`이며 지역 상태만 보존된다"
+        },
+        {
+          "id": "d",
+          "text": "`Local`은 `0`이고 `Shared`는 `1`이며 스토어만 컴포넌트 수명과 무관하다"
+        }
+      ],
+      "choiceExplanations": {
+        "a": "`v-if`가 거짓이면 컴포넌트는 제거되며 지역 상태도 함께 사라진다. 보존되는 것은 스토어의 상태뿐이다.",
+        "b": "스토어는 컴포넌트가 아니라 앱에 속하므로 컴포넌트가 사라져도 초기화되지 않는다.",
+        "c": "보존되는 쪽이 반대이다. 지역 상태는 컴포넌트와 함께 사라지고 스토어가 값을 유지한다.",
+        "d": "`v-if`로 컴포넌트를 제거하면 `setup`의 지역 `ref`는 함께 사라지고 다시 켜면 초깃값으로 새로 만들어진다. 스토어는 앱 수준에 있어 컴포넌트의 수명과 무관하게 값을 유지한다."
+      }
+    },
+    {
+      "title": "Vite 개발 서버를 실행하는 스크립트 이름",
+      "topics": [
+        "foundation"
+      ],
+      "tags": [
+        "spa-vite"
+      ],
+      "group": "foundation",
+      "type": "short",
+      "revision": 1,
+      "sourceRefs": [
+        "VUE-L01 SPA와 Vite p.41-42",
+        "https://vite.dev/guide/"
+      ],
+      "difficulty": 1,
+      "verification": "review",
+      "acceptedAnswers": [
+        "dev"
+      ],
+      "normalization": "caseFold",
+      "id": "vue-03-q22",
+      "stem": "Vite로 만든 Vue 프로젝트에서 로컬 개발 서버를 실행하는 명령은 `npm run ___`이다. `package.json`의 `scripts`에 등록된 이 스크립트의 이름을 쓰시오.",
+      "solution": "정답: dev. 허용 표기: 대소문자는 구분하지 않는다. 근거: Vite의 Vue 프로젝트 템플릿은 `scripts`에 `dev`(개발 서버), `build`(배포 파일 생성), `preview`(빌드 결과 미리보기)를 둔다. 비교: `npm run build`는 서버를 띄우지 않고 `dist` 폴더를 만든다.",
+      "choices": [],
+      "choiceExplanations": {}
+    },
+    {
+      "title": "한 번만 렌더링하는 디렉티브",
+      "topics": [
+        "template"
+      ],
+      "tags": [
+        "directive-choice"
+      ],
+      "group": "template",
+      "type": "short",
+      "revision": 1,
+      "sourceRefs": [
+        "VUE-L02 디렉티브 p.4"
+      ],
+      "difficulty": 2,
+      "verification": "run",
+      "acceptedAnswers": [
+        "v-once",
+        "once"
+      ],
+      "normalization": "caseFold",
+      "id": "vue-03-q23",
+      "stem": "`<p ___>{{ n }}</p>`처럼 요소를 처음 한 번만 렌더링하고 이후 `n`이 바뀌어도 갱신하지 않게 하는 디렉티브의 이름을 쓰시오. `v-`를 포함해 써도 된다.",
+      "solution": "정답: v-once. 허용 표기: `once`도 정답이며 대소문자는 구분하지 않는다. 근거: `v-once`가 붙은 요소는 처음 렌더링한 내용을 그대로 두고 이후 갱신을 건너뛴다. 실행해 버튼을 누르면 `v-once`가 없는 `<span>`은 `1`이 되고 `<p>`는 `0`으로 남는다. 주의점: 바뀌지 않는 큰 정적 내용에만 쓴다.",
+      "choices": [],
+      "choiceExplanations": {}
+    },
+    {
+      "title": "체크 상태에 대응하는 값을 정하는 속성",
+      "topics": [
+        "template"
+      ],
+      "tags": [
+        "v-model-form"
+      ],
+      "group": "template",
+      "type": "short",
+      "revision": 1,
+      "sourceRefs": [
+        "VUE-L02 폼 입력 바인딩 p.38"
+      ],
+      "difficulty": 2,
+      "verification": "run",
+      "acceptedAnswers": [
+        "true-value",
+        ":true-value"
+      ],
+      "normalization": "caseFold",
+      "id": "vue-03-q24",
+      "stem": "체크박스에 `v-model`을 쓰면 기본으로 `true`와 `false`가 저장된다. `<input type=\"checkbox\" v-model=\"agree\" ___=\"Y\" false-value=\"N\" />`처럼 체크되었을 때 저장할 값을 정하는 속성의 이름을 쓰시오.",
+      "solution": "정답: true-value. 허용 표기: `:true-value`도 정답이며 대소문자는 구분하지 않는다. 근거: `true-value`와 `false-value`는 체크 상태에 따라 `v-model`에 저장할 값을 바꾼다. 실행해 체크하면 `agree`가 `Y`가 되고 해제하면 `N`이 된다.",
+      "choices": [],
+      "choiceExplanations": {}
+    },
+    {
+      "title": "reactive 객체의 속성을 ref로 바꾸는 함수",
+      "topics": [
+        "reactivity"
+      ],
+      "tags": [
+        "ref-reactive"
+      ],
+      "group": "reactivity",
+      "type": "short",
+      "revision": 1,
+      "sourceRefs": [
+        "VUE-L01 반응성과 ref p.22-23"
+      ],
+      "difficulty": 2,
+      "verification": "run",
+      "acceptedAnswers": [
+        "toRefs"
+      ],
+      "normalization": "trim",
+      "id": "vue-03-q25",
+      "stem": "`reactive` 객체 `state`의 속성을 `const { count } = ___(state)`처럼 구조 분해해도 반응성이 유지되도록 각 속성을 `ref`로 바꿔 주는 Vue 함수의 이름을 쓰시오. API 이름이므로 대소문자를 구분한다.",
+      "solution": "정답: toRefs. 허용 표기: 앞뒤 공백은 무시하며 대소문자는 구분한다. 근거: `toRefs(state)`는 각 속성이 원본과 연결된 `ref`인 객체를 돌려준다. 실행해 `state.count`를 바꾸면 꺼낸 `count.value`도 같은 값이 된다. 비교: 속성 하나만 바꿀 때는 `toRef(state, 'count')`를 쓴다.",
+      "choices": [],
+      "choiceExplanations": {}
+    },
+    {
+      "title": "의존 값을 자동 추적하며 즉시 실행하는 감시 함수",
+      "topics": [
+        "reactivity"
+      ],
+      "tags": [
+        "watch-effect"
+      ],
+      "group": "reactivity",
+      "type": "short",
+      "revision": 1,
+      "sourceRefs": [
+        "VUE-L03 감시자 p.29-34"
+      ],
+      "difficulty": 2,
+      "verification": "run",
+      "acceptedAnswers": [
+        "watchEffect"
+      ],
+      "normalization": "trim",
+      "id": "vue-03-q26",
+      "stem": "콜백 안에서 읽은 반응형 값을 자동으로 추적하고 등록하는 즉시 콜백을 한 번 실행한 뒤 그 값이 바뀔 때마다 다시 실행하는 Vue 함수의 이름을 쓰시오. API 이름이므로 대소문자를 구분한다.",
+      "solution": "정답: watchEffect. 허용 표기: 앞뒤 공백은 무시하며 대소문자는 구분한다. 근거: `watchEffect`는 감시 대상을 따로 적지 않고 콜백이 읽은 반응형 값을 의존으로 삼으며 등록 시점에 즉시 실행한다. 실행하면 처음에 한 번, 값이 바뀐 뒤 한 번 더 실행된다. 비교: `watch`는 감시 대상을 지정하며 기본적으로 즉시 실행하지 않는다.",
+      "choices": [],
+      "choiceExplanations": {}
+    },
+    {
+      "title": "보낼 이벤트를 선언하는 컴파일러 매크로",
+      "topics": [
+        "component"
+      ],
+      "tags": [
+        "emit-event"
+      ],
+      "group": "component",
+      "type": "short",
+      "revision": 1,
+      "sourceRefs": [
+        "VUE-L04 이벤트 p.37-39"
+      ],
+      "difficulty": 2,
+      "verification": "run",
+      "acceptedAnswers": [
+        "defineEmits"
+      ],
+      "normalization": "trim",
+      "id": "vue-03-q27",
+      "stem": "`<script setup>`에서 `const emit = ___(['go'])`처럼 자식이 부모에게 보낼 이벤트 이름을 선언하고 `emit` 함수를 얻는 컴파일러 매크로의 이름을 쓰시오. 이 매크로는 `import` 없이 쓴다. API 이름이므로 대소문자를 구분한다.",
+      "solution": "정답: defineEmits. 허용 표기: 앞뒤 공백은 무시하며 대소문자는 구분한다. 근거: `defineEmits`는 컴포넌트가 내보내는 이벤트를 선언하고 `emit` 함수를 반환한다. 실행해 버튼을 누르면 부모의 `@go` 핸들러가 한 번 실행된다. 비교: 받는 값은 `defineProps`로 선언한다.",
+      "choices": [],
+      "choiceExplanations": {}
+    },
+    {
+      "title": "router.back()과 같은 go의 인자",
+      "topics": [
+        "router"
+      ],
+      "tags": [
+        "route-config"
+      ],
+      "group": "router",
+      "type": "short",
+      "revision": 1,
+      "sourceRefs": [
+        "VUE-L06 라우터 이동 p.21-22"
+      ],
+      "difficulty": 2,
+      "verification": "run",
+      "acceptedAnswers": [
+        "-1"
+      ],
+      "normalization": "trim",
+      "id": "vue-03-q28",
+      "stem": "`router.go(___)`는 방문 기록에서 한 단계 뒤로 이동하는 `router.back()`과 같은 동작을 한다. 빈칸에 들어갈 정수를 쓰시오.",
+      "solution": "정답: -1. 허용 표기: 앞뒤 공백은 무시한다. 근거: `router.go(n)`은 기록에서 `n`만큼 이동하며 음수는 뒤로, 양수는 앞으로 이동한다. 실행해 `/a`, `/b`로 이동한 뒤 `go(-1)`을 호출하면 `/a`로 돌아온다. 비교: `router.forward()`는 `go(1)`과 같다.",
+      "choices": [],
+      "choiceExplanations": {}
+    },
+    {
+      "title": "공통 설정을 가진 axios 인스턴스를 만드는 메서드",
+      "topics": [
+        "async"
+      ],
+      "tags": [
+        "axios-request"
+      ],
+      "group": "async",
+      "type": "short",
+      "revision": 1,
+      "sourceRefs": [
+        "VUE-L07 Axios 요청 p.8-11"
+      ],
+      "difficulty": 1,
+      "verification": "run",
+      "acceptedAnswers": [
+        "create"
+      ],
+      "normalization": "caseFold",
+      "id": "vue-03-q29",
+      "stem": "`const api = axios.___({ baseURL: '/api' })`처럼 기본 주소 같은 공통 설정을 가진 별도의 axios 인스턴스를 만드는 메서드의 이름을 쓰시오.",
+      "solution": "정답: create. 허용 표기: 대소문자는 구분하지 않는다. 근거: `axios.create(config)`는 `baseURL`과 `headers` 같은 공통 설정을 가진 새 인스턴스를 만들어 이후 요청마다 설정을 반복하지 않게 한다. 실행하면 만든 인스턴스의 기본 `baseURL`이 `/api`이다.",
+      "choices": [],
+      "choiceExplanations": {}
+    },
+    {
+      "title": "앱에 설치할 Pinia 인스턴스를 만드는 함수",
+      "topics": [
+        "store"
+      ],
+      "tags": [
+        "pinia-state-action"
+      ],
+      "group": "store",
+      "type": "short",
+      "revision": 1,
+      "sourceRefs": [
+        "VUE-L09 Pinia p.12-17"
+      ],
+      "difficulty": 1,
+      "verification": "run",
+      "acceptedAnswers": [
+        "createPinia"
+      ],
+      "normalization": "trim",
+      "id": "vue-03-q30",
+      "stem": "`app.use(___())`처럼 앱에 스토어를 쓸 수 있게 설치하려고 Pinia 인스턴스를 만드는 함수의 이름을 쓰시오. API 이름이므로 대소문자를 구분한다.",
+      "solution": "정답: createPinia. 허용 표기: 앞뒤 공백은 무시하며 대소문자는 구분한다. 근거: `createPinia()`가 만든 인스턴스를 `app.use`로 설치해야 컴포넌트에서 `defineStore`로 만든 스토어를 쓸 수 있다. 실행하면 인스턴스를 활성화한 뒤 스토어의 초기 상태를 읽을 수 있다. 비교: `defineStore`는 스토어 하나를 정의하는 함수이다.",
+      "choices": [],
+      "choiceExplanations": {}
+    },
+    {
+      "title": "쓰지 않는 값을 하위로 넘기는 두 방법의 비교",
+      "topics": [
+        "component"
+      ],
+      "tags": [
+        "props-oneway",
+        "provide-inject"
+      ],
+      "group": "component",
+      "type": "essay",
+      "revision": 1,
+      "sourceRefs": [
+        "VUE-L05 provide와 inject p.8-11",
+        "VUE-L04 props p.27"
+      ],
+      "difficulty": 3,
+      "verification": "run",
+      "rubric": [
+        {
+          "id": "r0",
+          "criterion": "현재는 `App`이 `Mid`에 props로 넘기고 `Mid`가 다시 `Deep`에 넘기는 단계별 전달이며 값이 바뀌면 각 단계의 props가 갱신되어 화면이 바뀐다고 서술한다",
+          "points": 2
+        },
+        {
+          "id": "r1",
+          "criterion": "`App`에서 `provide('theme', theme)`로 제공하고 `Deep`에서 `inject('theme')`로 받으면 `Mid`의 전달 코드를 지울 수 있다고 서술한다",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "반응성을 유지하려면 `theme.value`가 아니라 `ref` 자체를 제공해야 한다고 서술한다",
+          "points": 2
+        },
+        {
+          "id": "r3",
+          "criterion": "props는 데이터 출처와 흐름이 코드에 드러나 추적과 재사용이 쉽지만 층이 깊으면 중간 컴포넌트가 번거롭다고 서술하고 `provide/inject`는 중간 코드가 줄지만 출처가 암시적이라 추적이 어렵다고 서술한다",
+          "points": 2
+        },
+        {
+          "id": "r4",
+          "criterion": "가까운 부모와 자식 사이나 컴포넌트 계약을 분명히 해야 하면 props를, 여러 층 아래 다수의 자손이 공통으로 쓰는 값이면 `provide/inject`를 고른다는 기준을 서술한다",
+          "points": 2
+        }
+      ],
+      "modelAnswer": "**(1)** 값은 `App`의 `theme` → `Mid`의 props → `Deep`의 props 순으로 단계마다 전달된다. `dark` 버튼이 `theme`을 바꾸면 `App`이 다시 렌더링되어 `Mid`에 새 값이 내려가고 `Mid`가 다시 `Deep`에 내려보내 `Deep`의 `<p>`가 `dark`로 바뀐다.\n\n**(2)** `App`에서 `provide('theme', theme)`를 호출하고 `Deep`에서 `const theme = inject('theme')`로 받는다. `Mid`는 `theme`을 몰라도 되어 props 선언과 전달이 사라진다. 이때 `theme.value`가 아니라 `ref` 자체를 제공해야 `Deep`이 같은 `ref`를 읽어 버튼을 누르면 `dark`로 갱신된다.\n\n**(3)** props 방식은 흐름이 코드에 그대로 드러나 추적하기 쉽고 컴포넌트의 입력이 분명하지만 중간 컴포넌트가 쓰지 않는 값도 선언하고 넘겨야 한다. `provide/inject`는 중간 컴포넌트가 깨끗해지지만 값이 어디서 오는지 코드만 봐서는 알기 어렵고 제공자와 소비자가 키 이름으로 느슨하게 묶인다.\n\n**(4)** 한두 단계 안에서 전달하거나 컴포넌트의 입력을 분명히 해야 하면 props를 고른다. 테마나 언어처럼 여러 층 아래의 많은 자손이 공통으로 쓰는 값이면 `provide/inject`를 고르되 바꾸는 쪽은 제공자가 함수로 내려주어 책임을 분명히 한다.",
+      "id": "vue-03-q31",
+      "stem": "다음 `App`은 `theme`을 가지고 있고 `Mid`는 이 값을 쓰지 않은 채 `Deep`에 그대로 넘기기만 한다. (1) 현재 방식에서 값이 `App`에서 `Deep`까지 전달되는 흐름과 `dark` 버튼을 눌렀을 때 화면이 갱신되는 과정 (2) `provide`와 `inject`로 바꾸는 방법과 버튼을 눌러도 `Deep`이 갱신되려면 무엇을 제공해야 하는지 (3) 두 방법 각각의 장점과 단점 (4) 어떤 상황에서 어느 쪽을 고를지를 순서대로 설명하시오.\n\n```vue\n<script setup>\nimport { ref } from 'vue'\nimport Mid from './Mid.vue'\nconst theme = ref('light')\n</script>\n<template>\n  <button @click=\"theme = 'dark'\">\n    dark\n  </button>\n  <Mid :theme=\"theme\" />\n</template>\n```\n\n```vue\n<script setup>\nimport Deep from './Deep.vue'\ndefineProps(['theme'])\n</script>\n<template>\n  <Deep :theme=\"theme\" />\n</template>\n```\n\n```vue\n<script setup>\ndefineProps(['theme'])\n</script>\n<template>\n  <p>{{ theme }}</p>\n</template>\n```",
+      "solution": "채점 방법: 다섯 기준을 각각 2점으로 채점한다. 기준마다 핵심어가 있으면 2점 일부만 맞으면 1점 없으면 0점이다. 누락 예시: `provide('theme', theme.value)`로 제공한다고 쓴 답안은 반응성이 유지되지 않으므로 r2를 받지 못한다. 어느 한쪽의 장점만 쓰고 단점이나 선택 기준이 없으면 r3과 r4를 일부만 받는다. 모범답안을 열어 본 것은 정답으로 기록되지 않는다.",
+      "choices": [],
+      "choiceExplanations": {}
+    },
+    {
+      "title": "화면 이동 뒤에도 유지할 필터와 화면별 입력값의 위치",
+      "topics": [
+        "integration"
+      ],
+      "tags": [
+        "state-placement"
+      ],
+      "group": "integration",
+      "type": "essay",
+      "revision": 1,
+      "sourceRefs": [
+        "VUE-L09 상태 관리 p.7-8",
+        "VUE-L09 Pinia p.12-17",
+        "VUE-L06 라우트 설정 p.19-24"
+      ],
+      "difficulty": 3,
+      "verification": "run",
+      "rubric": [
+        {
+          "id": "r0",
+          "criterion": "다른 경로로 이동하면 목록 컴포넌트가 제거되어 `setup`의 지역 `ref`인 `filter`도 함께 사라지고 돌아오면 초깃값으로 새로 만들어진다고 서술한다",
+          "points": 2
+        },
+        {
+          "id": "r1",
+          "criterion": "필터는 화면을 떠났다 돌아와도 남아야 하므로 컴포넌트 수명과 무관한 Pinia 스토어에 둔다고 서술한다. 주소의 쿼리에 두는 방식도 근거가 있으면 허용한다",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "메모는 상세 화면 안에서만 쓰고 벗어나면 버려도 되므로 컴포넌트의 지역 `ref`로 두는 것이 알맞다고 서술한다",
+          "points": 2
+        },
+        {
+          "id": "r3",
+          "criterion": "목록이 스토어의 `filter`를 `v-model` 등으로 읽고 바꾸며 돌아오면 같은 스토어 값을 다시 읽어 입력칸과 걸러진 목록이 복원된다고 서술한다",
+          "points": 2
+        },
+        {
+          "id": "r4",
+          "criterion": "값을 어디에 둘지는 얼마나 넓은 범위에서 공유하고 얼마나 오래 유지해야 하는지로 정하며 모든 상태를 스토어에 넣지 않는다는 기준을 서술한다",
+          "points": 2
+        }
+      ],
+      "modelAnswer": "**(1)** 라우터가 `/`에서 `/detail/...`로 이동하면 목록 컴포넌트가 제거되고 `setup`에서 만든 지역 `ref`인 `filter`도 함께 사라진다. `목록`으로 돌아오면 컴포넌트가 새로 만들어져 `filter`가 빈 문자열에서 다시 시작한다. 상세의 `memo`도 같은 이유로 매번 비어 있다.\n\n**(2)** 필터는 화면을 떠났다 돌아와도 남아야 하는 값이므로 컴포넌트 수명과 무관한 Pinia 스토어에 둔다. 목록과 다른 화면이 함께 읽을 수도 있다. 주소의 쿼리에 담으면 새로 고침과 공유에도 남지만 이 문제에서는 스토어가 단순하다.\n\n**(3)** 메모는 상세 화면 안에서만 쓰고 벗어나면 버려도 된다고 정했으므로 컴포넌트의 지역 `ref`로 둔다. 스토어에 올리면 필요 없이 앱 전체에 남아 다른 상품의 메모와 섞이는 문제도 생긴다.\n\n**(4)** 고친 뒤에는 목록의 입력칸이 스토어의 `filter`와 `v-model`로 연결된다. `키`를 입력하고 상세로 갔다가 돌아오면 목록이 새로 만들어져도 스토어에서 `키`를 읽어 입력칸과 걸러진 목록이 복원된다. `memo`는 상세가 제거될 때 사라져 다시 들어오면 비어 있다.\n\n**기준:** 여러 화면이 공유하거나 화면을 벗어나도 유지해야 하는 값만 스토어에 두고 한 화면 안에서 끝나는 값은 지역 상태로 둔다.",
+      "id": "vue-03-q32",
+      "stem": "다음 상품 목록과 상세 화면에서 사용자가 목록의 입력칸에 `키`를 입력해 목록을 걸러 본 뒤 상품을 눌러 상세로 갔다가 `목록` 링크로 돌아오면 입력칸이 비어 있고 목록도 처음 상태이다. 상세의 메모(`memo`)에 쓴 글도 목록으로 갔다 오면 없어진다. 팀은 필터는 돌아왔을 때 유지하고 메모는 상세 화면을 벗어나면 버려도 된다고 정했다. (1) 지금 필터가 사라지는 이유 (2) 필터를 어디에 두어야 하고 왜 그런지 (3) 메모를 어디에 두어야 하고 왜 그런지 (4) 고친 뒤 목록 → 상세 → 목록으로 이동할 때 두 값이 어떻게 되는지를 순서대로 설명하시오. `App.vue`에는 경로에 맞는 컴포넌트를 표시하는 자리가 있다고 가정한다.\n\n```vue\n<script setup>\nimport { ref, computed } from 'vue'\nconst filter = ref('')\nconst all = ['키보드', '마우스']\nconst shown = computed(() =>\n  all.filter(\n    (n) => n.includes(filter.value)\n  )\n)\n</script>\n<template>\n  <input v-model=\"filter\" />\n  <RouterLink\n    v-for=\"n in shown\"\n    :key=\"n\"\n    :to=\"'/detail/' + n\"\n  >\n    {{ n }}\n  </RouterLink>\n</template>\n```\n\n```vue\n<script setup>\nimport { ref } from 'vue'\nconst memo = ref('')\n</script>\n<template>\n  <textarea v-model=\"memo\" />\n  <RouterLink to=\"/\">목록</RouterLink>\n</template>\n```",
+      "solution": "채점 방법: 다섯 기준을 각각 2점으로 채점한다. 기준마다 핵심어가 있으면 2점 일부만 맞으면 1점 없으면 0점이다. 누락 예시: 메모까지 스토어에 둔다고 쓰면서 이유가 없으면 r2와 r4를 받지 못한다. 필터를 스토어에 둔다고만 쓰고 지금 사라지는 원인이 컴포넌트 제거라는 설명이 없으면 r0을 받지 못한다. 모범답안을 열어 본 것은 정답으로 기록되지 않는다.",
+      "choices": [],
+      "choiceExplanations": {}
+    }
+  ],
+  "questionIds": [
+    "vue-03-q01",
+    "vue-03-q02",
+    "vue-03-q03",
+    "vue-03-q04",
+    "vue-03-q05",
+    "vue-03-q06",
+    "vue-03-q07",
+    "vue-03-q08",
+    "vue-03-q09",
+    "vue-03-q10",
+    "vue-03-q11",
+    "vue-03-q12",
+    "vue-03-q13",
+    "vue-03-q14",
+    "vue-03-q15",
+    "vue-03-q16",
+    "vue-03-q17",
+    "vue-03-q18",
+    "vue-03-q19",
+    "vue-03-q20",
+    "vue-03-q21",
+    "vue-03-q22",
+    "vue-03-q23",
+    "vue-03-q24",
+    "vue-03-q25",
+    "vue-03-q26",
+    "vue-03-q27",
+    "vue-03-q28",
+    "vue-03-q29",
+    "vue-03-q30",
+    "vue-03-q31",
+    "vue-03-q32"
+  ],
+  "counts": {
+    "mc": 21,
+    "short": 9,
+    "essay": 2,
+    "code": 0
+  },
+  "defaultChoiceOrders": {
+    "vue-03-q01": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "vue-03-q02": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "vue-03-q03": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "vue-03-q04": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "vue-03-q05": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "vue-03-q06": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "vue-03-q07": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "vue-03-q08": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "vue-03-q09": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "vue-03-q10": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "vue-03-q11": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "vue-03-q12": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "vue-03-q13": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "vue-03-q14": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "vue-03-q15": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "vue-03-q16": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "vue-03-q17": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "vue-03-q18": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "vue-03-q19": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "vue-03-q20": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "vue-03-q21": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ]
+  },
+  "contentVersion": "020eb3290a409dcd"
+}
