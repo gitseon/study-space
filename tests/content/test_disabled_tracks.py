@@ -23,10 +23,10 @@ class DisabledTrackTests(unittest.TestCase):
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
-    def test_only_sqld_and_vue_are_switched_off(self):
+    def test_only_sqld_is_switched_off(self):
         off = [track for track, info in build_data.TRACKS.items() if info.get("enabled") is False]
-        self.assertEqual(off, ["sqld", "vue"])
-        self.assertEqual(build_data.enabled_tracks(), [t for t in build_data.TRACKS if t not in ("sqld", "vue")])
+        self.assertEqual(off, ["sqld"])
+        self.assertEqual(build_data.enabled_tracks(), [t for t in build_data.TRACKS if t != "sqld"])
 
     def test_a_disabled_track_publishes_nothing(self):
         self.assertFalse([e for e in self.published if build_data.track_of(e) == "sqld"])
@@ -55,8 +55,8 @@ class DisabledTrackTests(unittest.TestCase):
         self.assertTrue(build_data.build_sw_test(ROOT / "source")["problems"])
 
     def test_the_other_tracks_are_unchanged(self):
-        self.assertEqual(set(self.manifest["tracks"]), {"algorithm", "frontend", "ai", "adsp", "backend", "spring"})
-        self.assertEqual(len(self.published), 20)
+        self.assertEqual(set(self.manifest["tracks"]), {"algorithm", "frontend", "ai", "adsp", "backend", "spring", "vue"})
+        self.assertEqual(len(self.published), 23)
         notes = {n["id"] for n in self.manifest["notes"] if n["file"]}
         self.assertEqual(notes, {"web-concepts", "ai-concepts", "backend-concepts", "db-concepts", "spring-concepts", "spring-cheatsheet"})
 

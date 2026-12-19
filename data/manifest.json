@@ -339,6 +339,57 @@
         "code": 0
       },
       "contentVersion": "cfb13fb914584099"
+    },
+    {
+      "id": "vue-01",
+      "revision": 1,
+      "kind": "subject",
+      "track": "vue",
+      "title": "Vue 1회",
+      "subtitle": "정상 동작 추적",
+      "practiceMinutes": 60,
+      "sourceScopeVersion": 1,
+      "counts": {
+        "mc": 21,
+        "short": 9,
+        "essay": 2,
+        "code": 0
+      },
+      "contentVersion": "a9d4c8e02cd9eefe"
+    },
+    {
+      "id": "vue-02",
+      "revision": 1,
+      "kind": "subject",
+      "track": "vue",
+      "title": "Vue 2회",
+      "subtitle": "오류 원인과 수정",
+      "practiceMinutes": 60,
+      "sourceScopeVersion": 1,
+      "counts": {
+        "mc": 21,
+        "short": 9,
+        "essay": 2,
+        "code": 0
+      },
+      "contentVersion": "4d12a0fee1f97f3d"
+    },
+    {
+      "id": "vue-03",
+      "revision": 1,
+      "kind": "subject",
+      "track": "vue",
+      "title": "Vue 3회",
+      "subtitle": "설계 선택과 경계 사례",
+      "practiceMinutes": 60,
+      "sourceScopeVersion": 1,
+      "counts": {
+        "mc": 21,
+        "short": 9,
+        "essay": 2,
+        "code": 0
+      },
+      "contentVersion": "020eb3290a409dcd"
     }
   ],
   "topics": {
@@ -679,6 +730,30 @@
           }
         ]
       }
+    },
+    "vue": {
+      "label": "Vue",
+      "topics": {
+        "foundation": "앱 구조와 SFC",
+        "template": "바인딩과 이벤트, 폼",
+        "reactivity": "반응성과 렌더링, 생명주기",
+        "component": "컴포넌트 간 데이터 전달",
+        "router": "경로와 화면 전환",
+        "async": "비동기 요청과 재사용",
+        "store": "Pinia와 공유 상태",
+        "integration": "화면 전환과 상태 변화 설명"
+      },
+      "topicCounts": {
+        "foundation": 9,
+        "template": 18,
+        "reactivity": 18,
+        "component": 18,
+        "router": 12,
+        "async": 9,
+        "store": 9,
+        "integration": 3
+      },
+      "studyLinks": {}
     }
   },
   "notes": [

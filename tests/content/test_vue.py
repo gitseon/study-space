@@ -52,10 +52,10 @@ class VueScopeTests(unittest.TestCase):
         for group, counts in SCOPE["groups"].items():
             self.assertEqual(set(counts), {"mc", "short", "essay"}, group)
 
-    def test_the_track_is_registered_but_not_published_while_it_is_written(self):
+    def test_the_track_is_registered_and_published(self):
         self.assertIn("vue", build_data.TRACKS)
-        self.assertFalse(build_data.is_published("vue"))
-        self.assertNotIn("vue", build_data.enabled_tracks())
+        self.assertTrue(build_data.is_published("vue"))
+        self.assertIn("vue", build_data.enabled_tracks())
 
 
 class VueBankTests(unittest.TestCase):
@@ -87,9 +87,9 @@ class VueBankTests(unittest.TestCase):
         exams = [make_exam(f"vue-0{i}", tags_from=only_first) for i in (1, 2, 3)]
         self.assertIn("tag-coverage", codes(*exams))
 
-    def test_a_single_draft_exam_skips_tag_coverage_while_the_track_is_disabled(self):
+    def test_a_single_exam_is_checked_for_tag_coverage_now_that_the_track_is_published(self):
         only_first = lambda g, n: [SCOPE["tags"][g][0]]
-        self.assertNotIn("tag-coverage", codes(make_exam("vue-01", tags_from=only_first)))
+        self.assertIn("tag-coverage", codes(make_exam("vue-01", tags_from=only_first)))
 
     def test_a_tag_outside_the_group_is_rejected(self):
         wrong = lambda g, n: [SCOPE["tags"]["router"][0]] if g == "template" else [SCOPE["tags"][g][0]]
