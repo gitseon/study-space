@@ -1,18 +1,17 @@
-// 문항 vue-03-q19 revision 1의 실행 사례. 지문의 코드를 그대로 실행하고 관찰한 값을 반환한다.
+// 문항 vue-03-q19 revision 2의 실행 사례. 지문의 코드를 그대로 실행하고 관찰한 값을 반환한다.
 const F = {
-  "useData.js": "import { onMounted } from 'vue'\n\nexport async function useData() {\n  await Promise.resolve()\n  onMounted(() => {\n    console.log('ready')\n  })\n}",
-  "App.vue": "<script setup>\nimport { useData } from './useData.js'\nuseData()\n</script>\n<template>\n  <p>화면</p>\n</template>"
+  "T.vue": "<script setup>\nimport { reactive } from 'vue'\nlet count = reactive(0)\nfunction inc() {\n  count++\n}\n</script>\n<template>\n  <button @click=\"inc\">+</button>\n  <p>{{ count }}</p>\n</template>"
 }
 
 export default async function (h) {
-  async function run(files) {
-    const App = await h.loadProject(files, 'App.vue')
-    const { logs, warns } = await h.withConsole(async () => {
-      await h.mount(App)
-      await new Promise((r) => setTimeout(r, 20))
-    })
-    return { logs, warned: warns.some((w) => w.includes('no active component instance')) }
-  }
-  const moved = F['useData.js'].replace("  await Promise.resolve()\n  onMounted(() => {\n    console.log('ready')\n  })", "  onMounted(() => {\n    console.log('ready')\n  })\n  await Promise.resolve()")
-  return { bug: await run(F), fixed: (await run({ ...F, 'useData.js': moved })).logs }
+  const C = await h.loadSfc(F['T.vue'], 'T')
+  let el
+  const r = await h.withConsole(async () => {
+    ({ el } = await h.mount(C))
+    await h.click(el.querySelector('button'))
+  })
+  const fixed = await h.loadSfc(F['T.vue'].replace("import { reactive }", "import { ref }").replace('let count = reactive(0)', 'const count = ref(0)').replace('count++', 'count.value++'), 'F')
+  const f = await h.mount(fixed)
+  await h.click(f.el.querySelector('button'))
+  return { text: h.text(el.querySelector('p')), warned: r.warns.some((w) => w.includes('cannot be made reactive')), fixed: h.text(f.el.querySelector('p')) }
 }

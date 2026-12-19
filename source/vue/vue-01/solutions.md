@@ -60,15 +60,15 @@
 
 ## question: vue-01-q06
 ### solution
-정답 근거: `v-bind="객체"`는 객체의 모든 프로퍼티를 한 번에 속성으로 바인딩한다. 풀이: `ref`는 템플릿에서 자동으로 풀리므로 `{ id: 'box', title: 'hello' }`가 전개되어 두 속성이 붙는다. 흔한 실수: 인자가 없으면 `v-bind`가 동작하지 않는다고 생각하는 것이다.
+정답 근거: `disabled` 같은 불리언 속성에서 Vue는 바인딩 값이 참이거나 빈 문자열이면 속성을 붙이고 `false`, `null`, `undefined`, `0` 같은 거짓 값이면 속성을 뺀다. 풀이: `a`는 빈 문자열이라 붙고 `b`는 `0`이라 빠지고 `c`는 `null`이라 빠지며 `d`는 `'false'`라는 비어 있지 않은 문자열이라 참으로 본다. 실행하면 A와 D만 비활성이다. 흔한 실수: 글자 `'false'`를 거짓 값으로 착각하는 것이다.
 ### choice-explanation: a
-인자 없이 `v-bind`에 객체를 주면 객체의 각 키가 속성 이름이 되고 값이 속성 값이 된다.
+불리언 속성은 값이 참이거나 빈 문자열이면 붙는다. `a`는 빈 문자열이고 `d`는 비어 있지 않은 문자열이라 참이므로 둘 다 `disabled`가 붙는다.
 ### choice-explanation: b
-`attrs`는 속성 이름이 아니라 속성 묶음을 담은 변수이다.
+`0`과 `null`은 거짓 값이라 속성이 빠지고 이 두 버튼은 활성 상태이다. 비활성이 되는 버튼을 반대로 고른 것이다.
 ### choice-explanation: c
-변수 이름이 속성 값으로 들어가지 않고 객체 안의 값이 쓰인다.
+빈 문자열도 불리언 속성에서는 붙은 것으로 본다. `disabled=""`처럼 값 없이 쓴 속성과 같다.
 ### choice-explanation: d
-`v-bind`는 Vue가 처리하는 디렉티브이므로 결과 HTML에 그대로 남지 않는다.
+`0`은 거짓 값이라 속성이 빠진다. 숫자라서 값이 있다고 보지 않는다.
 
 ## question: vue-01-q07
 ### solution
@@ -180,15 +180,15 @@
 
 ## question: vue-01-q16
 ### solution
-정답 근거: `beforeEach` 가드는 `to`와 `from`을 받고 반환값으로 이동을 제어한다. `false`는 취소하고 위치 객체는 그 위치로의 리다이렉트이며 반환값이 없으면 이동을 허용한다. 풀이: `to`는 `needAuth`가 `true`이고 로그인하지 않았으므로 `{ name: 'login' }`이 반환되어 `/login`으로 이동한다. 주의점: 이름이 `login`인 라우트의 경로가 `/login`이어야 한다는 전제가 지문에 있다.
+정답 근거: 내비게이션 흐름은 전역 `beforeEach`에서 시작해 라우트 설정의 `beforeEnter`와 전역 `beforeResolve`를 지나 이동이 확정된 뒤 전역 `afterEach`로 끝난다. 풀이: `/`에서 `/a`로 가면 `each` → `enter` → `resolve` → `after`가 순서대로 기록된다. 실행해도 같은 순서가 나온다. 주의점: 떠나는 컴포넌트의 `beforeRouteLeave`는 이 모든 것보다 먼저이고 `afterEach`는 이동을 막지 못한다.
 ### choice-explanation: a
-이동을 단순히 취소하는 것은 `false`를 반환할 때이다. 여기서는 위치 객체를 반환한다.
+라우트 단위 `beforeEnter`가 전역 `beforeEach`보다 먼저 실행되지는 않는다. 전역 가드가 가장 먼저이다.
 ### choice-explanation: b
-`to.meta`는 가드에서 읽는 정보이고 이 가드는 그 값으로 이동을 바꾼다.
+`beforeResolve`는 라우트의 `beforeEnter`와 비동기 컴포넌트 처리가 끝난 뒤에 실행된다.
 ### choice-explanation: c
-가드가 위치 객체를 반환하면 원래 이동은 취소되고 그 위치로 새로 이동한다.
+전역 `beforeEach`가 먼저 실행되고 라우트의 `beforeEnter`와 전역 `beforeResolve`가 차례로 실행된 뒤 이동이 확정되어 `afterEach`가 실행된다.
 ### choice-explanation: d
-목적지를 쿼리에 붙이는 동작은 자동이 아니며 가드가 반환한 위치에 쿼리가 없다.
+`afterEach`는 이동이 확정된 뒤에 실행되므로 `beforeResolve`보다 앞설 수 없다.
 
 ## question: vue-01-q17
 ### solution
@@ -204,27 +204,27 @@
 
 ## question: vue-01-q18
 ### solution
-정답 근거: `axios.create`의 `baseURL`은 상대 경로 요청 앞에 붙고 `params` 객체는 `?key=value` 쿼리로 직렬화된다. 풀이: `baseURL`과 `/users`가 합쳐져 `http://localhost:8080/api/users`가 되고 `page: 2`가 `?page=2`로 붙는다. 흔한 실수: 경로가 `/`로 시작하면 `baseURL`의 경로를 덮어쓴다고 생각하는 것이다. 절대 URL만 `baseURL`을 무시한다.
+정답 근거: props는 부모가 소유한 값이라 자식은 읽기만 한다. 변경은 자식이 `emit`으로 요청하고 부모가 핸들러에서 자기 상태를 바꾼다. 풀이: A는 `props.count++`가 읽기 전용 경고와 함께 무시되어 `0`이 유지된다. B를 누르면 부모의 `@add`가 `n++`를 실행해 `1`이 되고 새 값이 props로 내려와 `<span>`도 `1`이 된다. 실행으로 A 뒤 `0`과 `0`, B 뒤 `1`과 `1`을 확인했다. 흔한 실수: 자식의 직접 대입이 부모 값까지 바꾼다고 생각하는 것이다.
 ### choice-explanation: a
-`baseURL`에 요청 경로가 이어 붙고 `params`는 쿼리 문자열로 바뀐다.
+props는 자식이 읽기만 하는 값이라 A의 대입은 경고와 함께 무시된다. 값을 바꾸는 것은 부모이므로 B의 `emit`을 받은 부모가 `n`을 1로 올리고 그 값이 props로 내려온다.
 ### choice-explanation: b
-`baseURL`의 `/api` 경로는 버려지지 않고 요청 경로 앞에 유지된다.
+A의 `props.count++`는 대입이 막혀 값이 바뀌지 않는다. 올리는 것은 B뿐이다.
 ### choice-explanation: c
-`params`는 경로가 아니라 `?` 뒤의 쿼리 문자열이 된다.
+자식에는 props를 따로 고치는 복사본이 없다. `<span>`은 부모가 내려준 값을 그대로 보여 주므로 `<p>`와 같다.
 ### choice-explanation: d
-`url`은 `baseURL` 뒤의 경로로 쓰이고 쿼리 이름으로 쓰이지 않는다.
+이벤트 자체가 상태를 바꾸지는 않지만 부모가 `@add`로 받아 `n++`를 실행한다. 그래서 B 뒤에는 `1`이 된다.
 
 ## question: vue-01-q19
 ### solution
-정답 근거: composable은 상태를 가진 로직을 함수로 묶은 것이며 호출할 때마다 새 `ref`가 만들어진다. 풀이: `A`와 `B`는 서로 다른 `count`를 가지므로 `A`에서 두 번 증가해도 `B`는 `0`이다. 비교: 여러 컴포넌트가 하나의 상태를 공유해야 하면 composable이 아니라 스토어나 모듈 범위의 상태를 쓴다.
+정답 근거: `computed`는 다른 값에서 파생한 값을 읽는 시점에 계산해 돌려주고 `watch`는 감시 대상이 바뀐 뒤에 콜백을 실행해 부수 효과를 낸다. 풀이: 처음에는 `doubled`가 `2`이고 `copy`는 초깃값 `0`이므로 `2/0`이다. 버튼을 눌러 `a`가 `3`이 되면 `doubled`는 `6`이고 `watch`가 `copy`를 `6`으로 바꿔 `6/6`이 된다. 실행으로 `2/0`과 `6/6`을 확인했다. 주의점: 파생 값을 `watch`로 채우면 처음 값이 비는 문제가 생기므로 `computed`로 만든다.
 ### choice-explanation: a
-함수 안에서 `ref`를 만들므로 호출할 때마다 독립된 상태가 생긴다. `A`의 클릭은 `A`의 `count`만 바꾼다.
+`computed`는 읽을 때 계산해 처음부터 `2`이다. `watch`는 `a`가 바뀐 뒤에만 콜백을 실행하므로 처음 `copy`는 `0`이고 버튼을 누르면 `6`이 된다.
 ### choice-explanation: b
-상태는 함수 밖이 아니라 함수 안에서 만들어지므로 호출 사이에 공유되지 않는다.
+`watch`는 등록할 때 콜백을 실행하지 않는다. `immediate: true`를 주어야 처음에도 실행된다.
 ### choice-explanation: c
-반환한 것은 `ref` 자체이므로 구조 분해해도 반응성이 유지된다.
+`a`가 바뀌면 `watch` 콜백이 실행되어 `copy`도 `6`으로 갱신된다. 감시자도 변경에는 반응한다.
 ### choice-explanation: d
-다른 호출의 `count`는 서로 영향을 주지 않아 `B`는 `0`이다.
+`computed`는 처음 읽을 때 `a.value * 2`를 계산하므로 처음부터 `2`이다.
 
 ## question: vue-01-q20
 ### solution
@@ -252,7 +252,7 @@
 
 ## question: vue-01-q22
 ### solution
-정답: public. 허용 표기: 대소문자는 구분하지 않는다. 근거: Vite 프로젝트의 `public` 폴더는 소스에서 참조하지 않거나 항상 같은 이름이어야 하는 정적 파일을 두는 곳이며 `public/icon.png`는 `/icon.png`로 참조한다. 비교: `src/assets`의 파일은 `import`해서 쓰고 빌드 때 이름에 해시가 붙는다.
+정답: h. 허용 표기: `h()`도 정답이며 대소문자는 구분한다. 근거: `h(type, props, children)`는 VNode를 만든다. 템플릿은 컴파일되어 이 VNode를 만드는 렌더 함수가 되고 Vue가 이전 트리와 새 트리를 비교해 바뀐 부분만 DOM에 반영한다. 실행하면 `h('div', { id: 'box' }, '안녕')`의 `type`은 `div`이고 `props.id`는 `box`이다.
 
 ## question: vue-01-q23
 ### solution
@@ -280,7 +280,7 @@
 
 ## question: vue-01-q29
 ### solution
-정답: VITE_. 허용 표기: 밑줄이 없는 `VITE`도 정답이며 대소문자를 구분한다. 근거: Vite는 `VITE_`로 시작하는 변수만 클라이언트 코드에 노출하고 나머지는 노출하지 않는다. 그래서 `VITE_API_URL`은 `import.meta.env.VITE_API_URL`로 읽는다. 주의점: 접두사 없는 변수에 비밀 값을 두어야 빌드된 번들에 포함되지 않는다.
+정답: readonly. 허용 표기: `read-only`와 `read only`도 정답이며 대소문자는 구분하지 않는다. 근거: props는 읽기 전용으로 전달되어 대입하면 `Set operation on key "count" failed: target is readonly` 경고가 나오고 값은 그대로이다. 값의 주인은 부모라서 바꾸려면 `emit`으로 요청한다. 실행하면 대입 뒤에도 값이 `1`로 남는다.
 
 ## question: vue-01-q30
 ### solution
@@ -292,4 +292,4 @@
 
 ## question: vue-01-q32
 ### solution
-채점 방법: 다섯 기준을 각각 2점으로 채점한다. 기준마다 핵심어가 있으면 2점 일부만 맞으면 1점 없으면 0점이다. 누락 예시: 요청 주소를 `/api/products/마우스`처럼 이름으로 쓰면 r3을 받지 못한다. 상세 화면이 이동 직후 바로 이름을 보여 준다고 쓰고 응답을 기다리는 단계가 없으면 r4를 받지 못한다. 모범답안을 열어 본 것은 정답으로 기록되지 않는다.
+채점 방법: 다섯 기준을 각각 2점으로 채점한다. 기준마다 핵심어가 있으면 2점 일부만 맞으면 1점 없으면 0점이다. 누락 예시: 처음 합계가 `0`인 이유를 `watch`가 느리다고만 쓰고 등록할 때 실행하지 않는다는 설명이 없으면 r0을 받지 못한다. `computed`로 고치면서 처음 합계를 쓰지 않으면 r1을 일부만 받는다. 캐싱을 쓰지 않고 성능이 좋다고만 쓰면 r4를 받지 못한다. 모범답안을 열어 본 것은 정답으로 기록되지 않는다.

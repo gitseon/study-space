@@ -1,5 +1,7 @@
 import json
+import re
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -141,6 +143,52 @@ class VueSamplePipelineTests(unittest.TestCase):
             for text in (q["stem"], q["solution"]):
                 self.assertEqual(vq.text_issues(text), [], q["id"])
                 self.assertEqual(vq.frontend_code_issues(text), [], q["id"])
+
+
+class VueKeywordAlignmentTests(unittest.TestCase):
+    """The question bank follows source/vue/keyword.md: eight keyword lines, each with a section in the cheat sheet."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.keyword_lines = [l for l in (ROOT / "source" / "vue" / "keyword.md").read_text(encoding="utf-8-sig").splitlines() if l.strip()]
+        cls.note = (ROOT / "source" / "vue" / "Vue핵심 요약.md").read_text(encoding="utf-8-sig")
+        cls.titles = re.findall(r"(?m)^## (.+?)\s*$", cls.note)
+        cls.coverage = json.loads((ROOT / "source" / "vue" / "coverage-vue.json").read_text(encoding="utf-8-sig"))
+        with tempfile.TemporaryDirectory() as tmp:
+            cls.exams = [e for e in build_data.build_data(ROOT / "source", Path(tmp)) if build_data.track_of(e) == "vue"]
+
+    def test_keyword_file_has_eight_lines(self):
+        self.assertEqual(len(self.keyword_lines), 8)
+
+    def test_every_keyword_line_has_a_section_in_the_cheat_sheet(self):
+        self.assertEqual(len(self.titles), 8)
+        for number, (line, title) in enumerate(zip(self.keyword_lines, self.titles), start=1):
+            self.assertTrue(title.startswith(f"{number}. "), title)
+            # The heading is the part of the keyword line before the colon or the parenthesis.
+            heading = re.split(r"\s*[:(]", line, maxsplit=1)[0].strip()
+            plain = lambda t: re.sub(r"\s|및|와|과", "", t)
+            self.assertEqual(plain(heading), plain(title), line)
+
+    def test_the_coverage_sections_are_exactly_the_cheat_sheet_sections(self):
+        self.assertEqual({r["section"] for r in self.coverage["requirements"]}, set(self.titles))
+
+    def test_every_question_belongs_to_a_keyword(self):
+        listed = {q for r in self.coverage["requirements"] for k in r["keywords"] for q in k["questionIds"]}
+        every = {q["id"] for e in self.exams for q in e["questions"]}
+        self.assertEqual(len(every), 96)
+        self.assertEqual(every - listed, set())
+
+    def test_topics_outside_the_keywords_are_not_examined(self):
+        banned = {"axios-request", "composable-reuse", "env-variable", "spa-vite", "list-detail-flow", "request-failure-flow"}
+        used = {t for e in self.exams for q in e["questions"] for t in q.get("tags", [])}
+        self.assertEqual(used & banned, set())
+        text = " ".join(q["stem"] for e in self.exams for q in e["questions"])
+        self.assertNotIn("axios", text.lower())
+
+    def test_the_two_comparison_keywords_have_questions_in_two_exams(self):
+        kinds = {k["id"]: {q.split("-q")[0] for q in k["questionIds"]} for r in self.coverage["requirements"] for k in r["keywords"]}
+        self.assertGreaterEqual(len(kinds["props-vs-emit"]), 2)
+        self.assertGreaterEqual(len(kinds["computed-vs-watch"]), 2)
 
 
 if __name__ == "__main__":

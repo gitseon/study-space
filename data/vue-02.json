@@ -508,7 +508,7 @@
       }
     },
     {
-      "title": "이벤트 이름이 어긋난 부모의 핸들러",
+      "title": "검증에 실패한 emit 이벤트의 처리",
       "topics": [
         "component"
       ],
@@ -517,39 +517,40 @@
       ],
       "group": "component",
       "type": "mc",
-      "revision": 1,
+      "revision": 2,
       "sourceRefs": [
-        "VUE-L04 이벤트 p.37-39"
+        "VUE-L04 이벤트 p.37-39",
+        "https://vuejs.org/guide/components/events.html#events-validation"
       ],
-      "difficulty": 2,
+      "difficulty": 3,
       "verification": "run",
       "correctChoiceId": "d",
       "id": "vue-02-q12",
-      "stem": "다음 두 컴포넌트에서 `선택` 버튼을 눌러도 부모의 `<p>`가 `0`에서 바뀌지 않는다. 원인으로 알맞은 것은?\n\n```vue\n<script setup>\nimport { ref } from 'vue'\nimport Pick from './Pick.vue'\nconst n = ref(0)\n</script>\n<template>\n  <Pick @picked=\"n++\" />\n  <p>{{ n }}</p>\n</template>\n```\n\n```vue\n<script setup>\nconst emit = defineEmits(['pick'])\n</script>\n<template>\n  <button @click=\"emit('pick')\">\n    선택\n  </button>\n</template>\n```",
-      "solution": "정답 근거: 자식의 `emit('pick')`은 부모가 `@pick`으로 듣는 핸들러를 호출한다. 풀이: 부모는 `@picked`를 쓰고 있어 연결된 핸들러가 없으므로 `n`이 바뀌지 않는다. `@pick`으로 고치거나 자식이 `picked`를 보내면 눌렀을 때 `1`이 된다. 주의점: 이벤트 이름 오타는 오류 없이 조용히 무시된다.",
+      "stem": "다음 자식 컴포넌트는 `add` 이벤트에 `n > 0`일 때만 `true`를 돌려주는 검증 함수를 선언했다. 버튼을 한 번 눌렀을 때 일어나는 일로 알맞은 것은?\n\n```vue\n<script setup>\nimport { ref } from 'vue'\nimport Add from './Add.vue'\nconst log = ref([])\n</script>\n<template>\n  <Add @add=\"(n) => log.push(n)\" />\n  <p>{{ log.join(',') }}</p>\n</template>\n```\n\n```vue\n<script setup>\nconst emit = defineEmits({\n  add: (n) => n > 0\n})\n</script>\n<template>\n  <button @click=\"emit('add', -1)\">\n    +\n  </button>\n</template>\n```",
+      "solution": "정답 근거: `defineEmits`에 객체를 넘기면 이벤트별 검증 함수를 둘 수 있고 `false`를 돌려주면 `Invalid event arguments` 경고가 나온다. 이벤트 자체는 막지 않는다. 풀이: `emit('add', -1)`은 `-1 > 0`이 거짓이라 경고가 나오지만 이벤트는 발생해 부모의 핸들러가 `log.push(-1)`을 실행하므로 `<p>`가 `-1`이 된다. 실행으로 `-1`과 경고를 확인했다. 흔한 실수: 검증이 값을 걸러 내거나 예외를 던진다고 생각하는 것이다.",
       "choices": [
         {
           "id": "a",
-          "text": "`n++`는 값이 없는 문장이라서 이벤트 핸들러에 쓸 수 없고 식만 가능하다"
+          "text": "검증에 실패한 이벤트는 발생하지 않아서 `<p>`는 계속 비어 있다"
         },
         {
           "id": "b",
-          "text": "`defineEmits`는 `vue`에서 `import`해야만 이벤트를 보낼 수 있다"
+          "text": "검증 함수가 예외를 던져 컴포넌트 렌더링이 중단된다"
         },
         {
           "id": "c",
-          "text": "`emit`은 `ref`로 만든 값에만 반응해서 `n`이 갱신되지 않는다"
+          "text": "실패한 인자가 `0`으로 바뀌어 `<p>`에 `0`이 나온다"
         },
         {
           "id": "d",
-          "text": "자식의 `pick`과 부모의 `picked`가 달라 연결되지 않았다"
+          "text": "경고가 나오지만 부모 핸들러는 실행되어 `<p>`에 `-1`이 나온다"
         }
       ],
       "choiceExplanations": {
-        "a": "인라인 핸들러에는 `n++` 같은 문장을 쓸 수 있다. 핸들러가 연결되지 않은 것이 원인이다.",
-        "b": "`defineEmits`는 `<script setup>`의 컴파일러 매크로여서 `import` 없이 쓴다.",
-        "c": "이벤트 전달은 값의 종류와 무관하다. 연결된 핸들러가 `n`을 바꾸면 화면이 갱신된다.",
-        "d": "`emit`한 이름과 `@` 뒤에 쓴 이름이 같아야 핸들러가 연결된다. `picked`를 듣는 부모는 `pick` 이벤트를 받지 못한다."
+        "a": "검증이 이벤트를 막지는 않는다. 경고를 남기고 이벤트는 그대로 전달된다.",
+        "b": "검증 실패는 예외가 아니라 개발 모드 경고로만 알려진다. 화면은 그대로 동작한다.",
+        "c": "Vue는 인자를 고치지 않는다. 보낸 값 `-1`이 그대로 전달된다.",
+        "d": "검증 함수는 잘못된 인자를 알려 주는 용도라서 `false`를 돌려주면 경고만 나온다. 이벤트는 그대로 발생해 부모가 `-1`을 받는다."
       }
     },
     {
@@ -778,93 +779,95 @@
       }
     },
     {
-      "title": "await 없이 응답을 읽은 요청",
+      "title": "watch 콜백이 받는 이전 값과 실행 횟수",
       "topics": [
-        "async"
+        "compare"
       ],
       "tags": [
-        "axios-request"
+        "computed-vs-watch"
       ],
-      "group": "async",
+      "group": "compare",
       "type": "mc",
-      "revision": 1,
+      "revision": 2,
       "sourceRefs": [
-        "VUE-L07 Axios 요청 p.8-11"
-      ],
-      "difficulty": 2,
-      "verification": "run",
-      "correctChoiceId": "d",
-      "id": "vue-02-q18",
-      "stem": "다음 컴포넌트는 `/api/me`가 `{ name: 'Kim' }`을 돌려주도록 서버를 설정해 실행한다. `<p>`에 `Kim`이 표시되지 않고 콘솔에 `undefined`의 속성을 읽을 수 없다는 오류가 나온다. 원인으로 알맞은 것은?\n\n```vue\n<script setup>\nimport { ref } from 'vue'\nimport axios from 'axios'\nconst name = ref('')\nasync function load() {\n  const res = axios.get('/api/me')\n  name.value = res.data.name\n}\nload()\n</script>\n<template>\n  <p>[{{ name }}]</p>\n</template>\n```",
-      "solution": "정답 근거: `axios.get`은 `Promise`를 반환하고 응답은 `await`한 뒤에 얻는다. 풀이: `await` 없이 `res.data`를 읽으면 `undefined`이고 `.name`에서 `TypeError`가 난다. `const res = await axios.get('/api/me')`로 고치면 `Kim`이 표시된다. 주의점: 약속 객체를 값처럼 쓰는 코드는 오류 메시지가 `undefined` 읽기로 나와 원인을 찾기 어렵다.",
-      "choices": [
-        {
-          "id": "a",
-          "text": "`async` 함수 안에서는 `axios.get`이 응답을 바로 반환하므로 `res.data`가 있다"
-        },
-        {
-          "id": "b",
-          "text": "`name`이 `ref`가 아니라서 값이 화면에 반영되지 않는다"
-        },
-        {
-          "id": "c",
-          "text": "`load()`를 `<script setup>`에서 호출하면 응답이 오지 않는다"
-        },
-        {
-          "id": "d",
-          "text": "`axios.get`이 돌려준 약속 객체에서 바로 `data`를 읽었으며 앞에 `await`가 필요하다"
-        }
-      ],
-      "choiceExplanations": {
-        "a": "`async` 함수라고 해서 호출한 함수의 반환값이 바뀌지 않는다. `axios.get`은 여전히 약속 객체를 반환한다.",
-        "b": "`name`은 `ref`이다. 오류는 값을 넣기 전에 `res.data.name`을 읽다가 발생한다.",
-        "c": "`<script setup>`에서의 호출도 요청을 보낸다. 문제는 응답을 기다리지 않고 읽은 것이다.",
-        "d": "`axios.get`은 응답이 아니라 응답을 담을 약속 객체를 즉시 반환한다. 약속 객체에는 `data`가 없으므로 `await`로 기다린 뒤 읽어야 한다."
-      }
-    },
-    {
-      "title": "함수 밖에 둔 상태가 공유되는 컴포저블",
-      "topics": [
-        "async"
-      ],
-      "tags": [
-        "composable-reuse"
-      ],
-      "group": "async",
-      "type": "mc",
-      "revision": 1,
-      "sourceRefs": [
-        "VUE-L07 composable p.19-22"
+        "VUE-L03 감시자 p.29-34",
+        "https://vuejs.org/guide/essentials/watchers.html"
       ],
       "difficulty": 3,
       "verification": "run",
       "correctChoiceId": "d",
-      "id": "vue-02-q19",
-      "stem": "다음 컴포저블을 `A`와 `B`가 각각 호출한다. `A`의 입력칸에 `x`를 입력하면 `B`의 `<p>`는 따로 있는 상태여야 하는데 함께 바뀐다. 원인과 `B`의 `<p>`에 표시되는 내용으로 알맞은 것은?\n\n```js\nimport { ref } from 'vue'\n\nconst keyword = ref('')\n\nexport function useFind() {\n  return { keyword }\n}\n```\n\n```vue\n<script setup>\nimport { useFind } from './find.js'\nconst { keyword } = useFind()\n</script>\n<template>\n  <input v-model=\"keyword\" />\n</template>\n```\n\n```vue\n<script setup>\nimport { useFind } from './find.js'\nconst { keyword } = useFind()\n</script>\n<template>\n  <p>[{{ keyword }}]</p>\n</template>\n```",
-      "solution": "정답 근거: 컴포저블 함수 안에서 만든 상태는 호출마다 독립이고 함수 밖의 모듈 수준 상태는 모든 호출이 공유한다. 풀이: `keyword`가 모듈 최상위에 있어 `A`와 `B`가 같은 `ref`를 쓰므로 `B`의 `<p>`도 `[x]`가 된다. `const keyword = ref('')`를 `useFind` 안으로 옮기면 `B`는 `[]`로 남는다. 의도적으로 공유하려는 상태는 스토어로 만드는 것이 명확하다.",
+      "id": "vue-02-q18",
+      "stem": "다음 컴포넌트에서 버튼을 한 번 눌렀다. 화면이 갱신된 뒤 `<p>`에 보이는 내용과 이유로 알맞은 것은?\n\n```vue\n<script setup>\nimport { ref, watch } from 'vue'\nconst a = ref(1)\nconst log = ref([])\nwatch(a, (n, o) => {\n  log.value.push(o + '->' + n)\n})\nfunction up() {\n  a.value = 2\n  a.value = 3\n}\n</script>\n<template>\n  <button @click=\"up\">+</button>\n  <p>{{ log.join(' ') }}</p>\n</template>\n```",
+      "solution": "정답 근거: `watch`는 감시 대상이 바뀌면 부수 효과를 실행하는 도구이며 `(새 값, 이전 값)`을 받는다. 같은 틱의 여러 변경은 모아서 한 번만 실행한다. 풀이: `up`이 `a`를 `2`로 바꾸고 곧바로 `3`으로 바꾸면 갱신 전에 콜백이 한 번 실행되어 `1->3`이 기록된다. 실행으로 `1->3`을 확인했다. 비교: `computed`는 값을 돌려줄 뿐 변경 이력과 이전 값을 알려 주지 않는다. 흔한 실수: 대입마다 콜백이 실행된다고 생각하는 것이다.",
       "choices": [
         {
           "id": "a",
-          "text": "`[]`로 비어 있으며 호출할 때마다 컴포넌트별로 새로운 `ref`가 만들어진다"
+          "text": "`1->2 2->3`이 차례로 기록된다. 값이 바뀔 때마다 콜백이 즉시 실행된다"
         },
         {
           "id": "b",
-          "text": "`[]`로 비어 있으며 구조 분해를 하면서 반응성이 사라졌기 때문이다"
+          "text": "`2->3`만 한 번 기록된다. 이전 값은 직전에 대입한 값이다"
         },
         {
           "id": "c",
-          "text": "오류가 나며 두 컴포넌트가 같은 컴포저블을 동시에 쓸 수 없다"
+          "text": "아무것도 기록되지 않는다. `immediate: true`가 있어야 실행된다"
         },
         {
           "id": "d",
-          "text": "`[x]`가 표시되며 `keyword`가 함수 밖이라 공유된다"
+          "text": "`1->3`만 한 번 기록된다. 감시자는 갱신 전에 한 번 모아 실행되며 이전 값과 새 값을 받는다"
         }
       ],
       "choiceExplanations": {
-        "a": "그렇게 되려면 `ref`가 함수 안에 있어야 한다. 여기서는 함수 밖에 있어 같은 `ref`를 돌려준다.",
-        "b": "`ref`는 구조 분해해도 반응성이 유지된다. 이 코드에서 `B`는 같은 `ref`를 읽는다.",
-        "c": "컴포저블은 여러 컴포넌트가 동시에 호출할 수 있고 오류도 나지 않는다.",
-        "d": "모듈 최상위에서 만든 `ref`는 모듈이 한 번 실행될 때 한 번만 만들어져 모든 호출이 같은 객체를 돌려받는다. 호출마다 따로 갖게 하려면 `ref`를 함수 안에서 만든다."
+        "a": "감시자는 값이 바뀔 때마다 동기로 실행하지 않고 같은 틱의 변경을 모아 한 번만 실행한다.",
+        "b": "이전 값은 직전 대입이 아니라 콜백이 마지막으로 본 값이다. 이번에는 처음 값 `1`이다.",
+        "c": "`immediate`는 등록할 때도 실행하는 옵션이다. 없어도 값이 바뀌면 콜백은 실행된다.",
+        "d": "같은 틱 안에서 `a`를 두 번 바꿔도 콜백은 한 번만 실행된다. 이때 이전 값은 변경 전의 `1`이고 새 값은 마지막 `3`이다. 이전 값을 받는 것은 `computed`에는 없는 `watch`의 성격이다."
+      }
+    },
+    {
+      "title": "부모가 받지 않은 emit 이벤트의 결과",
+      "topics": [
+        "compare"
+      ],
+      "tags": [
+        "props-vs-emit"
+      ],
+      "group": "compare",
+      "type": "mc",
+      "revision": 2,
+      "sourceRefs": [
+        "VUE-L04 props p.27",
+        "VUE-L04 이벤트 p.37-39"
+      ],
+      "difficulty": 2,
+      "verification": "run",
+      "correctChoiceId": "d",
+      "id": "vue-02-q19",
+      "stem": "다음 부모와 자식에서 버튼을 한 번 눌렀다. 이후 `<p>`와 버튼 글자로 알맞은 것은?\n\n```vue\n<script setup>\nimport { ref } from 'vue'\nimport Box from './Box.vue'\nconst n = ref(0)\n</script>\n<template>\n  <Box :count=\"n\" />\n  <p>{{ n }}</p>\n</template>\n```\n\n```vue\n<script setup>\ndefineProps(['count'])\nconst emit = defineEmits(['update'])\n</script>\n<template>\n  <button @click=\"emit('update', 5)\">\n    {{ count }}\n  </button>\n</template>\n```",
+      "solution": "정답 근거: 상태의 주인은 부모이고 자식은 `emit`으로 변경을 알린다. 부모가 핸들러를 달아 자기 상태를 바꿔야 값이 달라진다. 풀이: 부모는 `@update`를 달지 않았으므로 `n`은 `0`으로 남고 props `count`도 `0`이다. 핸들러를 `@update=\"(v) => n = v\"`처럼 달면 `<p>`와 버튼 글자가 함께 `5`가 된다. 실행으로 핸들러가 없으면 `0/0`, 있으면 `5/5`를 확인했다. 흔한 실수: 이벤트가 자동으로 상태를 갱신한다고 생각하는 것이다.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "둘 다 `5`이다. `emit`으로 보낸 값이 props에 자동으로 반영되어 갱신된다"
+        },
+        {
+          "id": "b",
+          "text": "`<p>`는 `0`이고 버튼 글자는 `5`이다. 자식 화면에서만 값이 바뀐다"
+        },
+        {
+          "id": "c",
+          "text": "`<p>`는 `5`이고 버튼 글자는 `0`이다. 부모만 값이 바뀐다"
+        },
+        {
+          "id": "d",
+          "text": "둘 다 `0`이다. 자식은 알리기만 하고 부모가 `@update`로 받아 바꿔야 한다"
+        }
+      ],
+      "choiceExplanations": {
+        "a": "props는 부모의 상태가 바뀌어야 달라진다. `emit`한 값이 자동으로 부모 상태가 되지는 않는다.",
+        "b": "버튼 글자는 props `count`를 그대로 보여 준다. 자식이 값을 따로 들고 있지 않으므로 부모와 같다.",
+        "c": "부모에 `@update` 핸들러가 없어 `n`은 바뀌지 않는다. 핸들러가 있어도 버튼 글자도 함께 `5`가 된다.",
+        "d": "`emit`은 값을 부모에게 알리는 통로일 뿐 부모의 상태를 직접 바꾸지 않는다. 부모가 `@update`를 달지 않았으므로 아무것도 바뀌지 않는다."
       }
     },
     {
@@ -1144,28 +1147,32 @@
       "choiceExplanations": {}
     },
     {
-      "title": "await를 쓸 수 있는 함수 키워드",
+      "title": "computed가 결과를 다시 쓰는 특성",
       "topics": [
-        "async"
+        "compare"
       ],
       "tags": [
-        "axios-request"
+        "computed-vs-watch"
       ],
-      "group": "async",
+      "group": "compare",
       "type": "short",
-      "revision": 1,
+      "revision": 2,
       "sourceRefs": [
-        "VUE-L07 Axios 요청 p.8-11"
+        "VUE-L03 계산 속성 p.7-8",
+        "https://vuejs.org/guide/essentials/computed.html#computed-caching-vs-methods"
       ],
       "difficulty": 1,
       "verification": "run",
       "acceptedAnswers": [
-        "async"
+        "캐싱",
+        "캐시",
+        "caching",
+        "cache"
       ],
       "normalization": "caseFold",
       "id": "vue-02-q29",
-      "stem": "`axios.get`의 응답을 기다리는 `await`는 함수 선언 앞에 특정 키워드가 붙은 함수 안에서만 쓸 수 있다. `___ function load() { await axios.get(url) }`의 빈칸에 들어갈 키워드를 쓰시오.",
-      "solution": "정답: async. 허용 표기: 대소문자는 구분하지 않는다. 근거: `async` 함수만 `await`를 쓸 수 있으며 이 함수는 항상 `Promise`를 반환한다. 실행해 보면 `async` 없이 `await`를 쓴 코드는 `SyntaxError`이고 `async`를 붙이면 정상 동작한다. 주의점: `<script setup>`의 최상위에서는 `await`를 바로 쓸 수 있지만 일반 함수 안에서는 불가능하다.",
+      "stem": "`computed`는 의존하는 값이 바뀌지 않으면 계산 함수를 다시 실행하지 않고 이전 결과를 그대로 돌려준다. 이렇게 계산한 결과를 저장해 두었다가 다시 쓰는 `computed`의 특성을 가리키는 말을 쓰시오.",
+      "solution": "정답: 캐싱. 허용 표기: `캐시`, `caching`, `cache`도 정답이며 영문은 대소문자를 구분하지 않는다. 근거: `computed`는 의존하는 반응형 값이 바뀔 때만 다시 계산하고 같은 값을 여러 번 읽어도 계산 함수를 한 번만 실행한다. 비교: `watch`는 결과를 저장하지 않고 감시 대상이 바뀔 때마다 콜백을 실행한다. 실행하면 두 번 읽어도 계산 함수는 한 번만 실행된다.",
       "choices": [],
       "choiceExplanations": {}
     },
@@ -1248,53 +1255,54 @@
       "choiceExplanations": {}
     },
     {
-      "title": "요청 실패 뒤에도 남는 로딩 표시와 재시도 흐름",
+      "title": "모달의 열림 상태로 비교하는 props와 emit",
       "topics": [
         "integration"
       ],
       "tags": [
-        "request-failure-flow"
+        "data-flow-compare"
       ],
       "group": "integration",
       "type": "essay",
-      "revision": 1,
+      "revision": 2,
       "sourceRefs": [
-        "VUE-L07 Axios 요청 p.8-11",
-        "VUE-L07 composable p.19-22"
+        "VUE-L04 props p.27",
+        "VUE-L04 이벤트 p.37-39",
+        "https://vuejs.org/guide/components/events.html"
       ],
       "difficulty": 3,
       "verification": "run",
       "rubric": [
         {
           "id": "r0",
-          "criterion": "`await axios.get`이 실패하면 예외가 던져져 이후의 `loading.value = false`가 실행되지 않아 로딩 표시가 남는다고 서술한다",
+          "criterion": "props는 부모에서 자식으로 내려가는 방향이고 emit은 자식에서 부모로 올라가는 방향이라고 서술한다",
           "points": 2
         },
         {
           "id": "r1",
-          "criterion": "예외를 처리하는 코드와 오류를 담는 상태가 없어 사용자가 실패를 알 수 없고 목록도 비어 있다고 서술한다",
+          "criterion": "자식은 받은 props를 읽기만 하고 직접 바꿀 수 없으며 emit은 변경을 요청하거나 알릴 뿐이고 상태를 실제로 바꾸는 주체는 값을 가진 부모라고 서술한다",
           "points": 2
         },
         {
           "id": "r2",
-          "criterion": "`try`로 요청하고 `catch`에서 오류 상태를 저장하며 `finally`에서 성공과 실패 모두 `loading`을 끄도록 고친다고 서술한다",
+          "criterion": "`닫기` 클릭으로 자식이 `close` 이벤트를 `emit`하고 부모의 `@close` 핸들러가 `open`을 `false`로 바꾼다고 서술한다",
           "points": 2
         },
         {
           "id": "r3",
-          "criterion": "재시도 시작 때 `loading`을 켜고 이전 오류 문구를 지운다고 서술한다",
+          "criterion": "바뀐 `open`이 props로 다시 내려가 자식의 `v-if`가 거짓이 되어 모달이 사라진다고 서술한다",
           "points": 2
         },
         {
           "id": "r4",
-          "criterion": "재시도가 성공하면 `items`가 채워지고 로딩과 오류 문구가 사라지며 다시 실패하면 오류 문구가 다시 나온다고 서술한다",
+          "criterion": "자식이 props를 직접 바꾸면 경고가 나오고 값이 바뀌지 않으며 데이터 흐름이 한 방향이어야 상태 변경 위치를 추적할 수 있다고 이유를 서술한다",
           "points": 2
         }
       ],
-      "modelAnswer": "**(1)** 서버가 오류를 응답하면 `await axios.get`이 예외를 던진다. 함수가 거기서 중단되어 그 아래의 `items.value = res.data`와 `loading.value = false`가 실행되지 않으므로 `loading`이 `true`로 남아 `불러오는 중`이 계속 보인다.\n\n**(2)** 예외를 잡는 코드와 오류를 보관하는 상태가 없어 사용자는 실패했다는 안내를 받지 못하고 목록은 빈 채로 있다. 예외는 처리되지 않은 오류로 콘솔에만 남는다.\n\n**(3)** `error` 상태를 만들고 `try { ... } catch (e) { error.value = '불러오지 못했습니다' } finally { loading.value = false }`로 고친다. `finally`는 성공과 실패 모두에서 실행되므로 로딩이 반드시 꺼지고 템플릿은 `v-if=\"error\"`로 오류 문구를 보여 준다.\n\n**(4)** `다시 시도`를 누르면 `load`가 다시 실행되어 `loading`을 `true`로 바꾸고 `error`를 비운다. 이번에 성공하면 `items`가 채워지고 `finally`에서 `loading`이 꺼져 목록만 남는다. 다시 실패하면 로딩이 꺼지고 오류 문구가 다시 나타난다.",
+      "modelAnswer": "**(1)** props는 부모에서 자식으로 내려가는 방향이다. emit은 자식에서 부모로 이벤트를 올려보내는 방향이다.\n\n**(2)** 자식은 받은 props를 읽기만 하며 대입하면 경고가 나오고 값이 바뀌지 않는다. 자식은 emit으로 변경을 요청하고 알릴 뿐이며 `open`이라는 상태를 실제로 바꾸는 것은 그 값을 가진 부모이다.\n\n**(3)** 사용자가 `닫기`를 누르면 자식이 `close` 이벤트를 `emit`한다. 부모의 `@close` 핸들러가 실행되어 `open`을 `false`로 바꾼다. 바뀐 값이 `open` props로 다시 내려가 자식의 `v-if=\"open\"`이 거짓이 되고 모달이 사라진다.\n\n**(4)** 자식이 `open`을 직접 바꾸려 하면 읽기 전용 경고가 나오고 값도 바뀌지 않는다. 값이 위에서 아래로만 흐르고 변경은 소유한 부모에서만 일어나야 어디서 상태가 바뀌었는지 추적할 수 있다.\n\n**기준:** 값은 props로 내리고 변경 요청은 emit으로 올리며 바꾸는 것은 부모이다.",
       "id": "vue-02-q32",
-      "stem": "다음 컴포넌트는 서버가 오류를 응답하면 `불러오는 중`이 화면에 계속 남고 `다시 시도` 버튼을 눌러도 상황이 나아지지 않는다. (1) 요청이 실패했을 때 어느 줄이 실행되지 않아 로딩 표시가 남는지 (2) 사용자에게 아무 안내가 없는 문제 (3) 실패해도 로딩이 꺼지고 오류 문구가 보이도록 고치는 방법 (4) `다시 시도`를 눌렀을 때 오류 문구와 로딩, 목록이 어떻게 바뀌는지를 순서대로 설명하시오.\n\n```vue\n<script setup>\nimport { ref } from 'vue'\nimport axios from 'axios'\nconst items = ref([])\nconst loading = ref(false)\nasync function load() {\n  loading.value = true\n  const res = await axios.get(\n    '/api/items'\n  )\n  items.value = res.data\n  loading.value = false\n}\nload()\n</script>\n<template>\n  <p v-if=\"loading\">\n    불러오는 중\n  </p>\n  <ul>\n    <li v-for=\"n in items\" :key=\"n\">\n      {{ n }}\n    </li>\n  </ul>\n  <button @click=\"load\">\n    다시 시도\n  </button>\n</template>\n```",
-      "solution": "채점 방법: 다섯 기준을 각각 2점으로 채점한다. 기준마다 핵심어가 있으면 2점 일부만 맞으면 1점 없으면 0점이다. 누락 예시: `catch`에서만 `loading`을 끄면 성공 경로에서 중복이 생기므로 `finally`가 아닌 방식은 r2를 일부만 받는다. 재시도 때 이전 오류 문구를 지운다는 설명이 없으면 r3을 받지 못한다. 모범답안을 열어 본 것은 정답으로 기록되지 않는다.",
+      "stem": "다음 부모는 모달의 열림 상태 `open`을 갖고 자식 `Modal`은 닫기 버튼을 가진다. (1) props와 emit이 데이터를 전달하는 방향을 비교하고 (2) 전달받은 데이터의 수정 권한과 상태 변경 주체를 기준으로 비교한 뒤 (3) `닫기`를 눌렀을 때 `open`이 바뀌어 모달이 사라지기까지의 흐름을 순서대로 쓰고 (4) 자식이 `open`을 직접 바꾸면 안 되는 이유를 서술하시오.\n\n```vue\n<script setup>\nimport { ref } from 'vue'\nimport Modal from './Modal.vue'\nconst open = ref(true)\n</script>\n<template>\n  <Modal\n    :open=\"open\"\n    @close=\"open = false\"\n  />\n</template>\n```\n\n```vue\n<script setup>\ndefineProps(['open'])\ndefineEmits(['close'])\n</script>\n<template>\n  <div v-if=\"open\">\n    <button @click=\"$emit('close')\">\n      닫기\n    </button>\n  </div>\n</template>\n```",
+      "solution": "채점 방법: 다섯 기준을 각각 2점으로 채점한다. 기준마다 핵심어가 있으면 2점 일부만 맞으면 1점 없으면 0점이다. 누락 예시: 방향만 쓰고 누가 상태를 바꾸는지가 없으면 r1을 받지 못한다. `emit`이 부모 상태를 직접 바꾼다고 쓰면 r1과 r2를 받지 못한다. `v-if`가 거짓이 되는 과정이 없으면 r3을 일부만 받는다. 모범답안을 열어 본 것은 정답으로 기록되지 않는다.",
       "choices": [],
       "choiceExplanations": {}
     }
@@ -1467,5 +1475,5 @@
       "d"
     ]
   },
-  "contentVersion": "73b7a7f48de779a7"
+  "contentVersion": "2f42cc944f030824"
 }

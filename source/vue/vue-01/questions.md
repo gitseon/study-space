@@ -224,7 +224,7 @@ const names = ref([])
 ## question: vue-01-q06
 ```json
 {
-  "title": "인자 없는 v-bind의 렌더링 결과",
+  "title": "불리언 속성에 바인딩한 값에 따른 disabled",
   "topics": [
     "template"
   ],
@@ -233,9 +233,10 @@ const names = ref([])
   ],
   "group": "template",
   "type": "mc",
-  "revision": 1,
+  "revision": 2,
   "sourceRefs": [
-    "VUE-L02 동적 데이터 바인딩 p.19"
+    "VUE-L02 동적 데이터 바인딩 p.19",
+    "https://vuejs.org/guide/essentials/template-syntax.html#boolean-attributes"
   ],
   "difficulty": 2,
   "verification": "run",
@@ -243,28 +244,30 @@ const names = ref([])
 }
 ```
 ### stem
-다음 컴포넌트가 렌더링한 `div`의 HTML로 알맞은 것은?
+다음 템플릿에서 화면에 비활성(`disabled`) 상태로 그려지는 버튼은?
 
 ```vue
 <script setup>
-import { ref } from 'vue'
-const attrs = ref({
-  id: 'box',
-  title: 'hello'
-})
+const a = ''
+const b = 0
+const c = null
+const d = 'false'
 </script>
 <template>
-  <div v-bind="attrs">A</div>
+  <button :disabled="a">A</button>
+  <button :disabled="b">B</button>
+  <button :disabled="c">C</button>
+  <button :disabled="d">D</button>
 </template>
 ```
 ### choice: a
-`<div id="box" title="hello">A</div>`
+A와 D 두 개
 ### choice: b
-`<div attrs="[object Object]">A</div>`
+B와 C 두 개
 ### choice: c
-`<div id="attrs" title="attrs">A</div>`
+D 한 개뿐
 ### choice: d
-`<div v-bind="attrs">A</div>`
+A, B, D 세 개
 
 ## question: vue-01-q07
 ```json
@@ -740,7 +743,7 @@ router.push('/user/7?tab=info')
 ## question: vue-01-q16
 ```json
 {
-  "title": "전역 가드가 반환한 위치로의 이동",
+  "title": "내비게이션 가드의 실행 순서",
   "topics": [
     "router"
   ],
@@ -749,9 +752,10 @@ router.push('/user/7?tab=info')
   ],
   "group": "router",
   "type": "mc",
-  "revision": 1,
+  "revision": 2,
   "sourceRefs": [
-    "VUE-L06 내비게이션 가드 p.33-37"
+    "VUE-L06 내비게이션 가드 p.33-37",
+    "https://router.vuejs.org/guide/advanced/navigation-guards.html#The-Full-Navigation-Resolution-Flow"
   ],
   "difficulty": 3,
   "verification": "run",
@@ -759,23 +763,36 @@ router.push('/user/7?tab=info')
 }
 ```
 ### stem
-경로 `/`(이름 `home`)와 `/login`(이름 `login`)과 `/user/:id`(이름 `user`, `meta: { needAuth: true }`)가 등록되어 있고 `loggedIn`은 `false`이다. 현재 경로가 `/`일 때 다음 가드가 설치된 라우터에서 `await router.push('/user/1')`가 끝난 뒤 현재 경로는?
+다음은 전역 가드 세 개와 `/a` 라우트의 `beforeEnter`를 등록한 설정이다. `/`에 있다가 `router.push('/a')`로 이동이 끝났을 때 `log`에 쌓인 순서로 알맞은 것은?
 
 ```js
-router.beforeEach((to) => {
-  if (to.meta.needAuth && !loggedIn) {
-    return { name: 'login' }
-  }
+const log = []
+router.beforeEach(() => {
+  log.push('each')
 })
+router.beforeResolve(() => {
+  log.push('resolve')
+})
+router.afterEach(() => {
+  log.push('after')
+})
+// /a 라우트 설정 (A는 컴포넌트)
+{
+  path: '/a',
+  component: A,
+  beforeEnter: () => {
+    log.push('enter')
+  }
+}
 ```
 ### choice: a
-`/`에 머물며 가드가 이동을 취소한다
+`enter`, `each`, `resolve`, `after`
 ### choice: b
-`/user/1`이며 `meta`는 이동에 영향을 주지 않는다
+`each`, `resolve`, `enter`, `after`
 ### choice: c
-`/login`이며 가드가 반환한 위치로 이동한다
+`each`, `enter`, `resolve`, `after`
 ### choice: d
-`/login?redirect=/user/1`이 된다
+`each`, `enter`, `after`, `resolve`
 
 ## question: vue-01-q17
 ```json
@@ -829,18 +846,19 @@ const routes = [
 ## question: vue-01-q18
 ```json
 {
-  "title": "axios 인스턴스의 기본 주소와 쿼리 조합",
+  "title": "props 직접 변경과 emit 요청의 차이",
   "topics": [
-    "async"
+    "compare"
   ],
   "tags": [
-    "axios-request"
+    "props-vs-emit"
   ],
-  "group": "async",
+  "group": "compare",
   "type": "mc",
-  "revision": 1,
+  "revision": 2,
   "sourceRefs": [
-    "VUE-L07 Axios 요청 p.8-11"
+    "VUE-L04 props p.27",
+    "VUE-L04 이벤트 p.37-39"
   ],
   "difficulty": 2,
   "verification": "run",
@@ -848,41 +866,62 @@ const routes = [
 }
 ```
 ### stem
-다음 코드가 실제로 요청하는 최종 URL은?
+다음 부모와 자식에서 버튼 A를 한 번 누른 뒤 이어서 버튼 B를 한 번 눌렀다. 두 번 누른 뒤 `<p>`와 `<span>`에 보이는 값과 그 이유로 알맞은 것은?
 
-```js
-const api = axios.create({
-  baseURL: 'http://localhost:8080/api'
-})
+```vue
+<script setup>
+import { ref } from 'vue'
+import Step from './Step.vue'
+const n = ref(0)
+</script>
+<template>
+  <Step :count="n" @add="n++" />
+  <p>{{ n }}</p>
+</template>
+```
 
-api.get('/users', {
-  params: { page: 2 }
-})
+```vue
+<script setup>
+const props = defineProps(['count'])
+const emit = defineEmits(['add'])
+function direct() {
+  props.count++
+}
+</script>
+<template>
+  <button @click="direct">A</button>
+  <button @click="emit('add')">
+    B
+  </button>
+  <span>{{ count }}</span>
+</template>
 ```
 ### choice: a
-`http://localhost:8080/api/users?page=2`
+둘 다 `1`이다. A는 막히고 B는 부모가 값을 바꿔 내려준다
 ### choice: b
-`http://localhost:8080/users?page=2`
+둘 다 `2`이다. 두 버튼이 각각 값을 1씩 올린다
 ### choice: c
-`http://localhost:8080/api/users/page/2`
+`<p>`는 `1`이고 `<span>`은 `2`이다. A가 자식 값만 바꾼다
 ### choice: d
-`http://localhost:8080/api?users=page&2`
+둘 다 `0`이다. 이벤트는 부모의 상태를 바꿀 수 없다
 
 ## question: vue-01-q19
 ```json
 {
-  "title": "composable 호출마다 만들어지는 상태",
+  "title": "computed와 watch로 만든 두 값의 처음 화면",
   "topics": [
-    "async"
+    "compare"
   ],
   "tags": [
-    "composable-reuse"
+    "computed-vs-watch"
   ],
-  "group": "async",
+  "group": "compare",
   "type": "mc",
-  "revision": 1,
+  "revision": 2,
   "sourceRefs": [
-    "VUE-L07 composable p.19-22"
+    "VUE-L03 계산 속성 p.7-8",
+    "VUE-L03 감시자 p.29-34",
+    "https://vuejs.org/guide/essentials/computed.html"
   ],
   "difficulty": 3,
   "verification": "run",
@@ -890,25 +929,37 @@ api.get('/users', {
 }
 ```
 ### stem
-컴포넌트 `A`와 `B`가 각각 `const { count, inc } = useCounter()`를 호출해 `count`를 화면에 표시하고 버튼에 `inc`를 연결했다. `A`의 버튼을 두 번 누른 뒤 `A`와 `B`에 표시되는 값은?
+다음 컴포넌트가 처음 그려졌을 때 `<p>`의 내용과 버튼을 한 번 누른 뒤 `<p>`의 내용으로 알맞은 것은?
 
-```js
-import { ref } from 'vue'
-
-export function useCounter() {
-  const count = ref(0)
-  const inc = () => count.value++
-  return { count, inc }
-}
+```vue
+<script setup>
+import {
+  ref,
+  computed,
+  watch
+} from 'vue'
+const a = ref(1)
+const doubled = computed(
+  () => a.value * 2
+)
+const copy = ref(0)
+watch(a, (v) => {
+  copy.value = v * 2
+})
+</script>
+<template>
+  <button @click="a = 3">B</button>
+  <p>{{ doubled }}/{{ copy }}</p>
+</template>
 ```
 ### choice: a
-`A`는 `2`이고 `B`는 `0`이다. 호출마다 새 상태를 만든다
+처음 `2/0`이고 누른 뒤 `6/6`이다
 ### choice: b
-`A`와 `B` 모두 `2`이다. 같은 함수라 상태를 공유한다
+처음 `2/2`이고 누른 뒤 `6/6`이다
 ### choice: c
-`A`와 `B` 모두 `0`이다. 구조 분해하면 반응성이 사라진다
+처음 `2/0`이고 누른 뒤 `6/0`이다
 ### choice: d
-`A`는 `2`이고 `B`는 `1`이다. 호출한 횟수만큼 더해진다
+처음 `0/0`이고 누른 뒤 `6/6`이다
 
 ## question: vue-01-q20
 ```json
@@ -999,30 +1050,31 @@ store.increment()
 ## question: vue-01-q22
 ```json
 {
-  "title": "소스에서 import하지 않는 정적 파일의 폴더",
+  "title": "가상 DOM 노드를 직접 만드는 함수",
   "topics": [
     "foundation"
   ],
   "tags": [
-    "spa-vite"
+    "virtual-dom"
   ],
   "group": "foundation",
   "type": "short",
-  "revision": 1,
+  "revision": 2,
   "sourceRefs": [
-    "VUE-L01 SPA와 Vite p.38",
-    "https://vite.dev/guide/assets"
+    "https://vuejs.org/guide/extras/rendering-mechanism.html",
+    "https://vuejs.org/api/render-function.html#h"
   ],
-  "difficulty": 1,
-  "verification": "review",
+  "difficulty": 2,
+  "verification": "run",
   "acceptedAnswers": [
-    "public"
+    "h",
+    "h()"
   ],
-  "normalization": "caseFold"
+  "normalization": "trim"
 }
 ```
 ### stem
-Vite 프로젝트에는 소스 코드에서 `import`하지 않고 `/icon.png`처럼 루트 기준 절대 경로로 참조하는 정적 파일을 두는 폴더가 있다. 이 파일은 빌드 때 가공되지 않고 이름도 바뀌지 않는다. 이 폴더의 이름을 쓰시오.
+Vue는 화면을 가상 DOM 노드(VNode)라는 JavaScript 객체의 트리로 나타내고 상태가 바뀌면 이전 트리와 비교해 달라진 부분만 실제 DOM에 반영한다. 렌더 함수에서 `const vnode = ___('div', { id: 'box' }, '안녕')`처럼 VNode를 직접 만들 때 쓰는 함수의 이름을 쓰시오.
 
 ## question: vue-01-q23
 ```json
@@ -1192,31 +1244,32 @@ Vite 프로젝트에는 소스 코드에서 `import`하지 않고 `/icon.png`처
 ## question: vue-01-q29
 ```json
 {
-  "title": "클라이언트에 노출되는 환경 변수의 접두사",
+  "title": "자식이 대입할 수 없는 props의 상태",
   "topics": [
-    "async"
+    "compare"
   ],
   "tags": [
-    "env-variable"
+    "props-vs-emit"
   ],
-  "group": "async",
+  "group": "compare",
   "type": "short",
-  "revision": 1,
+  "revision": 2,
   "sourceRefs": [
-    "VUE-L08 프로젝트 구성 p.11",
-    "https://vite.dev/guide/env-and-mode"
+    "VUE-L04 props p.27",
+    "https://vuejs.org/guide/components/props.html#one-way-data-flow"
   ],
   "difficulty": 2,
-  "verification": "review",
+  "verification": "run",
   "acceptedAnswers": [
-    "VITE_",
-    "VITE"
+    "readonly",
+    "read-only",
+    "read only"
   ],
-  "normalization": "trim"
+  "normalization": "caseFold"
 }
 ```
 ### stem
-Vite 프로젝트의 `.env` 파일에 적은 변수를 `import.meta.env`로 브라우저 코드에서 읽으려면 변수 이름이 특정 접두사로 시작해야 한다. 그 접두사를 쓰시오.
+자식 컴포넌트에서 `props.count = 5`처럼 부모가 내려준 props에 대입하면 값이 바뀌지 않고 개발 모드에서 경고가 나온다. props가 이렇게 쓰기가 막힌 상태임을 뜻하는 영어 단어(소문자 한 단어)를 쓰시오.
 
 ## question: vue-01-q30
 ```json
@@ -1350,112 +1403,69 @@ function plus() {
 ## question: vue-01-q32
 ```json
 {
-  "title": "목록에서 선택한 ID가 상세 요청과 화면에 반영되는 과정",
+  "title": "watch로 만든 합계와 computed의 선택 기준",
   "topics": [
     "integration"
   ],
   "tags": [
-    "list-detail-flow"
+    "derived-vs-effect"
   ],
   "group": "integration",
   "type": "essay",
-  "revision": 1,
+  "revision": 2,
   "sourceRefs": [
-    "VUE-L06 라우트 설정 p.19-24",
-    "VUE-L07 Axios 요청 p.11"
+    "VUE-L03 계산 속성 p.7-8",
+    "VUE-L03 감시자 p.29-34",
+    "https://vuejs.org/guide/essentials/computed.html"
   ],
   "difficulty": 3,
   "verification": "run",
   "rubric": [
     {
       "id": "r0",
-      "criterion": "링크가 이름이 `detail`인 라우트로 `params.id`에 `12`를 주어 이동을 요청하고 주소가 `/products/12`가 된다고 서술한다",
+      "criterion": "`watch`는 등록할 때 콜백을 실행하지 않고 감시 대상이 바뀐 뒤에만 실행하므로 처음에는 `total`이 초깃값 `0`으로 남는다고 서술한다",
       "points": 2
     },
     {
       "id": "r1",
-      "criterion": "라우터가 `/products/:id`에 일치하는 `ProductDetail`을 표시하며 `route.params.id`가 문자열 `'12'`라고 서술한다",
+      "criterion": "`const total = computed(() => price.value * qty.value)`로 바꾸고 `watch`를 지운다고 서술하며 고친 뒤 처음 화면의 합계가 `2000`이라고 쓴다",
       "points": 2
     },
     {
       "id": "r2",
-      "criterion": "`immediate: true` 감시자가 컴포넌트가 만들어질 때 바로 실행되고 `id` 값으로 요청한다고 서술한다",
+      "criterion": "`computed`는 다른 값에서 파생한 값을 계산해 반환하고 템플릿에서 쓰며 `watch`는 값이 바뀔 때 저장이나 요청 같은 부수 효과를 실행하고 반환값을 쓰지 않는다고 서술한다",
       "points": 2
     },
     {
       "id": "r3",
-      "criterion": "서버로 나가는 요청 주소가 `/api/products/12`라고 서술한다",
+      "criterion": "`localStorage`에 저장하는 일처럼 값의 변화에 반응해 일을 하는 경우에는 `watch`를 쓰고 합계처럼 값을 만드는 경우에는 `computed`를 쓴다고 기준을 서술한다",
       "points": 2
     },
     {
       "id": "r4",
-      "criterion": "응답 전에는 `product`가 `null`이라 이름이 보이지 않고 응답 뒤 `product.value`가 설정되어 `v-if`가 참이 되어 이름이 표시된다고 서술한다",
+      "criterion": "`computed`는 의존하는 값이 같으면 이전 결과를 재사용(캐싱)하고 `watch`는 캐싱 없이 감시 대상이 바뀔 때마다 콜백을 실행한다고 서술한다",
       "points": 2
     }
   ],
-  "modelAnswer": "**(1)** 링크는 이름이 `detail`인 라우트로 `params: { id: 12 }`를 주어 이동을 요청한다. 라우터는 경로 `/products/:id`에 값을 채워 주소가 `/products/12`가 된다.\n\n**(2)** 라우터가 이 경로에 일치하는 `ProductDetail`을 경로에 맞는 컴포넌트를 표시하는 자리에 그린다. 이 컴포넌트에서 `useRoute()`로 읽은 `route.params.id`는 문자열 `'12'`이다.\n\n**(3)** `watch`의 `immediate: true` 때문에 컴포넌트가 만들어질 때 바로 콜백이 실행되어 `axios.get('/api/products/12')`로 서버에 요청한다.\n\n**(4)** 응답이 오기 전에는 `product`가 `null`이라 `v-if` 조건이 거짓이어서 이름이 보이지 않는다. 응답이 오면 `product.value`에 데이터가 담기고 `v-if`가 참이 되어 `마우스`가 표시된다.\n\n**참고:** 같은 상세 컴포넌트에서 다른 상품으로 이동하면 컴포넌트가 재사용되므로 `route.params.id`를 감시해야 다시 요청한다."
+  "modelAnswer": "**(1)** `watch`는 등록할 때 콜백을 실행하지 않고 `price`나 `qty`가 바뀐 뒤에만 실행한다. 처음에는 콜백이 실행되지 않아 `total`이 초깃값 `0`으로 남고 수량을 바꾸면 그제야 `price * qty`로 채워진다.\n\n**(2)** `total`을 `const total = computed(() => price.value * qty.value)`로 바꾸고 `watch`는 지운다. `computed`는 읽을 때 계산하므로 처음 화면에서 합계가 `2000`이고 수량을 `3`으로 바꾸면 `3000`이 된다.\n\n**(3)** 합계는 다른 값에서 파생되는 값이므로 계산해서 반환하는 `computed`가 알맞다. `localStorage`에 저장하는 일은 값이 바뀔 때 실행하는 부수 효과이므로 `watch`가 알맞다. 기준은 반환값을 쓰는지(파생 값)와 바뀔 때 할 일이 있는지(부수 효과)이다.\n\n**(4)** `computed`는 의존하는 값이 바뀌지 않으면 계산 함수를 다시 실행하지 않고 이전 결과를 재사용한다(캐싱). `watch`는 결과를 저장하지 않고 감시 대상이 바뀔 때마다 콜백을 실행한다.\n\n**기준:** 값을 만들면 `computed`, 일을 하면 `watch`이다."
 }
 ```
 ### stem
-다음은 상품 목록과 상세 화면이다. `/products`에서 사용자가 `마우스` 링크를 눌렀다. 클릭부터 상세 화면에 이름이 표시될 때까지를 순서대로 설명하시오. 이동하는 경로, 상세 컴포넌트가 읽는 파라미터의 값, 서버로 나가는 요청 주소, 상태가 바뀌어 화면이 갱신되는 과정을 모두 포함해야 한다. `App.vue`에는 경로에 맞는 컴포넌트를 표시하는 자리가 있다고 가정한다.
-
-```js
-const routes = [
-  {
-    path: '/products',
-    name: 'list',
-    component: ProductList
-  },
-  {
-    path: '/products/:id',
-    name: 'detail',
-    component: ProductDetail
-  }
-]
-```
-
-```vue
-<script setup>
-const products = [
-  { id: 11, name: '키보드' },
-  { id: 12, name: '마우스' }
-]
-</script>
-<template>
-  <RouterLink
-    v-for="p in products"
-    :key="p.id"
-    :to="{
-      name: 'detail',
-      params: { id: p.id }
-    }"
-  >
-    {{ p.name }}
-  </RouterLink>
-</template>
-```
+다음 컴포넌트는 수량과 단가로 합계를 보여 주려고 `watch`로 `total`을 채운다. 앱을 처음 열면 합계가 `0`으로 보이고 수량을 바꾸면 그제야 맞게 바뀐다. (1) 처음에 `0`으로 보이는 이유 (2) `computed`로 고치는 방법과 고친 뒤 처음 화면의 합계 (3) 합계처럼 다른 값에서 만들어지는 값과 `localStorage`에 저장하는 일에 각각 알맞은 도구와 그 기준(목적과 반환값) (4) `computed`와 `watch`의 결과 캐싱 차이를 서술하시오.
 
 ```vue
 <script setup>
 import { ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
-import axios from 'axios'
-const route = useRoute()
-const product = ref(null)
-watch(
-  () => route.params.id,
-  async (id) => {
-    const res = await axios.get(
-      `/api/products/${id}`
-    )
-    product.value = res.data
-  },
-  { immediate: true }
-)
+const price = ref(1000)
+const qty = ref(2)
+const total = ref(0)
+watch([price, qty], () => {
+  total.value =
+    price.value * qty.value
+})
 </script>
 <template>
-  <p v-if="product">
-    {{ product.name }}
-  </p>
+  <input v-model.number="qty" />
+  <p>{{ total }}</p>
 </template>
 ```

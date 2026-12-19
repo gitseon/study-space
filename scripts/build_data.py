@@ -18,7 +18,7 @@ TRACKS={"algorithm":{"label":"자료구조와 알고리즘","dir":"dsAlgo","scop
         # enabled False keeps the manuscripts and their checks but publishes nothing: no data files, no manifest entry, no home button.
         "sqld":{"label":"SQLD","dir":"sqld","scope":"scope-sqld.json","enabled":False},
         "spring":{"label":"Spring","dir":"Spring","scope":"scope-spring.json","coverage":"coverage-spring.json"},
-        "vue":{"label":"Vue","dir":"vue","scope":"scope-vue.json"}}
+        "vue":{"label":"Vue","dir":"vue","scope":"scope-vue.json","coverage":"coverage-vue.json"}}
 # Exam kinds that are answered mostly with multiple choice and feed the topic practice sets.
 CHOICE_KINDS=("subject","written")
 
@@ -31,7 +31,8 @@ NOTES=[("web-concepts","Web 개념","frontend/web개념 요약노트.md","fronte
        ("db-concepts","DB 개념","DB/DB개념 요약노트.md","backend"),
        ("sqld-concepts","SQLD 개념","sqld/SQLD개념 요약노트.md","sqld"),
        ("spring-concepts","Spring 개념","Spring/Spring개념 요약노트.md","spring"),
-       ("spring-cheatsheet","Spring 핵심 요약","Spring/Spring핵심 요약.md","spring")]
+       ("spring-cheatsheet","Spring 핵심 요약","Spring/Spring핵심 요약.md","spring"),
+       ("vue-cheatsheet","Vue 핵심 요약","vue/Vue핵심 요약.md","vue")]
 
 class ContentError(ValueError):
     pass

@@ -427,42 +427,56 @@ function older() {
 ## question: vue-03-q10
 ```json
 {
-  "title": "숫자를 반복 대상으로 쓴 v-for",
+  "title": "await 뒤에서 등록한 생명주기 훅",
   "topics": [
     "reactivity"
   ],
   "tags": [
-    "list-render-key"
+    "lifecycle-hooks"
   ],
   "group": "reactivity",
   "type": "mc",
-  "revision": 1,
+  "revision": 2,
   "sourceRefs": [
-    "VUE-L03 목록 렌더링 p.21-22"
+    "VUE-L03 생명주기 p.37-40",
+    "https://vuejs.org/api/composition-api-lifecycle.html"
   ],
-  "difficulty": 2,
+  "difficulty": 3,
   "verification": "run",
   "correctChoiceId": "c"
 }
 ```
 ### stem
-다음 컴포넌트가 렌더링한 `<span>`들의 내용을 이어 붙인 글자는 무엇인가? 공백은 무시한다.
+다음 컴포저블을 `<script setup>`에서 호출하고 컴포넌트를 마운트했다. 충분히 기다린 뒤의 결과로 알맞은 것은?
+
+```js
+import { onMounted } from 'vue'
+
+export async function useData() {
+  await Promise.resolve()
+  onMounted(() => {
+    console.log('ready')
+  })
+}
+```
 
 ```vue
+<script setup>
+import { useData } from './useData.js'
+useData()
+</script>
 <template>
-  <span v-for="n in 3" :key="n">
-    {{ n }}
-  </span>
+  <p>화면</p>
 </template>
 ```
 ### choice: a
-`012`이며 숫자를 반복 대상으로 쓰면 0부터 센다
+`ready`가 마운트 직후 출력되며 `await`가 끝나면 훅이 등록된다
 ### choice: b
-`3`이며 숫자는 반복하지 않고 값 그대로 쓰인다
+`ready`가 두 번 출력되며 컴포저블과 컴포넌트가 각각 훅을 등록한다
 ### choice: c
-`123`이며 숫자를 반복 대상으로 쓰면 1부터 센다
+`ready`는 출력되지 않으며 `await` 뒤라서 경고가 나온다
 ### choice: d
-아무것도 없으며 숫자는 `v-for`의 대상이 될 수 없다
+오류가 나며 `onMounted`는 컴포저블 안에서 쓸 수 없다
 
 ## question: vue-03-q11
 ```json
@@ -808,18 +822,19 @@ router.beforeEach((to) => {
 ## question: vue-03-q18
 ```json
 {
-  "title": "HTTP 오류 상태를 응답한 요청의 흐름",
+  "title": "v-if와 v-show로 숨긴 컴포넌트의 마운트",
   "topics": [
-    "async"
+    "compare"
   ],
   "tags": [
-    "axios-request"
+    "v-if-vs-show"
   ],
-  "group": "async",
+  "group": "compare",
   "type": "mc",
-  "revision": 1,
+  "revision": 2,
   "sourceRefs": [
-    "VUE-L07 Axios 요청 p.8-11"
+    "VUE-L03 조건 렌더링 p.15-16",
+    "https://vuejs.org/guide/essentials/conditional.html#v-if-vs-v-show"
   ],
   "difficulty": 3,
   "verification": "run",
@@ -827,79 +842,90 @@ router.beforeEach((to) => {
 }
 ```
 ### stem
-서버가 `url`의 요청에 상태 코드 `404`로 응답한다. 다음 코드를 실행했을 때 콘솔 출력으로 알맞은 것은?
+다음 앱을 처음 열었을 때 `<i>`로 그려진 요소의 상태와 버튼을 세 번 눌러 `show`를 `true`, `false`, `true`로 바꾸는 동안 `onMounted`가 콘솔에 출력한 이름의 순서로 알맞은 것은?
 
-```js
-try {
-  const res = await axios.get(url)
-  console.log('ok', res.status)
-} catch (e) {
-  const { status } = e.response
-  console.log('fail', status)
-}
+```vue
+<script setup>
+import { ref } from 'vue'
+import Tag from './Tag.vue'
+const show = ref(false)
+</script>
+<template>
+  <button @click="show = !show">
+    t
+  </button>
+  <Tag v-if="show" name="if" />
+  <Tag v-show="show" name="show" />
+</template>
+```
+
+```vue
+<script setup>
+import { onMounted } from 'vue'
+const props = defineProps(['name'])
+onMounted(() => {
+  console.log(props.name)
+})
+</script>
+<template>
+  <i>{{ name }}</i>
+</template>
 ```
 ### choice: a
-`fail 404`가 출력되며 axios는 2xx가 아닌 상태를 오류로 던진다
+처음에는 `show`만 숨겨진 채 DOM에 있고 출력은 `show`, `if`, `if` 순서이다
 ### choice: b
-`ok 404`가 출력되며 응답이 오기만 하면 상태와 관계없이 성공이다
+처음에는 둘 다 DOM에 없고 출력은 `if`, `show`, `if`, `show` 순서이다
 ### choice: c
-`fail undefined`가 출력되며 HTTP 오류에는 `response`가 없다
+처음에는 `if`만 DOM에 있고 출력은 `if`, `if` 순서이다
 ### choice: d
-아무것도 출력되지 않으며 `404`는 `await`가 끝나지 않게 만든다
+처음에는 `show`만 숨겨진 채 DOM에 있고 출력은 `show`, `show`, `if`, `if` 순서이다
 
 ## question: vue-03-q19
 ```json
 {
-  "title": "await 뒤에서 등록한 생명주기 훅",
+  "title": "원시 값을 reactive로 감싼 카운터",
   "topics": [
-    "async"
+    "compare"
   ],
   "tags": [
-    "composable-reuse"
+    "ref-vs-reactive"
   ],
-  "group": "async",
+  "group": "compare",
   "type": "mc",
-  "revision": 1,
+  "revision": 2,
   "sourceRefs": [
-    "VUE-L07 composable p.19-22",
-    "VUE-L03 생명주기 p.37-40"
+    "VUE-L01 반응성과 ref p.22-23",
+    "https://vuejs.org/guide/essentials/reactivity-fundamentals.html#limitations-of-reactive"
   ],
-  "difficulty": 3,
+  "difficulty": 2,
   "verification": "run",
   "correctChoiceId": "c"
 }
 ```
 ### stem
-다음 컴포저블을 `<script setup>`에서 호출하고 컴포넌트를 마운트했다. 충분히 기다린 뒤의 결과로 알맞은 것은?
-
-```js
-import { onMounted } from 'vue'
-
-export async function useData() {
-  await Promise.resolve()
-  onMounted(() => {
-    console.log('ready')
-  })
-}
-```
+다음 컴포넌트에서 버튼을 한 번 누른 뒤 `<p>`에 보이는 값과 개발 모드 콘솔의 내용으로 알맞은 것은?
 
 ```vue
 <script setup>
-import { useData } from './useData.js'
-useData()
+import { reactive } from 'vue'
+let count = reactive(0)
+function inc() {
+  count++
+}
 </script>
 <template>
-  <p>화면</p>
+  <button @click="inc">+</button>
+  <p>{{ count }}</p>
 </template>
 ```
 ### choice: a
-`ready`가 마운트 직후 출력되며 `await`가 끝나면 훅이 등록된다
+`1`로 바뀐다. `reactive`가 숫자도 프록시로 감싸서 변경을 추적한다
 ### choice: b
-`ready`가 두 번 출력되며 컴포저블과 컴포넌트가 각각 훅을 등록한다
+`NaN`이 된다. 숫자를 감싼 반응형 객체에 `++`를 적용했기 때문이다
 ### choice: c
-`ready`는 출력되지 않으며 `await` 뒤라서 경고가 나온다
+`0` 그대로이고 원시 값은 반응형이 못 된다는 경고가 나온다. 원시 값은 `ref`를 쓴다
 ### choice: d
-오류가 나며 `onMounted`는 컴포저블 안에서 쓸 수 없다
+`TypeError`가 난다. `let`으로 선언한 변수는 반응형으로 쓸 수 없다
 
 ## question: vue-03-q20
 ```json
@@ -1031,30 +1057,32 @@ const show = ref(true)
 ## question: vue-03-q22
 ```json
 {
-  "title": "Vite 개발 서버를 실행하는 스크립트 이름",
+  "title": "빈 HTML에 JavaScript로 화면을 그리는 렌더링 방식",
   "topics": [
     "foundation"
   ],
   "tags": [
-    "spa-vite"
+    "spa-csr"
   ],
   "group": "foundation",
   "type": "short",
-  "revision": 1,
+  "revision": 2,
   "sourceRefs": [
-    "VUE-L01 SPA와 Vite p.41-42",
-    "https://vite.dev/guide/"
+    "VUE-L01 SPA와 Vite p.38",
+    "https://vuejs.org/guide/extras/ways-of-using-vue.html"
   ],
   "difficulty": 1,
-  "verification": "review",
+  "verification": "run",
   "acceptedAnswers": [
-    "dev"
+    "CSR",
+    "클라이언트 사이드 렌더링",
+    "클라이언트사이드렌더링"
   ],
   "normalization": "caseFold"
 }
 ```
 ### stem
-Vite로 만든 Vue 프로젝트에서 로컬 개발 서버를 실행하는 명령은 `npm run ___`이다. `package.json`의 `scripts`에 등록된 이 스크립트의 이름을 쓰시오.
+Vue 앱을 배포하면 서버는 `<div id="app"></div>`만 든 HTML과 JavaScript 파일을 보내고 브라우저가 JavaScript를 실행해 이 요소 안에 화면을 만든다. 이렇게 브라우저에서 화면을 그리는 방식을 가리키는 영문 약어(세 글자)를 쓰시오.
 
 ## question: vue-03-q23
 ```json
@@ -1223,29 +1251,31 @@ Vite로 만든 Vue 프로젝트에서 로컬 개발 서버를 실행하는 명�
 ## question: vue-03-q29
 ```json
 {
-  "title": "공통 설정을 가진 axios 인스턴스를 만드는 메서드",
+  "title": "원시 값을 담는 반응형 API",
   "topics": [
-    "async"
+    "compare"
   ],
   "tags": [
-    "axios-request"
+    "ref-vs-reactive"
   ],
-  "group": "async",
+  "group": "compare",
   "type": "short",
-  "revision": 1,
+  "revision": 2,
   "sourceRefs": [
-    "VUE-L07 Axios 요청 p.8-11"
+    "VUE-L01 반응성과 ref p.22-23",
+    "https://vuejs.org/guide/essentials/reactivity-fundamentals.html#ref"
   ],
   "difficulty": 1,
   "verification": "run",
   "acceptedAnswers": [
-    "create"
+    "ref",
+    "ref()"
   ],
-  "normalization": "caseFold"
+  "normalization": "trim"
 }
 ```
 ### stem
-`const api = axios.___({ baseURL: '/api' })`처럼 기본 주소 같은 공통 설정을 가진 별도의 axios 인스턴스를 만드는 메서드의 이름을 쓰시오.
+`const count = ___(0)`처럼 숫자 같은 원시 값도 담을 수 있고 스크립트에서 `.value`로 읽고 쓰는 반응형 API의 이름을 쓰시오.
 
 ## question: vue-03-q30
 ```json

@@ -1,0 +1,462 @@
+{
+  "version": 1,
+  "track": "vue",
+  "coverageProfile": "full",
+  "note": "keyword.md의 키워드 8개를 Vue 핵심 요약의 절로 옮기고 키워드마다 문항을 연결했다. 모든 문항은 키워드 하나 이상에 연결해야 한다.",
+  "requirements": [
+    {
+      "requirementId": "V01",
+      "group": "foundation",
+      "noteId": "vue-cheatsheet",
+      "section": "1. Vue 기본 구조와 템플릿 문법",
+      "keywords": [
+        {
+          "id": "basic-structure",
+          "questionIds": [
+            "vue-01-q01",
+            "vue-01-q02",
+            "vue-02-q01",
+            "vue-02-q02",
+            "vue-02-q22",
+            "vue-03-q01",
+            "vue-03-q02"
+          ]
+        },
+        {
+          "id": "spa-csr",
+          "questionIds": [
+            "vue-03-q22"
+          ]
+        },
+        {
+          "id": "virtual-dom",
+          "questionIds": [
+            "vue-01-q22"
+          ]
+        },
+        {
+          "id": "interpolation",
+          "questionIds": [
+            "vue-01-q03",
+            "vue-01-q24",
+            "vue-03-q03"
+          ]
+        },
+        {
+          "id": "v-bind-boolean",
+          "questionIds": [
+            "vue-01-q06",
+            "vue-02-q03"
+          ]
+        },
+        {
+          "id": "v-model",
+          "questionIds": [
+            "vue-01-q05",
+            "vue-01-q23",
+            "vue-02-q05",
+            "vue-02-q24",
+            "vue-03-q05",
+            "vue-03-q24"
+          ]
+        },
+        {
+          "id": "event-modifier",
+          "questionIds": [
+            "vue-01-q04",
+            "vue-02-q04",
+            "vue-02-q23",
+            "vue-03-q04"
+          ]
+        },
+        {
+          "id": "ref-attribute",
+          "questionIds": [
+            "vue-02-q10"
+          ]
+        },
+        {
+          "id": "template-directive",
+          "questionIds": [
+            "vue-03-q23"
+          ]
+        }
+      ],
+      "questionIds": [
+        "vue-01-q01",
+        "vue-01-q02",
+        "vue-01-q03",
+        "vue-01-q04",
+        "vue-01-q05",
+        "vue-01-q06",
+        "vue-01-q22",
+        "vue-01-q23",
+        "vue-01-q24",
+        "vue-02-q01",
+        "vue-02-q02",
+        "vue-02-q03",
+        "vue-02-q04",
+        "vue-02-q05",
+        "vue-02-q10",
+        "vue-02-q22",
+        "vue-02-q23",
+        "vue-02-q24",
+        "vue-03-q01",
+        "vue-03-q02",
+        "vue-03-q03",
+        "vue-03-q04",
+        "vue-03-q05",
+        "vue-03-q22",
+        "vue-03-q23",
+        "vue-03-q24"
+      ],
+      "projectTargets": []
+    },
+    {
+      "requirementId": "V02",
+      "group": "reactivity",
+      "noteId": "vue-cheatsheet",
+      "section": "2. 조건부·리스트 렌더링과 라이프사이클",
+      "keywords": [
+        {
+          "id": "v-if-vs-show",
+          "questionIds": [
+            "vue-01-q25",
+            "vue-02-q06",
+            "vue-02-q25",
+            "vue-03-q18"
+          ]
+        },
+        {
+          "id": "v-for-key",
+          "questionIds": [
+            "vue-01-q10"
+          ]
+        },
+        {
+          "id": "v-for-if-priority",
+          "questionIds": [
+            "vue-03-q06"
+          ]
+        },
+        {
+          "id": "lifecycle-hooks",
+          "questionIds": [
+            "vue-01-q26",
+            "vue-02-q10",
+            "vue-02-q26"
+          ]
+        },
+        {
+          "id": "hook-registration",
+          "questionIds": [
+            "vue-03-q10"
+          ]
+        }
+      ],
+      "questionIds": [
+        "vue-01-q10",
+        "vue-01-q25",
+        "vue-01-q26",
+        "vue-02-q06",
+        "vue-02-q10",
+        "vue-02-q25",
+        "vue-02-q26",
+        "vue-03-q06",
+        "vue-03-q10",
+        "vue-03-q18"
+      ],
+      "projectTargets": []
+    },
+    {
+      "requirementId": "V03",
+      "group": "reactivity",
+      "noteId": "vue-cheatsheet",
+      "section": "3. 반응형 상태 관리와 감시자",
+      "keywords": [
+        {
+          "id": "ref-reactive-unwrap",
+          "questionIds": [
+            "vue-01-q07",
+            "vue-02-q07",
+            "vue-03-q07",
+            "vue-03-q19",
+            "vue-03-q25",
+            "vue-03-q29"
+          ]
+        },
+        {
+          "id": "computed-pure-cache",
+          "questionIds": [
+            "vue-01-q08",
+            "vue-02-q08",
+            "vue-03-q08"
+          ]
+        },
+        {
+          "id": "watch-effect",
+          "questionIds": [
+            "vue-03-q26"
+          ]
+        },
+        {
+          "id": "watch-deep",
+          "questionIds": [
+            "vue-01-q09",
+            "vue-02-q09",
+            "vue-03-q09"
+          ]
+        }
+      ],
+      "questionIds": [
+        "vue-01-q07",
+        "vue-01-q08",
+        "vue-01-q09",
+        "vue-02-q07",
+        "vue-02-q08",
+        "vue-02-q09",
+        "vue-03-q07",
+        "vue-03-q08",
+        "vue-03-q09",
+        "vue-03-q19",
+        "vue-03-q25",
+        "vue-03-q26",
+        "vue-03-q29"
+      ],
+      "projectTargets": []
+    },
+    {
+      "requirementId": "V04",
+      "group": "component",
+      "noteId": "vue-cheatsheet",
+      "section": "4. 컴포넌트 통신과 슬롯",
+      "keywords": [
+        {
+          "id": "props-one-way",
+          "questionIds": [
+            "vue-01-q11",
+            "vue-01-q31",
+            "vue-02-q11",
+            "vue-02-q31",
+            "vue-03-q11",
+            "vue-03-q31"
+          ]
+        },
+        {
+          "id": "emit-event",
+          "questionIds": [
+            "vue-01-q12",
+            "vue-01-q31",
+            "vue-02-q12",
+            "vue-03-q12",
+            "vue-03-q27"
+          ]
+        },
+        {
+          "id": "provide-inject",
+          "questionIds": [
+            "vue-01-q13",
+            "vue-02-q13",
+            "vue-03-q13",
+            "vue-03-q31"
+          ]
+        },
+        {
+          "id": "scoped-slot",
+          "questionIds": [
+            "vue-01-q14",
+            "vue-01-q27",
+            "vue-02-q14",
+            "vue-02-q27",
+            "vue-03-q14"
+          ]
+        }
+      ],
+      "questionIds": [
+        "vue-01-q11",
+        "vue-01-q12",
+        "vue-01-q13",
+        "vue-01-q14",
+        "vue-01-q27",
+        "vue-01-q31",
+        "vue-02-q11",
+        "vue-02-q12",
+        "vue-02-q13",
+        "vue-02-q14",
+        "vue-02-q27",
+        "vue-02-q31",
+        "vue-03-q11",
+        "vue-03-q12",
+        "vue-03-q13",
+        "vue-03-q14",
+        "vue-03-q27",
+        "vue-03-q31"
+      ],
+      "projectTargets": []
+    },
+    {
+      "requirementId": "V05",
+      "group": "router",
+      "noteId": "vue-cheatsheet",
+      "section": "5. Vue Router",
+      "keywords": [
+        {
+          "id": "router-view",
+          "questionIds": [
+            "vue-01-q28",
+            "vue-03-q15"
+          ]
+        },
+        {
+          "id": "current-route",
+          "questionIds": [
+            "vue-01-q15",
+            "vue-02-q16"
+          ]
+        },
+        {
+          "id": "nested-routes",
+          "questionIds": [
+            "vue-01-q17",
+            "vue-03-q15"
+          ]
+        },
+        {
+          "id": "dynamic-params",
+          "questionIds": [
+            "vue-02-q15",
+            "vue-03-q16"
+          ]
+        },
+        {
+          "id": "route-move",
+          "questionIds": [
+            "vue-02-q28",
+            "vue-03-q28"
+          ]
+        },
+        {
+          "id": "guard-order",
+          "questionIds": [
+            "vue-01-q16",
+            "vue-02-q17",
+            "vue-03-q17"
+          ]
+        }
+      ],
+      "questionIds": [
+        "vue-01-q15",
+        "vue-01-q16",
+        "vue-01-q17",
+        "vue-01-q28",
+        "vue-02-q15",
+        "vue-02-q16",
+        "vue-02-q17",
+        "vue-02-q28",
+        "vue-03-q15",
+        "vue-03-q16",
+        "vue-03-q17",
+        "vue-03-q28"
+      ],
+      "projectTargets": []
+    },
+    {
+      "requirementId": "V06",
+      "group": "store",
+      "noteId": "vue-cheatsheet",
+      "section": "6. Pinia 상태 관리",
+      "keywords": [
+        {
+          "id": "store-definition",
+          "questionIds": [
+            "vue-01-q20",
+            "vue-01-q30",
+            "vue-02-q20",
+            "vue-03-q20",
+            "vue-03-q30"
+          ]
+        },
+        {
+          "id": "store-to-refs",
+          "questionIds": [
+            "vue-01-q21",
+            "vue-02-q30"
+          ]
+        },
+        {
+          "id": "local-vs-shared",
+          "questionIds": [
+            "vue-02-q21",
+            "vue-03-q21",
+            "vue-03-q32"
+          ]
+        }
+      ],
+      "questionIds": [
+        "vue-01-q20",
+        "vue-01-q21",
+        "vue-01-q30",
+        "vue-02-q20",
+        "vue-02-q21",
+        "vue-02-q30",
+        "vue-03-q20",
+        "vue-03-q21",
+        "vue-03-q30",
+        "vue-03-q32"
+      ],
+      "projectTargets": []
+    },
+    {
+      "requirementId": "V07",
+      "group": "compare",
+      "noteId": "vue-cheatsheet",
+      "section": "7. Props vs Emit 비교",
+      "keywords": [
+        {
+          "id": "props-vs-emit",
+          "questionIds": [
+            "vue-01-q18",
+            "vue-01-q29",
+            "vue-01-q31",
+            "vue-02-q19",
+            "vue-02-q31",
+            "vue-02-q32"
+          ]
+        }
+      ],
+      "questionIds": [
+        "vue-01-q18",
+        "vue-01-q29",
+        "vue-01-q31",
+        "vue-02-q19",
+        "vue-02-q31",
+        "vue-02-q32"
+      ],
+      "projectTargets": []
+    },
+    {
+      "requirementId": "V08",
+      "group": "compare",
+      "noteId": "vue-cheatsheet",
+      "section": "8. computed vs watch 비교",
+      "keywords": [
+        {
+          "id": "computed-vs-watch",
+          "questionIds": [
+            "vue-01-q19",
+            "vue-01-q32",
+            "vue-02-q18",
+            "vue-02-q29"
+          ]
+        }
+      ],
+      "questionIds": [
+        "vue-01-q19",
+        "vue-01-q32",
+        "vue-02-q18",
+        "vue-02-q29"
+      ],
+      "projectTargets": []
+    }
+  ]
+}

@@ -51,11 +51,14 @@
   },
   {
     "questionId": "vue-01-q06",
-    "revision": 1,
+    "revision": 2,
     "module": "checks/vue-01-q06.mjs",
-    "expect": {
-      "html": "<div id=\"box\" title=\"hello\">A</div>"
-    },
+    "expect": [
+      true,
+      false,
+      false,
+      true
+    ],
     "expectedChoiceId": "a"
   },
   {
@@ -157,11 +160,14 @@
   },
   {
     "questionId": "vue-01-q16",
-    "revision": 1,
+    "revision": 2,
     "module": "checks/vue-01-q16.mjs",
-    "expect": {
-      "path": "/login"
-    },
+    "expect": [
+      "each",
+      "enter",
+      "resolve",
+      "after"
+    ],
     "expectedChoiceId": "c"
   },
   {
@@ -178,20 +184,22 @@
   },
   {
     "questionId": "vue-01-q18",
-    "revision": 1,
+    "revision": 2,
     "module": "checks/vue-01-q18.mjs",
     "expect": {
-      "url": "http://localhost:8080/api/users?page=2"
+      "afterA": "0/0",
+      "afterB": "1/1",
+      "warned": true
     },
     "expectedChoiceId": "a"
   },
   {
     "questionId": "vue-01-q19",
-    "revision": 1,
+    "revision": 2,
     "module": "checks/vue-01-q19.mjs",
     "expect": {
-      "a": "2",
-      "b": "0"
+      "first": "2/0",
+      "after": "6/6"
     },
     "expectedChoiceId": "a"
   },
@@ -296,13 +304,17 @@
   },
   {
     "questionId": "vue-01-q32",
-    "revision": 1,
+    "revision": 2,
     "module": "checks/vue-01-q32.mjs",
     "expect": {
-      "path": "/products/12",
-      "idType": "string",
-      "requested": "/api/products/12",
-      "text": "마우스"
+      "watch": {
+        "initial": "0",
+        "typed": "3000"
+      },
+      "computed": {
+        "initial": "2000",
+        "typed": "3000"
+      }
     }
   },
   {
@@ -423,11 +435,11 @@
   },
   {
     "questionId": "vue-02-q12",
-    "revision": 1,
+    "revision": 2,
     "module": "checks/vue-02-q12.mjs",
     "expect": {
-      "text": "0",
-      "fixed": "1"
+      "text": "-1",
+      "warned": true
     },
     "expectedChoiceId": "d"
   },
@@ -489,22 +501,18 @@
   },
   {
     "questionId": "vue-02-q18",
-    "revision": 1,
+    "revision": 2,
     "module": "checks/vue-02-q18.mjs",
-    "expect": {
-      "text": "[]",
-      "failed": true,
-      "fixed": "[Kim]"
-    },
+    "expect": "1->3",
     "expectedChoiceId": "d"
   },
   {
     "questionId": "vue-02-q19",
-    "revision": 1,
+    "revision": 2,
     "module": "checks/vue-02-q19.mjs",
     "expect": {
-      "text": "[x]",
-      "fixed": "[]"
+      "none": "0/0",
+      "handler": "5/5"
     },
     "expectedChoiceId": "d"
   },
@@ -595,13 +603,13 @@
   },
   {
     "questionId": "vue-02-q29",
-    "revision": 1,
+    "revision": 2,
     "module": "checks/vue-02-q29.mjs",
     "expect": {
-      "plain": "SyntaxError",
-      "withAsync": "ok"
+      "same": 1,
+      "afterChange": 2
     },
-    "expectedAnswer": "async"
+    "expectedAnswer": "캐싱"
   },
   {
     "questionId": "vue-02-q30",
@@ -628,13 +636,11 @@
   },
   {
     "questionId": "vue-02-q32",
-    "revision": 1,
+    "revision": 2,
     "module": "checks/vue-02-q32.mjs",
     "expect": {
-      "buggy": "불러오는 중 다시 시도",
-      "unhandled": true,
-      "failed": "불러오지 못했습니다 다시 시도",
-      "retried": "AB 다시 시도"
+      "before": true,
+      "after": false
     }
   },
   {
@@ -736,9 +742,17 @@
   },
   {
     "questionId": "vue-03-q10",
-    "revision": 1,
+    "revision": 2,
     "module": "checks/vue-03-q10.mjs",
-    "expect": "123",
+    "expect": {
+      "bug": {
+        "logs": [],
+        "warned": true
+      },
+      "fixed": [
+        "ready"
+      ]
+    },
     "expectedChoiceId": "c"
   },
   {
@@ -820,25 +834,24 @@
   },
   {
     "questionId": "vue-03-q18",
-    "revision": 1,
+    "revision": 2,
     "module": "checks/vue-03-q18.mjs",
-    "expect": [
-      "fail 404"
-    ],
+    "expect": {
+      "initial": [
+        "show:none"
+      ],
+      "mounted": "show,if,if"
+    },
     "expectedChoiceId": "a"
   },
   {
     "questionId": "vue-03-q19",
-    "revision": 1,
+    "revision": 2,
     "module": "checks/vue-03-q19.mjs",
     "expect": {
-      "bug": {
-        "logs": [],
-        "warned": true
-      },
-      "fixed": [
-        "ready"
-      ]
+      "text": "0",
+      "warned": true,
+      "fixed": "1"
     },
     "expectedChoiceId": "c"
   },
@@ -928,12 +941,13 @@
   },
   {
     "questionId": "vue-03-q29",
-    "revision": 1,
+    "revision": 2,
     "module": "checks/vue-03-q29.mjs",
     "expect": {
-      "baseURL": "/api"
+      "value": 1,
+      "isRef": true
     },
-    "expectedAnswer": "create"
+    "expectedAnswer": "ref"
   },
   {
     "questionId": "vue-03-q30",
@@ -990,5 +1004,36 @@
         "memoAgain": ""
       }
     }
+  },
+  {
+    "questionId": "vue-01-q22",
+    "revision": 2,
+    "module": "checks/vue-01-q22.mjs",
+    "expect": {
+      "type": "div",
+      "id": "box",
+      "children": "안녕"
+    },
+    "expectedAnswer": "h"
+  },
+  {
+    "questionId": "vue-01-q29",
+    "revision": 2,
+    "module": "checks/vue-01-q29.mjs",
+    "expect": {
+      "text": "1",
+      "warned": true
+    },
+    "expectedAnswer": "readonly"
+  },
+  {
+    "questionId": "vue-03-q22",
+    "revision": 2,
+    "module": "checks/vue-03-q22.mjs",
+    "expect": {
+      "before": "",
+      "after": "<h1>안녕</h1>"
+    },
+    "expectedAnswer": "CSR"
   }
 ]
