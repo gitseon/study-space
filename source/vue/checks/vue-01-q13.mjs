@@ -1,0 +1,13 @@
+// 문항 vue-01-q13 revision 1의 실행 사례. 지문의 코드를 그대로 실행하고 관찰한 값을 반환한다.
+const F = {
+  "App.vue": "<script setup>\nimport { ref, provide } from 'vue'\nimport Mid from './Mid.vue'\nconst lang = ref('ko')\nprovide('lang', lang)\n</script>\n<template>\n  <button @click=\"lang = 'en'\">\n    en\n  </button>\n  <Mid />\n</template>",
+  "Mid.vue": "<script setup>\nimport Deep from './Deep.vue'\n</script>\n<template>\n  <Deep />\n</template>",
+  "Deep.vue": "<script setup>\nimport { inject } from 'vue'\nconst lang = inject('lang')\n</script>\n<template>\n  <p>{{ lang }}</p>\n</template>"
+}
+
+export default async function (h) {
+  const App = await h.loadProject(F, 'App.vue')
+  const { el } = await h.mount(App)
+  await h.click(el.querySelector('button'))
+  return { p: h.text(el.querySelector('p')) }
+}

@@ -168,6 +168,14 @@ Spring 문항은 `exam.json`에 `"track": "spring"`, `"kind": "subject"`, `"prac
 - 새 예제의 도메인, 이름, 데이터, 코드는 직접 만든다. 강의 슬라이드의 문장, 예제, 확인 문제를 옮기지 않는다. 로컬 경로, 계정, 키는 어떤 예제에도 넣지 않는다.
 - `sourceRefs`에는 `source/provenance.json`에 등록된 자료 ID와 절과 PDF 쪽(`SPR-L08 Service 트랜잭션 p.25`), 공개 노트의 Part(`spring-concepts Part 9`), 공식 주소만 쓴다. 원본 파일명과 경로는 쓰지 않으며 `check_public_sources.py --public-only`가 검사한다.
 
+## 13. Vue 트랙
+
+- 범위는 `source/vue/scope-vue.json`이고 실행 검증 환경은 `source/vue/environment-vue.json`이다. 회차는 과평형(객관식 21, 단답 9, 서술 2, 연습용 60분)이며 영역별 배분은 scope의 `groups`가 정한다.
+- 코드 블록의 언어는 `vue`(SFC) 또는 `js`이다. 들여쓰기는 2칸, 한 줄은 38자 이내로 쓴다.
+- 문항마다 `verification`을 `run` 또는 `review`로 적는다. `run`은 `source/vue/vue-checks.json`과 `source/vue/checks/<문항 ID>.mjs`로 실행해 확인하고, `review`는 `source/vue/vue-reviews.json`에 독립 재풀이를 기록한다. 정답이나 revision이 바뀌면 둘 다 다시 맞춘다.
+- `sourceRefs`는 `provenance.json`에 등록된 `VUE-` 자료 ID와 절·쪽, 공개 노트 Part, 공식 주소만 쓴다.
+- 아직 사이트에서 비활성화한 트랙이라 세 회차가 모두 쓰이기 전에는 필수 태그 포함 검사를 건너뛴다.
+
 ## 문항이 아닌 연습 자료
 
 Spring 월말평가 프로젝트(`source/Spring/projects/`)도 문항이 아니다. 공개 전에 compile, unit, dbIntegration, httpIntegration과 JSP가 있으면 jspRender를 모두 통과해야 하며 이 기록은 현재 reference와 환경에 대해서만 유효하다. STS 확인은 사용자가 직접 할 때까지 미검증으로 두고 `자동 검증 완료 · STS 미검증`이라고 표시한다.

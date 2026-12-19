@@ -1,0 +1,10 @@
+{
+  "id": "vue-01",
+  "revision": 1,
+  "kind": "subject",
+  "track": "vue",
+  "title": "Vue 1회",
+  "subtitle": "정상 동작 추적",
+  "practiceMinutes": 60,
+  "sourceScopeVersion": 1
+}

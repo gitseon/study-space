@@ -1,0 +1,308 @@
+[
+  {
+    "questionId": "vue-01-q01",
+    "revision": 1,
+    "module": "checks/vue-01-q01.mjs",
+    "expect": {
+      "host": "<h1>Hello</h1>"
+    },
+    "expectedChoiceId": "a"
+  },
+  {
+    "questionId": "vue-01-q02",
+    "revision": 1,
+    "module": "checks/vue-01-q02.mjs",
+    "expect": [
+      true,
+      true,
+      false
+    ],
+    "expectedChoiceId": "b"
+  },
+  {
+    "questionId": "vue-01-q03",
+    "revision": 1,
+    "module": "checks/vue-01-q03.mjs",
+    "expect": {
+      "a": "Hi",
+      "b": "error",
+      "c": "error",
+      "d": ""
+    },
+    "expectedChoiceId": "c"
+  },
+  {
+    "questionId": "vue-01-q04",
+    "revision": 1,
+    "module": "checks/vue-01-q04.mjs",
+    "expect": {
+      "p": "btn"
+    },
+    "expectedChoiceId": "b"
+  },
+  {
+    "questionId": "vue-01-q05",
+    "revision": 1,
+    "module": "checks/vue-01-q05.mjs",
+    "expect": {
+      "p": "Bella,Alice"
+    },
+    "expectedChoiceId": "b"
+  },
+  {
+    "questionId": "vue-01-q06",
+    "revision": 1,
+    "module": "checks/vue-01-q06.mjs",
+    "expect": {
+      "html": "<div id=\"box\" title=\"hello\">A</div>"
+    },
+    "expectedChoiceId": "a"
+  },
+  {
+    "questionId": "vue-01-q07",
+    "revision": 1,
+    "module": "checks/vue-01-q07.mjs",
+    "expect": {
+      "p": "[object Object]1"
+    },
+    "expectedChoiceId": "a"
+  },
+  {
+    "questionId": "vue-01-q08",
+    "revision": 1,
+    "module": "checks/vue-01-q08.mjs",
+    "expect": {
+      "computeCalls": 2
+    },
+    "expectedChoiceId": "c"
+  },
+  {
+    "questionId": "vue-01-q09",
+    "revision": 1,
+    "module": "checks/vue-01-q09.mjs",
+    "expect": {
+      "p": "undefined->0 0->2"
+    },
+    "expectedChoiceId": "d"
+  },
+  {
+    "questionId": "vue-01-q10",
+    "revision": 1,
+    "module": "checks/vue-01-q10.mjs",
+    "expect": {
+      "rows": [
+        [
+          "C",
+          ""
+        ],
+        [
+          "A",
+          "x"
+        ],
+        [
+          "B",
+          ""
+        ]
+      ]
+    },
+    "expectedChoiceId": "a"
+  },
+  {
+    "questionId": "vue-01-q11",
+    "revision": 1,
+    "module": "checks/vue-01-q11.mjs",
+    "expect": {
+      "text": "1",
+      "warned": true
+    },
+    "expectedChoiceId": "b"
+  },
+  {
+    "questionId": "vue-01-q12",
+    "revision": 1,
+    "module": "checks/vue-01-q12.mjs",
+    "expect": {
+      "p": "6"
+    },
+    "expectedChoiceId": "d"
+  },
+  {
+    "questionId": "vue-01-q13",
+    "revision": 1,
+    "module": "checks/vue-01-q13.mjs",
+    "expect": {
+      "p": "en"
+    },
+    "expectedChoiceId": "b"
+  },
+  {
+    "questionId": "vue-01-q14",
+    "revision": 1,
+    "module": "checks/vue-01-q14.mjs",
+    "expect": {
+      "p": "parent"
+    },
+    "expectedChoiceId": "b"
+  },
+  {
+    "questionId": "vue-01-q15",
+    "revision": 1,
+    "module": "checks/vue-01-q15.mjs",
+    "expect": {
+      "id": "7",
+      "idType": "string",
+      "tab": "info"
+    },
+    "expectedChoiceId": "d"
+  },
+  {
+    "questionId": "vue-01-q16",
+    "revision": 1,
+    "module": "checks/vue-01-q16.mjs",
+    "expect": {
+      "path": "/login"
+    },
+    "expectedChoiceId": "c"
+  },
+  {
+    "questionId": "vue-01-q17",
+    "revision": 1,
+    "module": "checks/vue-01-q17.mjs",
+    "expect": {
+      "matched": [
+        "admin",
+        "users"
+      ]
+    },
+    "expectedChoiceId": "d"
+  },
+  {
+    "questionId": "vue-01-q18",
+    "revision": 1,
+    "module": "checks/vue-01-q18.mjs",
+    "expect": {
+      "url": "http://localhost:8080/api/users?page=2"
+    },
+    "expectedChoiceId": "a"
+  },
+  {
+    "questionId": "vue-01-q19",
+    "revision": 1,
+    "module": "checks/vue-01-q19.mjs",
+    "expect": {
+      "a": "2",
+      "b": "0"
+    },
+    "expectedChoiceId": "a"
+  },
+  {
+    "questionId": "vue-01-q20",
+    "revision": 1,
+    "module": "checks/vue-01-q20.mjs",
+    "expect": {
+      "b": "1"
+    },
+    "expectedChoiceId": "b"
+  },
+  {
+    "questionId": "vue-01-q21",
+    "revision": 1,
+    "module": "checks/vue-01-q21.mjs",
+    "expect": {
+      "count": 0,
+      "storeCount": 1
+    },
+    "expectedChoiceId": "c"
+  },
+  {
+    "questionId": "vue-01-q23",
+    "revision": 1,
+    "module": "checks/vue-01-q23.mjs",
+    "expect": {
+      "withTrim": "[hi]",
+      "without": "[  hi  ]"
+    },
+    "expectedAnswer": "trim"
+  },
+  {
+    "questionId": "vue-01-q24",
+    "revision": 1,
+    "module": "checks/vue-01-q24.mjs",
+    "expect": {
+      "text": "&lt;b&gt;x&lt;/b&gt;",
+      "html": "<b>x</b>"
+    },
+    "expectedAnswer": "v-html"
+  },
+  {
+    "questionId": "vue-01-q25",
+    "revision": 1,
+    "module": "checks/vue-01-q25.mjs",
+    "expect": {
+      "exists": true,
+      "display": "none"
+    },
+    "expectedAnswer": "v-show"
+  },
+  {
+    "questionId": "vue-01-q26",
+    "revision": 1,
+    "module": "checks/vue-01-q26.mjs",
+    "expect": {
+      "order": [
+        "setup",
+        "mounted"
+      ],
+      "inDom": true
+    },
+    "expectedAnswer": "onMounted"
+  },
+  {
+    "questionId": "vue-01-q27",
+    "revision": 1,
+    "module": "checks/vue-01-q27.mjs",
+    "expect": {
+      "long": "<header>T</header>",
+      "short": "<header>T</header>"
+    },
+    "expectedAnswer": "#"
+  },
+  {
+    "questionId": "vue-01-q28",
+    "revision": 1,
+    "module": "checks/vue-01-q28.mjs",
+    "expect": {
+      "main": "About"
+    },
+    "expectedAnswer": "RouterView"
+  },
+  {
+    "questionId": "vue-01-q30",
+    "revision": 1,
+    "module": "checks/vue-01-q30.mjs",
+    "expect": {
+      "double": 4
+    },
+    "expectedAnswer": "getters"
+  },
+  {
+    "questionId": "vue-01-q31",
+    "revision": 1,
+    "module": "checks/vue-01-q31.mjs",
+    "expect": {
+      "before": "합계 2000",
+      "after": "합계 3000"
+    }
+  },
+  {
+    "questionId": "vue-01-q32",
+    "revision": 1,
+    "module": "checks/vue-01-q32.mjs",
+    "expect": {
+      "path": "/products/12",
+      "idType": "string",
+      "requested": "/api/products/12",
+      "text": "마우스"
+    }
+  }
+]

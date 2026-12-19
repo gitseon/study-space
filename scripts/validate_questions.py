@@ -120,6 +120,9 @@ def validate_bank(exams, scope, scopes=None):
                 for area,counts in area_counts.items():
                     if any(found[area][t]!=counts.get(t,0) for t in ("mc","short","essay","code")): add("area-blueprint",exam["id"],area)
     for track,found in tag_seen.items():
+        # A track switched off while it is written checks its tags once every planned exam exists.
+        planned=len(scopes[track].get("essayPlan",{})); written=len({e["id"] for e in exams if track_of(e)==track})
+        if written<planned and TRACKS[track].get("enabled",True) is False: continue
         needed={t for tags in scopes[track]["tags"].values() for t in tags}
         if needed-found: add("tag-coverage",track,str(sorted(needed-found)))
     return issues

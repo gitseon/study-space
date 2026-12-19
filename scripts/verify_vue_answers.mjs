@@ -66,8 +66,10 @@ export function planProblems(questions, checks, reviews) {
 
 async function main() {
   const questions = readQuestions();
-  const checks = readJson("vue-checks.json", { checks: [] }).checks;
-  const reviews = readJson("vue-reviews.json", { reviews: [] }).reviews;
+  const rawChecks = readJson("vue-checks.json", []);
+  const checks = Array.isArray(rawChecks) ? rawChecks : rawChecks.checks;
+  const rawReviews = readJson("vue-reviews.json", []);
+  const reviews = Array.isArray(rawReviews) ? rawReviews : rawReviews.reviews;
   const problems = planProblems(questions, checks, reviews);
   const results = [];
   if (checks.length) {
