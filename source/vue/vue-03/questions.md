@@ -1443,6 +1443,8 @@ const memo = ref('')
 </script>
 <template>
   <textarea v-model="memo" />
-  <RouterLink to="/">목록</RouterLink>
+  <RouterLink to="/">
+    목록
+  </RouterLink>
 </template>
 ```

@@ -295,7 +295,9 @@ function save() {
 }
 </script>
 <template>
-  <button @click="save">저장</button>
+  <button @click="save">
+    저장
+  </button>
   <p>{{ saved }}</p>
 </template>
 ```
@@ -498,7 +500,9 @@ function finish() {
 }
 </script>
 <template>
-  <button @click="finish">완료</button>
+  <button @click="finish">
+    완료
+  </button>
 </template>
 ```
 ### choice: a
@@ -1460,7 +1464,9 @@ async function load() {
 load()
 </script>
 <template>
-  <p v-if="loading">불러오는 중</p>
+  <p v-if="loading">
+    불러오는 중
+  </p>
   <ul>
     <li v-for="n in items" :key="n">
       {{ n }}
