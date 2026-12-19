@@ -300,7 +300,7 @@
       "verification": "run",
       "correctChoiceId": "b",
       "id": "vue-03-q07",
-      "stem": "다음 컴포넌트에서 초기화 버튼을 한 번 눌렀다. 화면이 갱신된 뒤 `<p>`에 표시되는 내용과 이유로 알맞은 것은?\n\n```vue\n<script setup>\nimport { reactive } from 'vue'\nlet state = reactive({ n: 0 })\nfunction reset() {\n  state = reactive({ n: 5 })\n}\n</script>\n<template>\n  <button @click=\"reset\">초기화</button>\n  <p>{{ state.n }}</p>\n</template>\n```",
+      "stem": "다음 컴포넌트에서 초기화 버튼을 한 번 눌렀다. 화면이 갱신된 뒤 `<p>`에 표시되는 내용과 이유로 알맞은 것은?\n\n```vue\n<script setup>\nimport { reactive } from 'vue'\nlet state = reactive({ n: 0 })\nfunction reset() {\n  state = reactive({ n: 5 })\n}\n</script>\n<template>\n  <button @click=\"reset\">\n    초기화\n  </button>\n  <p>{{ state.n }}</p>\n</template>\n```",
       "solution": "정답 근거: `reactive`가 반환한 객체는 반응형이지만 그 객체를 담은 일반 변수는 반응형이 아니므로 재대입은 추적되지 않는다. 풀이: 클릭 후에도 템플릿은 이전 객체의 `n`을 읽어 `0`이다. `Object.assign(state, { n: 5 })`로 같은 객체의 속성을 바꾸거나 `ref`에 담고 `.value`를 바꾸면 `5`가 표시된다.",
       "choices": [
         {
@@ -1469,5 +1469,5 @@
       "d"
     ]
   },
-  "contentVersion": "020eb3290a409dcd"
+  "contentVersion": "bcd9a14b3b644040"
 }

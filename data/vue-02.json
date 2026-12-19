@@ -345,7 +345,7 @@
       "verification": "run",
       "correctChoiceId": "b",
       "id": "vue-02-q08",
-      "stem": "다음 컴포넌트에서 초기화 버튼을 한 번 눌렀을 때 일어나는 일로 알맞은 것은?\n\n```vue\n<script setup>\nimport { ref, computed } from 'vue'\nconst n = ref(1)\nconst double = computed(\n  () => n.value * 2\n)\nfunction reset() {\n  double.value = 0\n}\n</script>\n<template>\n  <button @click=\"reset\">초기화</button>\n  <p>{{ double }}</p>\n</template>\n```",
+      "stem": "다음 컴포넌트에서 초기화 버튼을 한 번 눌렀을 때 일어나는 일로 알맞은 것은?\n\n```vue\n<script setup>\nimport { ref, computed } from 'vue'\nconst n = ref(1)\nconst double = computed(\n  () => n.value * 2\n)\nfunction reset() {\n  double.value = 0\n}\n</script>\n<template>\n  <button @click=\"reset\">\n    초기화\n  </button>\n  <p>{{ double }}</p>\n</template>\n```",
       "solution": "정답 근거: `computed(getter)`는 읽기 전용 ref를 돌려주며 대입하면 `Write operation failed: computed value is readonly` 경고가 난다. 풀이: 버튼을 눌러도 `double`은 `n * 2`인 `2`이다. 고치려면 `n.value`를 바꾸거나 `get`과 `set`을 모두 가진 쓰기 가능한 `computed`를 만든다.",
       "choices": [
         {
@@ -1467,5 +1467,5 @@
       "d"
     ]
   },
-  "contentVersion": "4d12a0fee1f97f3d"
+  "contentVersion": "de64454d1fbc19fe"
 }

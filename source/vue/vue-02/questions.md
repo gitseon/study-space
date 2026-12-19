@@ -344,7 +344,9 @@ function reset() {
 }
 </script>
 <template>
-  <button @click="reset">초기화</button>
+  <button @click="reset">
+    초기화
+  </button>
   <p>{{ double }}</p>
 </template>
 ```
