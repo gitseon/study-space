@@ -69,7 +69,7 @@ rules.xml = rules.html;
 export const languageNames = {js: 'JavaScript', css: 'CSS', html: 'HTML', python: 'Python'};
 
 // Code windows label every block, including languages that carry no colouring such as plain text tables.
-const WINDOW_LABELS = {...languageNames, java: 'Java', sql: 'SQL', xml: 'XML', jsp: 'JSP', text: 'TEXT'};
+const WINDOW_LABELS = {...languageNames, vue: 'Vue', java: 'Java', sql: 'SQL', xml: 'XML', jsp: 'JSP', text: 'TEXT'};
 export const windowLabel = (lang) => WINDOW_LABELS[lang] || (lang ? lang.toUpperCase() : 'CODE');
 
 export function codeWindow(lang, source) {

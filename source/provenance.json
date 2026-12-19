@@ -2,10 +2,12 @@
   "version": 1,
   "note": "공개 자료 ID 목록이다. 원본 파일명, 경로, 해시는 넣지 않는다. 쪽은 PDF 파일의 1부터 시작하는 페이지다. legacyTracks의 기존 출처 표기는 검사 대상이 아니며 새로 추가하는 트랙에는 허용하지 않는다.",
   "idPrefixes": [
-    "SPR-"
+    "SPR-",
+    "VUE-"
   ],
   "checkedDirs": [
-    "Spring"
+    "Spring",
+    "vue"
   ],
   "legacyTracks": [
     "algorithm",
@@ -246,6 +248,151 @@
         "CORS",
         "오류 응답",
         "OpenAPI"
+      ]
+    },
+    {
+      "id": "VUE-L01",
+      "description": "SPA와 Vite, 단일 파일 컴포넌트(SFC)",
+      "pages": 51,
+      "allowedSections": [
+        "SPA와 Vite",
+        "단일 파일 컴포넌트"
+      ]
+    },
+    {
+      "id": "VUE-L02",
+      "description": "템플릿 문법과 디렉티브",
+      "pages": 42,
+      "allowedSections": [
+        "템플릿 문법",
+        "디렉티브",
+        "이벤트 처리",
+        "폼 입력 바인딩"
+      ]
+    },
+    {
+      "id": "VUE-L03",
+      "description": "계산 속성과 감시자, 조건 및 목록 렌더링, 생명주기",
+      "pages": 44,
+      "allowedSections": [
+        "계산 속성",
+        "감시자",
+        "조건 렌더링",
+        "목록 렌더링",
+        "생명주기"
+      ]
+    },
+    {
+      "id": "VUE-L04",
+      "description": "SFC 구성과 props, 이벤트",
+      "pages": 43,
+      "allowedSections": [
+        "SFC 구성",
+        "props",
+        "이벤트"
+      ]
+    },
+    {
+      "id": "VUE-L05",
+      "description": "provide/inject와 슬롯",
+      "pages": 25,
+      "allowedSections": [
+        "provide와 inject",
+        "슬롯"
+      ]
+    },
+    {
+      "id": "VUE-L06",
+      "description": "Vue Router와 내비게이션 가드",
+      "pages": 54,
+      "allowedSections": [
+        "라우트 설정",
+        "라우터 이동",
+        "내비게이션 가드"
+      ]
+    },
+    {
+      "id": "VUE-L07",
+      "description": "Axios와 composable, VueUse, Vite 환경 변수",
+      "pages": 41,
+      "allowedSections": [
+        "Axios 요청",
+        "composable",
+        "환경 변수"
+      ]
+    },
+    {
+      "id": "VUE-L08",
+      "description": "프로젝트 구성과 MPA에서 SPA로의 전환",
+      "pages": 36,
+      "allowedSections": [
+        "프로젝트 구성",
+        "SPA 전환"
+      ]
+    },
+    {
+      "id": "VUE-L09",
+      "description": "상태 관리와 Pinia",
+      "pages": 67,
+      "allowedSections": [
+        "상태 관리",
+        "Pinia"
+      ]
+    },
+    {
+      "id": "VUE-S01",
+      "description": "Vue 입문",
+      "pages": 36,
+      "allowedSections": [
+        "Vue 입문"
+      ]
+    },
+    {
+      "id": "VUE-S02",
+      "description": "디렉티브",
+      "pages": 52,
+      "allowedSections": [
+        "디렉티브"
+      ]
+    },
+    {
+      "id": "VUE-S03",
+      "description": "인스턴스",
+      "pages": 48,
+      "allowedSections": [
+        "인스턴스"
+      ]
+    },
+    {
+      "id": "VUE-S04",
+      "description": "컴포넌트 심화",
+      "pages": 41,
+      "allowedSections": [
+        "컴포넌트 심화"
+      ]
+    },
+    {
+      "id": "VUE-S05",
+      "description": "Router",
+      "pages": 53,
+      "allowedSections": [
+        "Router"
+      ]
+    },
+    {
+      "id": "VUE-S06",
+      "description": "Axios",
+      "pages": 28,
+      "allowedSections": [
+        "Axios"
+      ]
+    },
+    {
+      "id": "VUE-S07",
+      "description": "Pinia",
+      "pages": 44,
+      "allowedSections": [
+        "Pinia"
       ]
     }
   ]

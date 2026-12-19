@@ -5,7 +5,7 @@ from build_data import ROOT, build_data, track_of, load_scope, TRACKS, NOTES, CH
 
 SQLD_DIALECTS=("common","oracle","sqlserver")
 MAX_FRONTEND_LINE=38
-FRONTEND_LANGS=("html","css","js")
+FRONTEND_LANGS=("html","css","js","vue")
 PYTHON_LANGS=("python",)
 
 def text_issues(text):

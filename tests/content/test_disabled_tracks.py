@@ -23,10 +23,10 @@ class DisabledTrackTests(unittest.TestCase):
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
-    def test_only_sqld_is_switched_off(self):
+    def test_only_sqld_and_vue_are_switched_off(self):
         off = [track for track, info in build_data.TRACKS.items() if info.get("enabled") is False]
-        self.assertEqual(off, ["sqld"])
-        self.assertEqual(build_data.enabled_tracks(), [t for t in build_data.TRACKS if t != "sqld"])
+        self.assertEqual(off, ["sqld", "vue"])
+        self.assertEqual(build_data.enabled_tracks(), [t for t in build_data.TRACKS if t not in ("sqld", "vue")])
 
     def test_a_disabled_track_publishes_nothing(self):
         self.assertFalse([e for e in self.published if build_data.track_of(e) == "sqld"])

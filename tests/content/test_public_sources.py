@@ -170,9 +170,12 @@ class PrivateIndexTests(unittest.TestCase):
 class RepositoryTests(unittest.TestCase):
     def test_repository_provenance_registers_the_22_spring_sources(self):
         provenance = cps.load_provenance(ROOT / "source" / "provenance.json")
-        ids = [s["id"] for s in provenance["sources"]]
-        self.assertEqual(ids, [f"SPR-L{n:02d}" for n in range(1, 12)] + [f"SPR-S{n:02d}" for n in range(1, 12)])
-        self.assertEqual(sum(s["pages"] for s in provenance["sources"]), 1078)
+        spring = [s for s in provenance["sources"] if s["id"].startswith("SPR-")]
+        self.assertEqual([s["id"] for s in spring], [f"SPR-L{n:02d}" for n in range(1, 12)] + [f"SPR-S{n:02d}" for n in range(1, 12)])
+        self.assertEqual(sum(s["pages"] for s in spring), 1078)
+        vue = [s for s in provenance["sources"] if s["id"].startswith("VUE-")]
+        self.assertEqual([s["id"] for s in vue], [f"VUE-L{n:02d}" for n in range(1, 10)] + [f"VUE-S{n:02d}" for n in range(1, 8)])
+        self.assertEqual(sum(s["pages"] for s in vue), 705)
         for source in provenance["sources"]:
             self.assertEqual(set(source), {"id", "description", "pages", "allowedSections"})
             self.assertTrue(source["allowedSections"])

@@ -14,3 +14,4 @@ source/Spring/*/
 !source/Spring/spring-*/
 !source/Spring/projects/
 target/
+tests/vue-runtime/.cache/
