@@ -1,0 +1,10 @@
+{
+  "id": "vue-02",
+  "revision": 1,
+  "kind": "subject",
+  "track": "vue",
+  "title": "Vue 2회",
+  "subtitle": "오류 원인과 수정",
+  "practiceMinutes": 60,
+  "sourceScopeVersion": 1
+}
