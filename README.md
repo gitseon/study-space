@@ -16,6 +16,7 @@
 | SQLD | **비활성화(사이트에 표시하지 않음)**. 원고(개념 노트와 객관식 50문항 1회)는 `source/sqld/`에 남아 있고 검증도 계속한다. 다시 켜는 방법은 아래 「비활성화한 항목」 |
 | Spring | 개념 요약 노트 14 Part(Spring 개념), 과목평가 3회(회차마다 객관식 21, 단답형 9, 서술형 2, 연습용 60분), 월말평가 프로젝트 2개(스터디실 예약 관리 MVC·JSP·MyBatis, 장비 대여 API REST·Security) |
 | 백엔드 · DB | 개념 노트 2개(Backend, DB)와 과목평가 3회(회차마다 객관식 21, 단답형 9, 서술형 2, 실전 60분) |
+| Vue | **비활성화(구현 중, 사이트에 표시하지 않음)**. 과목평가 3회(회차마다 32문항, 연습용 60분)를 `source/vue/`에 작성하는 중이며 지금은 범위, 출처 등록, 실행 검증 환경까지 있다. 구현 계획은 `docs/plans/vue.md` |
 | SW역량테스트 | **비활성화(사이트에 표시하지 않음)**. A형 대비 11문제의 원고와 Java 풀이는 `source/SW역량테스트/`에 남아 있고 검증도 계속한다 |
 
 새 주제를 추가하면 이 표에 한 줄을 더합니다.
@@ -26,6 +27,7 @@ Python 3.12 이상, Node.js 24, Java 17 이상이 필요합니다(Spring 실행 
 
 ```text
 npm ci
+npm ci --prefix tests/vue-runtime
 npx playwright install chromium
 python scripts/build_data.py
 npm run serve
@@ -48,6 +50,7 @@ python scripts/validate_projects.py --track spring --release
 python scripts/audit_bias.py --strict --report reports/bias.json
 python scripts/verify_code_answers.py
 node scripts/verify_frontend_answers.mjs
+node scripts/verify_vue_answers.mjs
 python scripts/verify_ai_answers.py
 python scripts/verify_adsp_answers.py
 python scripts/verify_backend_answers.py
@@ -63,6 +66,8 @@ SITE_DIR=dist npm run test:e2e
 `check_public_sources.py --public-only`는 문항과 프로젝트의 `sourceRefs`가 `source/provenance.json`에 등록된 공개 자료 ID와 절·쪽, 공개 노트, 공식 주소인지 검사하고 `docs/`, `data/`, `dist/`, `reports/`와 ZIP 안의 절대 경로, `private/` 링크, 설정 파일의 평문 비밀번호를 찾는다. 로컬 원본 대응표가 있으면 `--private-index private/spring/source-index.json`으로 해시와 원본 이름 누출까지 확인한다. 값은 출력하지 않고 파일 위치와 코드만 보고한다.
 
 `verify_code_answers.py`는 월평 구현형의 Java 모범답안을 컴파일한 뒤 예제와 검수 케이스로 실행합니다. 결과는 `reports/code-verification.json`에 남습니다.
+
+`verify_vue_answers.mjs`는 `source/vue/` 문항의 `verification` 값에 따라 확인합니다. `run` 문항은 `source/vue/vue-checks.json`의 실행 사례(`source/vue/checks/`의 모듈)를 `tests/vue-runtime`의 Vue 3.5, Router 4.6, Pinia 3.0, Axios 1.22, jsdom에서 실행해 관찰한 값을 별도로 쓴 기대값과 비교하고, `review` 문항은 `source/vue/vue-reviews.json`의 재풀이 기록을 요구합니다. 검사 대상이 빠졌거나 revision이 다르면 실패합니다. 실행 환경은 `npm ci --prefix tests/vue-runtime`으로 설치하며 사이트 배포물에는 들어가지 않습니다. 결과는 `reports/vue-verification.json`에 남습니다.
 
 `verify_frontend_answers.mjs`는 프론트엔드 문항에 나온 코드를 실제로 실행해 정답과 비교합니다. JavaScript는 Node로, DOM과 CSS는 Chromium으로 실행합니다. 실행할 수 없는 개념 문항은 `source/frontend/frontend-reviews.json`의 재풀이 기록으로 대신하며 문항 revision이 바뀌면 기록이 만료됩니다. 결과는 `reports/frontend-verification.json`에 남습니다.
 

@@ -28,6 +28,7 @@ jobs:
           java-version: "17"
       - run: pip install -r requirements-ai.txt
       - run: npm ci
+      - run: npm ci --prefix tests/vue-runtime
       - run: npx playwright install --with-deps chromium
       - name: Build data and fail on stale generated files
         run: |
@@ -42,6 +43,8 @@ jobs:
       - run: python scripts/audit_bias.py --strict --report reports/bias.json
       - run: python scripts/verify_code_answers.py --report reports/code-verification.json
       - run: node scripts/verify_frontend_answers.mjs --report reports/frontend-verification.json
+      - run: node scripts/verify_vue_answers.mjs
+      - run: npm test --prefix tests/vue-runtime
       - run: python scripts/verify_ai_answers.py --report reports/ai-verification.json
       - run: python scripts/verify_adsp_answers.py --report reports/adsp-verification.json
       - run: python -m unittest discover -s tests/content

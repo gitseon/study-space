@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "track": "vue",
+  "practiceMinutes": 60,
+  "note": "회차 수와 시간은 학습용 제안이며 공식 평가 규정이 아니다. 실제 시험 범위와 배점은 확인되지 않았다. Vue 3 Composition API와 script setup을 기본으로 하고 버전에 따라 답이 달라지는 조건은 지문에 적는다. VueUse 개별 함수와 인터셉터 세부 옵션은 필수 태그에 넣지 않는다.",
+  "topics": {
+    "foundation": "앱 구조와 SFC",
+    "template": "바인딩과 이벤트, 폼",
+    "reactivity": "반응성과 렌더링, 생명주기",
+    "component": "컴포넌트 간 데이터 전달",
+    "router": "경로와 화면 전환",
+    "async": "비동기 요청과 재사용",
+    "store": "Pinia와 공유 상태",
+    "integration": "화면 전환과 상태 변화 설명"
+  },
+  "tags": {
+    "foundation": [
+      "spa-vite",
+      "sfc-structure",
+      "app-entry"
+    ],
+    "template": [
+      "interpolation-binding",
+      "event-handling",
+      "v-model-form",
+      "directive-choice"
+    ],
+    "reactivity": [
+      "ref-reactive",
+      "computed-cache",
+      "watch-effect",
+      "conditional-render",
+      "list-render-key",
+      "lifecycle-hooks"
+    ],
+    "component": [
+      "props-oneway",
+      "emit-event",
+      "provide-inject",
+      "slot-scope"
+    ],
+    "router": [
+      "route-config",
+      "params-query",
+      "navigation-guard",
+      "router-link-view"
+    ],
+    "async": [
+      "axios-request",
+      "composable-reuse",
+      "env-variable"
+    ],
+    "store": [
+      "pinia-state-action",
+      "local-vs-shared",
+      "store-reactivity"
+    ],
+    "integration": [
+      "list-detail-flow",
+      "state-placement",
+      "request-failure-flow"
+    ]
+  },
+  "groups": {
+    "foundation": {
+      "mc": 2,
+      "short": 1,
+      "essay": 0
+    },
+    "template": {
+      "mc": 4,
+      "short": 2,
+      "essay": 0
+    },
+    "reactivity": {
+      "mc": 4,
+      "short": 2,
+      "essay": 0
+    },
+    "component": {
+      "mc": 4,
+      "short": 1,
+      "essay": 1
+    },
+    "router": {
+      "mc": 3,
+      "short": 1,
+      "essay": 0
+    },
+    "async": {
+      "mc": 2,
+      "short": 1,
+      "essay": 0
+    },
+    "store": {
+      "mc": 2,
+      "short": 1,
+      "essay": 0
+    },
+    "integration": {
+      "mc": 0,
+      "short": 0,
+      "essay": 1
+    }
+  },
+  "composition": {
+    "subject": {
+      "mc": 21,
+      "short": 9,
+      "essay": 2,
+      "code": 0
+    }
+  },
+  "essayPlan": {
+    "vue-01": [
+      "component",
+      "integration"
+    ],
+    "vue-02": [
+      "component",
+      "integration"
+    ],
+    "vue-03": [
+      "component",
+      "integration"
+    ]
+  },
+  "sources": [
+    "VUE-L01~09",
+    "VUE-S01~07"
+  ],
+  "environment": "environment-vue.json",
+  "studyLinks": {}
+}

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "status": "practice",
+  "classMatch": "unconfirmed",
+  "note": "연습용 검증 환경이다. 수업의 의존성 파일을 확보하지 못해 수업 환경과 같은지는 확인하지 못했다. 버전에 따라 달라지는 문항은 이 조합에서 실행한 결과를 정답으로 하고 지문에 조건을 적는다.",
+  "style": "Vue 3 Composition API와 script setup",
+  "versions": {
+    "node": "24",
+    "vue": "3.5.48",
+    "vueCompilerSfc": "3.5.48",
+    "vueRouter": "4.6.5",
+    "pinia": "3.0.4",
+    "axios": "1.22.0",
+    "jsdom": "27.4.0"
+  },
+  "package": "tests/vue-runtime",
+  "unverified": [
+    "수업 의존성 파일과의 일치 여부",
+    "브라우저 실기기에서의 실행"
+  ]
+}

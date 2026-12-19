@@ -1,0 +1,10 @@
+{
+  "id": "vue-sample",
+  "revision": 1,
+  "kind": "subject",
+  "track": "vue",
+  "title": "Vue 파이프라인 확인용",
+  "subtitle": "화면 표시 검사에만 쓰는 시험",
+  "practiceMinutes": 60,
+  "sourceScopeVersion": 1
+}
