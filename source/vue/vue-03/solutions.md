@@ -108,15 +108,15 @@ Vue 3에서 같은 요소의 `v-if`는 `v-for`보다 우선한다. 반복 변수
 
 ## question: vue-03-q10
 ### solution
-정답 근거: `v-for="n in 3"`은 `1`부터 `3`까지의 값을 순서대로 돌려준다. 풀이: 반복 변수 `n`이 `1`, `2`, `3`이므로 `<span>` 세 개의 글자를 이으면 `123`이다. 주의점: 이 `key`는 반복 값이 서로 달라 안전하며 숫자 범위의 변수는 `1`부터이다.
+정답 근거: `onMounted` 같은 훅은 `setup`이 동기적으로 실행되는 동안 호출해야 현재 컴포넌트에 연결된다. 풀이: `await Promise.resolve()` 뒤에서는 활성 컴포넌트가 없어 `onMounted is called when there is no active component instance` 경고가 나오고 `ready`는 출력되지 않는다. `await` 앞으로 훅 등록을 옮기면 `ready`가 출력된다.
 ### choice-explanation: a
-배열의 인덱스는 `0`부터이지만 숫자 범위는 `1`부터 시작한다.
+`await` 뒤에는 컴포넌트와의 연결이 끊겨 있어 훅이 등록되지 않는다. 출력되지 않는다.
 ### choice-explanation: b
-숫자도 반복 대상이 된다. 범위 `1..3`이 만들어져 요소가 세 개 생긴다.
+훅은 컴포넌트마다 등록되며 이 코드에서는 등록 자체가 실패한다. 출력은 없다.
 ### choice-explanation: c
-`v-for="n in 3"`은 `1`부터 `3`까지 세 번 반복한다. 반복 변수는 `0`이 아니라 `1`에서 시작한다.
+훅은 `setup`이 동기적으로 실행되는 동안에만 현재 컴포넌트에 등록된다. `await`로 기다린 뒤에는 활성 컴포넌트가 없어 `onMounted`가 등록되지 않고 경고가 난다.
 ### choice-explanation: d
-`v-for`는 배열, 객체, 문자열, 숫자를 모두 반복할 수 있다.
+컴포저블 안에서 `onMounted`를 쓰는 것은 일반적인 방식이다. 문제는 호출 시점이 `await` 뒤라는 점이다.
 
 ## question: vue-03-q11
 ### solution
@@ -204,27 +204,27 @@ Vue 3에서 같은 요소의 `v-if`는 `v-for`보다 우선한다. 반복 변수
 
 ## question: vue-03-q18
 ### solution
-정답 근거: axios는 `validateStatus`의 기본 규칙으로 상태 코드가 200대일 때만 성공으로 보고 그 밖의 응답은 오류로 던진다. 풀이: `404`는 `await axios.get`에서 예외가 되어 `catch`가 `e.response.status`인 `404`를 출력한다. 주의점: 서버에 연결하지 못한 경우에는 `e.response`가 없으므로 접근하기 전에 확인한다.
+정답 근거: `v-if`는 조건이 거짓이면 요소와 컴포넌트를 만들지 않고 참이 될 때마다 새로 만든다. `v-show`는 처음부터 요소를 만들어 두고 CSS `display`만 바꾼다. 풀이: 처음에 `show`만 마운트되어 `show`가 출력되고 숨김 상태이다. 한 번 누르면 `if`가 마운트되어 출력되고 다시 누르면 `if`가 제거되며 세 번째에 새로 마운트되어 `if`가 다시 출력된다. 실행으로 `show,if,if`와 처음 DOM 상태를 확인했다. 선택: 자주 켜고 끄면 `v-show`, 거의 바뀌지 않으면 `v-if`가 알맞다.
 ### choice-explanation: a
-axios는 기본 설정에서 상태 코드가 2xx 범위를 벗어나면 약속을 거부한다. `catch`가 실행되고 `e.response.status`에 `404`가 담긴다.
+`v-show`는 거짓이어도 요소를 만들어 `display: none`으로 숨기므로 처음에 한 번 마운트된다. `v-if`는 참이 될 때마다 새로 만들어 두 번 마운트된다.
 ### choice-explanation: b
-응답이 와도 상태가 2xx가 아니면 axios는 성공으로 처리하지 않는다. `try` 블록은 끝까지 가지 못한다.
+`v-show`는 거짓이어도 DOM에 있다. 켜고 끌 때 새로 마운트하지도 않는다.
 ### choice-explanation: c
-HTTP 오류 응답은 `e.response`에 상태와 본문을 담는다. `response`가 없는 것은 서버에 닿지 못한 네트워크 오류일 때이다.
+처음 값이 `false`이므로 `v-if` 요소는 만들어지지 않는다. 반대로 `v-show` 요소가 DOM에 있다.
 ### choice-explanation: d
-응답이 도착하면 `await`는 정상적으로 끝나고 오류이면 `catch`로 이어진다. 멈추는 일이 없다.
+`v-show`는 한 번 마운트된 뒤 `display`만 바꾸므로 `show`는 한 번만 출력된다.
 
 ## question: vue-03-q19
 ### solution
-정답 근거: `onMounted` 같은 훅은 `setup`이 동기적으로 실행되는 동안 호출해야 현재 컴포넌트에 연결된다. 풀이: `await Promise.resolve()` 뒤에서는 활성 컴포넌트가 없어 `onMounted is called when there is no active component instance` 경고가 나오고 `ready`는 출력되지 않는다. `await` 앞으로 훅 등록을 옮기면 `ready`가 출력된다.
+정답 근거: `reactive()`는 객체 타입만 반응형으로 만든다. 숫자 같은 원시 값을 넘기면 값을 그대로 돌려주고 `value cannot be made reactive` 경고를 낸다. 풀이: `count`는 그냥 숫자 `0`이라 `count++`로 값이 바뀌어도 화면을 갱신할 방법이 없어 `<p>`는 `0`으로 남는다. 고치려면 `const count = ref(0)`로 만들고 `count.value++`로 바꾼다. 실행하면 원본은 `0`과 경고이고 고친 코드는 `1`이다. 흔한 실수: `reactive`가 `ref`처럼 모든 값을 감싼다고 생각하는 것이다.
 ### choice-explanation: a
-`await` 뒤에는 컴포넌트와의 연결이 끊겨 있어 훅이 등록되지 않는다. 출력되지 않는다.
+프록시는 객체에만 만들 수 있다. 숫자 `0`은 프록시가 되지 않고 그대로이다.
 ### choice-explanation: b
-훅은 컴포넌트마다 등록되며 이 코드에서는 등록 자체가 실패한다. 출력은 없다.
+숫자는 객체로 감싸지지 않아 `count`는 그냥 `0`이다. `++`도 정상 동작하지만 화면에 반영되지 않을 뿐이다.
 ### choice-explanation: c
-훅은 `setup`이 동기적으로 실행되는 동안에만 현재 컴포넌트에 등록된다. `await`로 기다린 뒤에는 활성 컴포넌트가 없어 `onMounted`가 등록되지 않고 경고가 난다.
+`reactive`는 객체만 반응형으로 만들고 숫자는 그대로 돌려주며 경고한다. 그래서 `count++`는 일반 변수의 변경이라 화면이 다시 그려지지 않는다.
 ### choice-explanation: d
-컴포저블 안에서 `onMounted`를 쓰는 것은 일반적인 방식이다. 문제는 호출 시점이 `await` 뒤라는 점이다.
+예외는 발생하지 않는다. `let` 변수도 `<script setup>`에서 템플릿에 쓸 수 있다. 다만 반응형이 아니다.
 
 ## question: vue-03-q20
 ### solution
@@ -252,7 +252,7 @@ HTTP 오류 응답은 `e.response`에 상태와 본문을 담는다. `response`�
 
 ## question: vue-03-q22
 ### solution
-정답: dev. 허용 표기: 대소문자는 구분하지 않는다. 근거: Vite의 Vue 프로젝트 템플릿은 `scripts`에 `dev`(개발 서버), `build`(배포 파일 생성), `preview`(빌드 결과 미리보기)를 둔다. 비교: `npm run build`는 서버를 띄우지 않고 `dist` 폴더를 만든다.
+정답: CSR. 허용 표기: `클라이언트 사이드 렌더링`도 정답이며 영문은 대소문자를 구분하지 않는다. 근거: CSR(Client-Side Rendering)은 브라우저가 JavaScript로 화면을 만드는 방식이다. 처음 받은 HTML은 비어 있고 `mount` 뒤에 `#app` 안이 채워진다. 실행하면 `mount` 전에는 빈 요소이고 뒤에는 `<h1>`이 들어 있다. 비교: 서버가 완성된 HTML을 보내는 방식은 SSR이다. SPA는 이 방식으로 화면 전환까지 브라우저에서 처리한다.
 
 ## question: vue-03-q23
 ### solution
@@ -280,7 +280,7 @@ HTTP 오류 응답은 `e.response`에 상태와 본문을 담는다. `response`�
 
 ## question: vue-03-q29
 ### solution
-정답: create. 허용 표기: 대소문자는 구분하지 않는다. 근거: `axios.create(config)`는 `baseURL`과 `headers` 같은 공통 설정을 가진 새 인스턴스를 만들어 이후 요청마다 설정을 반복하지 않게 한다. 실행하면 만든 인스턴스의 기본 `baseURL`이 `/api`이다.
+정답: ref. 허용 표기: `ref()`도 정답이며 대소문자는 구분한다. 근거: `ref(값)`는 `.value`를 가진 객체를 돌려주고 원시 값과 객체를 모두 담는다. 템플릿에서는 최상위 `ref`가 자동으로 풀려 `.value`를 쓰지 않는다. 비교: `reactive()`는 객체만 반응형으로 만든다. 실행하면 `ref(0)`의 `.value`는 `0`이고 `isRef`는 참이다.
 
 ## question: vue-03-q30
 ### solution

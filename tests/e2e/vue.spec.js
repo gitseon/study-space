@@ -88,3 +88,24 @@ test('Vue and frontend answers stay separate and a reload resumes the Vue attemp
   expect(after.filter((a) => a.examId === 'vue-01')).toHaveLength(1);
   expect(answered(after.find((a) => a.examId === 'vue-01'))).toBe(1);
 });
+
+test('the Vue track links its cheat sheet and the note has the eight keyword sections', async ({page}) => {
+  await openVue(page);
+  await expect(page.getByRole('link', {name: /^Vue 핵심 요약/})).toHaveAttribute('href', /note=vue-cheatsheet/);
+  await page.goto('pages/concepts.html?note=vue-cheatsheet');
+  await expect(page.locator('.note h2')).toHaveCount(8);
+  await expect(page.locator('.note h2').first()).toContainText('Vue 기본 구조');
+  await expect(page.locator('.note h2').last()).toContainText('computed vs watch');
+  expect(await page.locator('body').innerText()).not.toContain('�');
+});
+
+test('the Vue cheat sheet fits a 360px screen and its section link reaches the heading', async ({page}) => {
+  await page.setViewportSize({width: 360, height: 780});
+  await page.goto('pages/concepts.html?note=vue-cheatsheet');
+  await expect(page.locator('.note h2').first()).toBeVisible();
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+  const section = '5. Vue Router';
+  await page.goto('pages/concepts.html?note=vue-cheatsheet&section=' + encodeURIComponent(section));
+  await expect(page.locator('.note h2', {hasText: section})).toBeInViewport();
+});

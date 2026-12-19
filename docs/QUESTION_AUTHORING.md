@@ -170,7 +170,7 @@ Spring 문항은 `exam.json`에 `"track": "spring"`, `"kind": "subject"`, `"prac
 
 ## 13. Vue 트랙
 
-- 범위는 `source/vue/scope-vue.json`이고 실행 검증 환경은 `source/vue/environment-vue.json`이다. 회차는 과평형(객관식 21, 단답 9, 서술 2, 연습용 60분)이며 영역별 배분은 scope의 `groups`가 정한다.
+- 범위는 `source/vue/keyword.md`의 키워드 8개이고 이를 옮긴 `source/vue/scope-vue.json`과 핵심 요약 노트(`Vue핵심 요약.md`)를 따른다. 키워드 밖의 Axios, composable, 환경 변수는 출제하지 않으며 모든 문항을 `coverage-vue.json`의 키워드에 연결한다. 실행 검증 환경은 `source/vue/environment-vue.json`이다. 실행 검증 환경은 `source/vue/environment-vue.json`이다. 회차는 과평형(객관식 21, 단답 9, 서술 2, 연습용 60분)이며 영역별 배분은 scope의 `groups`가 정한다.
 - 코드 블록의 언어는 `vue`(SFC) 또는 `js`이다. 들여쓰기는 2칸, 한 줄은 38자 이내로 쓴다.
 - 문항마다 `verification`을 `run` 또는 `review`로 적는다. `run`은 `source/vue/vue-checks.json`과 `source/vue/checks/<문항 ID>.mjs`로 실행해 확인하고, `review`는 `source/vue/vue-reviews.json`에 독립 재풀이를 기록한다. 정답이나 revision이 바뀌면 둘 다 다시 맞춘다.
 - `sourceRefs`는 `provenance.json`에 등록된 `VUE-` 자료 ID와 절·쪽, 공개 노트 Part, 공식 주소만 쓴다.

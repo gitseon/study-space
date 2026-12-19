@@ -517,7 +517,7 @@ function finish() {
 ## question: vue-02-q12
 ```json
 {
-  "title": "이벤트 이름이 어긋난 부모의 핸들러",
+  "title": "검증에 실패한 emit 이벤트의 처리",
   "topics": [
     "component"
   ],
@@ -526,48 +526,51 @@ function finish() {
   ],
   "group": "component",
   "type": "mc",
-  "revision": 1,
+  "revision": 2,
   "sourceRefs": [
-    "VUE-L04 이벤트 p.37-39"
+    "VUE-L04 이벤트 p.37-39",
+    "https://vuejs.org/guide/components/events.html#events-validation"
   ],
-  "difficulty": 2,
+  "difficulty": 3,
   "verification": "run",
   "correctChoiceId": "d"
 }
 ```
 ### stem
-다음 두 컴포넌트에서 `선택` 버튼을 눌러도 부모의 `<p>`가 `0`에서 바뀌지 않는다. 원인으로 알맞은 것은?
+다음 자식 컴포넌트는 `add` 이벤트에 `n > 0`일 때만 `true`를 돌려주는 검증 함수를 선언했다. 버튼을 한 번 눌렀을 때 일어나는 일로 알맞은 것은?
 
 ```vue
 <script setup>
 import { ref } from 'vue'
-import Pick from './Pick.vue'
-const n = ref(0)
+import Add from './Add.vue'
+const log = ref([])
 </script>
 <template>
-  <Pick @picked="n++" />
-  <p>{{ n }}</p>
+  <Add @add="(n) => log.push(n)" />
+  <p>{{ log.join(',') }}</p>
 </template>
 ```
 
 ```vue
 <script setup>
-const emit = defineEmits(['pick'])
+const emit = defineEmits({
+  add: (n) => n > 0
+})
 </script>
 <template>
-  <button @click="emit('pick')">
-    선택
+  <button @click="emit('add', -1)">
+    +
   </button>
 </template>
 ```
 ### choice: a
-`n++`는 값이 없는 문장이라서 이벤트 핸들러에 쓸 수 없고 식만 가능하다
+검증에 실패한 이벤트는 발생하지 않아서 `<p>`는 계속 비어 있다
 ### choice: b
-`defineEmits`는 `vue`에서 `import`해야만 이벤트를 보낼 수 있다
+검증 함수가 예외를 던져 컴포넌트 렌더링이 중단된다
 ### choice: c
-`emit`은 `ref`로 만든 값에만 반응해서 `n`이 갱신되지 않는다
+실패한 인자가 `0`으로 바뀌어 `<p>`에 `0`이 나온다
 ### choice: d
-자식의 `pick`과 부모의 `picked`가 달라 연결되지 않았다
+경고가 나오지만 부모 핸들러는 실행되어 `<p>`에 `-1`이 나온다
 
 ## question: vue-02-q13
 ```json
@@ -838,66 +841,19 @@ router.beforeEach(
 ## question: vue-02-q18
 ```json
 {
-  "title": "await 없이 응답을 읽은 요청",
+  "title": "watch 콜백이 받는 이전 값과 실행 횟수",
   "topics": [
-    "async"
+    "compare"
   ],
   "tags": [
-    "axios-request"
+    "computed-vs-watch"
   ],
-  "group": "async",
+  "group": "compare",
   "type": "mc",
-  "revision": 1,
+  "revision": 2,
   "sourceRefs": [
-    "VUE-L07 Axios 요청 p.8-11"
-  ],
-  "difficulty": 2,
-  "verification": "run",
-  "correctChoiceId": "d"
-}
-```
-### stem
-다음 컴포넌트는 `/api/me`가 `{ name: 'Kim' }`을 돌려주도록 서버를 설정해 실행한다. `<p>`에 `Kim`이 표시되지 않고 콘솔에 `undefined`의 속성을 읽을 수 없다는 오류가 나온다. 원인으로 알맞은 것은?
-
-```vue
-<script setup>
-import { ref } from 'vue'
-import axios from 'axios'
-const name = ref('')
-async function load() {
-  const res = axios.get('/api/me')
-  name.value = res.data.name
-}
-load()
-</script>
-<template>
-  <p>[{{ name }}]</p>
-</template>
-```
-### choice: a
-`async` 함수 안에서는 `axios.get`이 응답을 바로 반환하므로 `res.data`가 있다
-### choice: b
-`name`이 `ref`가 아니라서 값이 화면에 반영되지 않는다
-### choice: c
-`load()`를 `<script setup>`에서 호출하면 응답이 오지 않는다
-### choice: d
-`axios.get`이 돌려준 약속 객체에서 바로 `data`를 읽었으며 앞에 `await`가 필요하다
-
-## question: vue-02-q19
-```json
-{
-  "title": "함수 밖에 둔 상태가 공유되는 컴포저블",
-  "topics": [
-    "async"
-  ],
-  "tags": [
-    "composable-reuse"
-  ],
-  "group": "async",
-  "type": "mc",
-  "revision": 1,
-  "sourceRefs": [
-    "VUE-L07 composable p.19-22"
+    "VUE-L03 감시자 p.29-34",
+    "https://vuejs.org/guide/essentials/watchers.html"
   ],
   "difficulty": 3,
   "verification": "run",
@@ -905,45 +861,91 @@ load()
 }
 ```
 ### stem
-다음 컴포저블을 `A`와 `B`가 각각 호출한다. `A`의 입력칸에 `x`를 입력하면 `B`의 `<p>`는 따로 있는 상태여야 하는데 함께 바뀐다. 원인과 `B`의 `<p>`에 표시되는 내용으로 알맞은 것은?
+다음 컴포넌트에서 버튼을 한 번 눌렀다. 화면이 갱신된 뒤 `<p>`에 보이는 내용과 이유로 알맞은 것은?
 
-```js
-import { ref } from 'vue'
-
-const keyword = ref('')
-
-export function useFind() {
-  return { keyword }
+```vue
+<script setup>
+import { ref, watch } from 'vue'
+const a = ref(1)
+const log = ref([])
+watch(a, (n, o) => {
+  log.value.push(o + '->' + n)
+})
+function up() {
+  a.value = 2
+  a.value = 3
 }
-```
-
-```vue
-<script setup>
-import { useFind } from './find.js'
-const { keyword } = useFind()
 </script>
 <template>
-  <input v-model="keyword" />
-</template>
-```
-
-```vue
-<script setup>
-import { useFind } from './find.js'
-const { keyword } = useFind()
-</script>
-<template>
-  <p>[{{ keyword }}]</p>
+  <button @click="up">+</button>
+  <p>{{ log.join(' ') }}</p>
 </template>
 ```
 ### choice: a
-`[]`로 비어 있으며 호출할 때마다 컴포넌트별로 새로운 `ref`가 만들어진다
+`1->2 2->3`이 차례로 기록된다. 값이 바뀔 때마다 콜백이 즉시 실행된다
 ### choice: b
-`[]`로 비어 있으며 구조 분해를 하면서 반응성이 사라졌기 때문이다
+`2->3`만 한 번 기록된다. 이전 값은 직전에 대입한 값이다
 ### choice: c
-오류가 나며 두 컴포넌트가 같은 컴포저블을 동시에 쓸 수 없다
+아무것도 기록되지 않는다. `immediate: true`가 있어야 실행된다
 ### choice: d
-`[x]`가 표시되며 `keyword`가 함수 밖이라 공유된다
+`1->3`만 한 번 기록된다. 감시자는 갱신 전에 한 번 모아 실행되며 이전 값과 새 값을 받는다
+
+## question: vue-02-q19
+```json
+{
+  "title": "부모가 받지 않은 emit 이벤트의 결과",
+  "topics": [
+    "compare"
+  ],
+  "tags": [
+    "props-vs-emit"
+  ],
+  "group": "compare",
+  "type": "mc",
+  "revision": 2,
+  "sourceRefs": [
+    "VUE-L04 props p.27",
+    "VUE-L04 이벤트 p.37-39"
+  ],
+  "difficulty": 2,
+  "verification": "run",
+  "correctChoiceId": "d"
+}
+```
+### stem
+다음 부모와 자식에서 버튼을 한 번 눌렀다. 이후 `<p>`와 버튼 글자로 알맞은 것은?
+
+```vue
+<script setup>
+import { ref } from 'vue'
+import Box from './Box.vue'
+const n = ref(0)
+</script>
+<template>
+  <Box :count="n" />
+  <p>{{ n }}</p>
+</template>
+```
+
+```vue
+<script setup>
+defineProps(['count'])
+const emit = defineEmits(['update'])
+</script>
+<template>
+  <button @click="emit('update', 5)">
+    {{ count }}
+  </button>
+</template>
+```
+### choice: a
+둘 다 `5`이다. `emit`으로 보낸 값이 props에 자동으로 반영되어 갱신된다
+### choice: b
+`<p>`는 `0`이고 버튼 글자는 `5`이다. 자식 화면에서만 값이 바뀐다
+### choice: c
+`<p>`는 `5`이고 버튼 글자는 `0`이다. 부모만 값이 바뀐다
+### choice: d
+둘 다 `0`이다. 자식은 알리기만 하고 부모가 `@update`로 받아 바꿔야 한다
 
 ## question: vue-02-q20
 ```json
@@ -1264,29 +1266,33 @@ const routes = [
 ## question: vue-02-q29
 ```json
 {
-  "title": "await를 쓸 수 있는 함수 키워드",
+  "title": "computed가 결과를 다시 쓰는 특성",
   "topics": [
-    "async"
+    "compare"
   ],
   "tags": [
-    "axios-request"
+    "computed-vs-watch"
   ],
-  "group": "async",
+  "group": "compare",
   "type": "short",
-  "revision": 1,
+  "revision": 2,
   "sourceRefs": [
-    "VUE-L07 Axios 요청 p.8-11"
+    "VUE-L03 계산 속성 p.7-8",
+    "https://vuejs.org/guide/essentials/computed.html#computed-caching-vs-methods"
   ],
   "difficulty": 1,
   "verification": "run",
   "acceptedAnswers": [
-    "async"
+    "캐싱",
+    "캐시",
+    "caching",
+    "cache"
   ],
   "normalization": "caseFold"
 }
 ```
 ### stem
-`axios.get`의 응답을 기다리는 `await`는 함수 선언 앞에 특정 키워드가 붙은 함수 안에서만 쓸 수 있다. `___ function load() { await axios.get(url) }`의 빈칸에 들어갈 키워드를 쓰시오.
+`computed`는 의존하는 값이 바뀌지 않으면 계산 함수를 다시 실행하지 않고 이전 결과를 그대로 돌려준다. 이렇게 계산한 결과를 저장해 두었다가 다시 쓰는 `computed`의 특성을 가리키는 말을 쓰시오.
 
 ## question: vue-02-q30
 ```json
@@ -1398,82 +1404,80 @@ function change(e) {
 ## question: vue-02-q32
 ```json
 {
-  "title": "요청 실패 뒤에도 남는 로딩 표시와 재시도 흐름",
+  "title": "모달의 열림 상태로 비교하는 props와 emit",
   "topics": [
     "integration"
   ],
   "tags": [
-    "request-failure-flow"
+    "data-flow-compare"
   ],
   "group": "integration",
   "type": "essay",
-  "revision": 1,
+  "revision": 2,
   "sourceRefs": [
-    "VUE-L07 Axios 요청 p.8-11",
-    "VUE-L07 composable p.19-22"
+    "VUE-L04 props p.27",
+    "VUE-L04 이벤트 p.37-39",
+    "https://vuejs.org/guide/components/events.html"
   ],
   "difficulty": 3,
   "verification": "run",
   "rubric": [
     {
       "id": "r0",
-      "criterion": "`await axios.get`이 실패하면 예외가 던져져 이후의 `loading.value = false`가 실행되지 않아 로딩 표시가 남는다고 서술한다",
+      "criterion": "props는 부모에서 자식으로 내려가는 방향이고 emit은 자식에서 부모로 올라가는 방향이라고 서술한다",
       "points": 2
     },
     {
       "id": "r1",
-      "criterion": "예외를 처리하는 코드와 오류를 담는 상태가 없어 사용자가 실패를 알 수 없고 목록도 비어 있다고 서술한다",
+      "criterion": "자식은 받은 props를 읽기만 하고 직접 바꿀 수 없으며 emit은 변경을 요청하거나 알릴 뿐이고 상태를 실제로 바꾸는 주체는 값을 가진 부모라고 서술한다",
       "points": 2
     },
     {
       "id": "r2",
-      "criterion": "`try`로 요청하고 `catch`에서 오류 상태를 저장하며 `finally`에서 성공과 실패 모두 `loading`을 끄도록 고친다고 서술한다",
+      "criterion": "`닫기` 클릭으로 자식이 `close` 이벤트를 `emit`하고 부모의 `@close` 핸들러가 `open`을 `false`로 바꾼다고 서술한다",
       "points": 2
     },
     {
       "id": "r3",
-      "criterion": "재시도 시작 때 `loading`을 켜고 이전 오류 문구를 지운다고 서술한다",
+      "criterion": "바뀐 `open`이 props로 다시 내려가 자식의 `v-if`가 거짓이 되어 모달이 사라진다고 서술한다",
       "points": 2
     },
     {
       "id": "r4",
-      "criterion": "재시도가 성공하면 `items`가 채워지고 로딩과 오류 문구가 사라지며 다시 실패하면 오류 문구가 다시 나온다고 서술한다",
+      "criterion": "자식이 props를 직접 바꾸면 경고가 나오고 값이 바뀌지 않으며 데이터 흐름이 한 방향이어야 상태 변경 위치를 추적할 수 있다고 이유를 서술한다",
       "points": 2
     }
   ],
-  "modelAnswer": "**(1)** 서버가 오류를 응답하면 `await axios.get`이 예외를 던진다. 함수가 거기서 중단되어 그 아래의 `items.value = res.data`와 `loading.value = false`가 실행되지 않으므로 `loading`이 `true`로 남아 `불러오는 중`이 계속 보인다.\n\n**(2)** 예외를 잡는 코드와 오류를 보관하는 상태가 없어 사용자는 실패했다는 안내를 받지 못하고 목록은 빈 채로 있다. 예외는 처리되지 않은 오류로 콘솔에만 남는다.\n\n**(3)** `error` 상태를 만들고 `try { ... } catch (e) { error.value = '불러오지 못했습니다' } finally { loading.value = false }`로 고친다. `finally`는 성공과 실패 모두에서 실행되므로 로딩이 반드시 꺼지고 템플릿은 `v-if=\"error\"`로 오류 문구를 보여 준다.\n\n**(4)** `다시 시도`를 누르면 `load`가 다시 실행되어 `loading`을 `true`로 바꾸고 `error`를 비운다. 이번에 성공하면 `items`가 채워지고 `finally`에서 `loading`이 꺼져 목록만 남는다. 다시 실패하면 로딩이 꺼지고 오류 문구가 다시 나타난다."
+  "modelAnswer": "**(1)** props는 부모에서 자식으로 내려가는 방향이다. emit은 자식에서 부모로 이벤트를 올려보내는 방향이다.\n\n**(2)** 자식은 받은 props를 읽기만 하며 대입하면 경고가 나오고 값이 바뀌지 않는다. 자식은 emit으로 변경을 요청하고 알릴 뿐이며 `open`이라는 상태를 실제로 바꾸는 것은 그 값을 가진 부모이다.\n\n**(3)** 사용자가 `닫기`를 누르면 자식이 `close` 이벤트를 `emit`한다. 부모의 `@close` 핸들러가 실행되어 `open`을 `false`로 바꾼다. 바뀐 값이 `open` props로 다시 내려가 자식의 `v-if=\"open\"`이 거짓이 되고 모달이 사라진다.\n\n**(4)** 자식이 `open`을 직접 바꾸려 하면 읽기 전용 경고가 나오고 값도 바뀌지 않는다. 값이 위에서 아래로만 흐르고 변경은 소유한 부모에서만 일어나야 어디서 상태가 바뀌었는지 추적할 수 있다.\n\n**기준:** 값은 props로 내리고 변경 요청은 emit으로 올리며 바꾸는 것은 부모이다."
 }
 ```
 ### stem
-다음 컴포넌트는 서버가 오류를 응답하면 `불러오는 중`이 화면에 계속 남고 `다시 시도` 버튼을 눌러도 상황이 나아지지 않는다. (1) 요청이 실패했을 때 어느 줄이 실행되지 않아 로딩 표시가 남는지 (2) 사용자에게 아무 안내가 없는 문제 (3) 실패해도 로딩이 꺼지고 오류 문구가 보이도록 고치는 방법 (4) `다시 시도`를 눌렀을 때 오류 문구와 로딩, 목록이 어떻게 바뀌는지를 순서대로 설명하시오.
+다음 부모는 모달의 열림 상태 `open`을 갖고 자식 `Modal`은 닫기 버튼을 가진다. (1) props와 emit이 데이터를 전달하는 방향을 비교하고 (2) 전달받은 데이터의 수정 권한과 상태 변경 주체를 기준으로 비교한 뒤 (3) `닫기`를 눌렀을 때 `open`이 바뀌어 모달이 사라지기까지의 흐름을 순서대로 쓰고 (4) 자식이 `open`을 직접 바꾸면 안 되는 이유를 서술하시오.
 
 ```vue
 <script setup>
 import { ref } from 'vue'
-import axios from 'axios'
-const items = ref([])
-const loading = ref(false)
-async function load() {
-  loading.value = true
-  const res = await axios.get(
-    '/api/items'
-  )
-  items.value = res.data
-  loading.value = false
-}
-load()
+import Modal from './Modal.vue'
+const open = ref(true)
 </script>
 <template>
-  <p v-if="loading">
-    불러오는 중
-  </p>
-  <ul>
-    <li v-for="n in items" :key="n">
-      {{ n }}
-    </li>
-  </ul>
-  <button @click="load">
-    다시 시도
-  </button>
+  <Modal
+    :open="open"
+    @close="open = false"
+  />
+</template>
+```
+
+```vue
+<script setup>
+defineProps(['open'])
+defineEmits(['close'])
+</script>
+<template>
+  <div v-if="open">
+    <button @click="$emit('close')">
+      닫기
+    </button>
+  </div>
 </template>
 ```

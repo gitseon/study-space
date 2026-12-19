@@ -418,48 +418,49 @@
       }
     },
     {
-      "title": "숫자를 반복 대상으로 쓴 v-for",
+      "title": "await 뒤에서 등록한 생명주기 훅",
       "topics": [
         "reactivity"
       ],
       "tags": [
-        "list-render-key"
+        "lifecycle-hooks"
       ],
       "group": "reactivity",
       "type": "mc",
-      "revision": 1,
+      "revision": 2,
       "sourceRefs": [
-        "VUE-L03 목록 렌더링 p.21-22"
+        "VUE-L03 생명주기 p.37-40",
+        "https://vuejs.org/api/composition-api-lifecycle.html"
       ],
-      "difficulty": 2,
+      "difficulty": 3,
       "verification": "run",
       "correctChoiceId": "c",
       "id": "vue-03-q10",
-      "stem": "다음 컴포넌트가 렌더링한 `<span>`들의 내용을 이어 붙인 글자는 무엇인가? 공백은 무시한다.\n\n```vue\n<template>\n  <span v-for=\"n in 3\" :key=\"n\">\n    {{ n }}\n  </span>\n</template>\n```",
-      "solution": "정답 근거: `v-for=\"n in 3\"`은 `1`부터 `3`까지의 값을 순서대로 돌려준다. 풀이: 반복 변수 `n`이 `1`, `2`, `3`이므로 `<span>` 세 개의 글자를 이으면 `123`이다. 주의점: 이 `key`는 반복 값이 서로 달라 안전하며 숫자 범위의 변수는 `1`부터이다.",
+      "stem": "다음 컴포저블을 `<script setup>`에서 호출하고 컴포넌트를 마운트했다. 충분히 기다린 뒤의 결과로 알맞은 것은?\n\n```js\nimport { onMounted } from 'vue'\n\nexport async function useData() {\n  await Promise.resolve()\n  onMounted(() => {\n    console.log('ready')\n  })\n}\n```\n\n```vue\n<script setup>\nimport { useData } from './useData.js'\nuseData()\n</script>\n<template>\n  <p>화면</p>\n</template>\n```",
+      "solution": "정답 근거: `onMounted` 같은 훅은 `setup`이 동기적으로 실행되는 동안 호출해야 현재 컴포넌트에 연결된다. 풀이: `await Promise.resolve()` 뒤에서는 활성 컴포넌트가 없어 `onMounted is called when there is no active component instance` 경고가 나오고 `ready`는 출력되지 않는다. `await` 앞으로 훅 등록을 옮기면 `ready`가 출력된다.",
       "choices": [
         {
           "id": "a",
-          "text": "`012`이며 숫자를 반복 대상으로 쓰면 0부터 센다"
+          "text": "`ready`가 마운트 직후 출력되며 `await`가 끝나면 훅이 등록된다"
         },
         {
           "id": "b",
-          "text": "`3`이며 숫자는 반복하지 않고 값 그대로 쓰인다"
+          "text": "`ready`가 두 번 출력되며 컴포저블과 컴포넌트가 각각 훅을 등록한다"
         },
         {
           "id": "c",
-          "text": "`123`이며 숫자를 반복 대상으로 쓰면 1부터 센다"
+          "text": "`ready`는 출력되지 않으며 `await` 뒤라서 경고가 나온다"
         },
         {
           "id": "d",
-          "text": "아무것도 없으며 숫자는 `v-for`의 대상이 될 수 없다"
+          "text": "오류가 나며 `onMounted`는 컴포저블 안에서 쓸 수 없다"
         }
       ],
       "choiceExplanations": {
-        "a": "배열의 인덱스는 `0`부터이지만 숫자 범위는 `1`부터 시작한다.",
-        "b": "숫자도 반복 대상이 된다. 범위 `1..3`이 만들어져 요소가 세 개 생긴다.",
-        "c": "`v-for=\"n in 3\"`은 `1`부터 `3`까지 세 번 반복한다. 반복 변수는 `0`이 아니라 `1`에서 시작한다.",
-        "d": "`v-for`는 배열, 객체, 문자열, 숫자를 모두 반복할 수 있다."
+        "a": "`await` 뒤에는 컴포넌트와의 연결이 끊겨 있어 훅이 등록되지 않는다. 출력되지 않는다.",
+        "b": "훅은 컴포넌트마다 등록되며 이 코드에서는 등록 자체가 실패한다. 출력은 없다.",
+        "c": "훅은 `setup`이 동기적으로 실행되는 동안에만 현재 컴포넌트에 등록된다. `await`로 기다린 뒤에는 활성 컴포넌트가 없어 `onMounted`가 등록되지 않고 경고가 난다.",
+        "d": "컴포저블 안에서 `onMounted`를 쓰는 것은 일반적인 방식이다. 문제는 호출 시점이 `await` 뒤라는 점이다."
       }
     },
     {
@@ -778,94 +779,95 @@
       }
     },
     {
-      "title": "HTTP 오류 상태를 응답한 요청의 흐름",
+      "title": "v-if와 v-show로 숨긴 컴포넌트의 마운트",
       "topics": [
-        "async"
+        "compare"
       ],
       "tags": [
-        "axios-request"
+        "v-if-vs-show"
       ],
-      "group": "async",
+      "group": "compare",
       "type": "mc",
-      "revision": 1,
+      "revision": 2,
       "sourceRefs": [
-        "VUE-L07 Axios 요청 p.8-11"
+        "VUE-L03 조건 렌더링 p.15-16",
+        "https://vuejs.org/guide/essentials/conditional.html#v-if-vs-v-show"
       ],
       "difficulty": 3,
       "verification": "run",
       "correctChoiceId": "a",
       "id": "vue-03-q18",
-      "stem": "서버가 `url`의 요청에 상태 코드 `404`로 응답한다. 다음 코드를 실행했을 때 콘솔 출력으로 알맞은 것은?\n\n```js\ntry {\n  const res = await axios.get(url)\n  console.log('ok', res.status)\n} catch (e) {\n  const { status } = e.response\n  console.log('fail', status)\n}\n```",
-      "solution": "정답 근거: axios는 `validateStatus`의 기본 규칙으로 상태 코드가 200대일 때만 성공으로 보고 그 밖의 응답은 오류로 던진다. 풀이: `404`는 `await axios.get`에서 예외가 되어 `catch`가 `e.response.status`인 `404`를 출력한다. 주의점: 서버에 연결하지 못한 경우에는 `e.response`가 없으므로 접근하기 전에 확인한다.",
+      "stem": "다음 앱을 처음 열었을 때 `<i>`로 그려진 요소의 상태와 버튼을 세 번 눌러 `show`를 `true`, `false`, `true`로 바꾸는 동안 `onMounted`가 콘솔에 출력한 이름의 순서로 알맞은 것은?\n\n```vue\n<script setup>\nimport { ref } from 'vue'\nimport Tag from './Tag.vue'\nconst show = ref(false)\n</script>\n<template>\n  <button @click=\"show = !show\">\n    t\n  </button>\n  <Tag v-if=\"show\" name=\"if\" />\n  <Tag v-show=\"show\" name=\"show\" />\n</template>\n```\n\n```vue\n<script setup>\nimport { onMounted } from 'vue'\nconst props = defineProps(['name'])\nonMounted(() => {\n  console.log(props.name)\n})\n</script>\n<template>\n  <i>{{ name }}</i>\n</template>\n```",
+      "solution": "정답 근거: `v-if`는 조건이 거짓이면 요소와 컴포넌트를 만들지 않고 참이 될 때마다 새로 만든다. `v-show`는 처음부터 요소를 만들어 두고 CSS `display`만 바꾼다. 풀이: 처음에 `show`만 마운트되어 `show`가 출력되고 숨김 상태이다. 한 번 누르면 `if`가 마운트되어 출력되고 다시 누르면 `if`가 제거되며 세 번째에 새로 마운트되어 `if`가 다시 출력된다. 실행으로 `show,if,if`와 처음 DOM 상태를 확인했다. 선택: 자주 켜고 끄면 `v-show`, 거의 바뀌지 않으면 `v-if`가 알맞다.",
       "choices": [
         {
           "id": "a",
-          "text": "`fail 404`가 출력되며 axios는 2xx가 아닌 상태를 오류로 던진다"
+          "text": "처음에는 `show`만 숨겨진 채 DOM에 있고 출력은 `show`, `if`, `if` 순서이다"
         },
         {
           "id": "b",
-          "text": "`ok 404`가 출력되며 응답이 오기만 하면 상태와 관계없이 성공이다"
+          "text": "처음에는 둘 다 DOM에 없고 출력은 `if`, `show`, `if`, `show` 순서이다"
         },
         {
           "id": "c",
-          "text": "`fail undefined`가 출력되며 HTTP 오류에는 `response`가 없다"
+          "text": "처음에는 `if`만 DOM에 있고 출력은 `if`, `if` 순서이다"
         },
         {
           "id": "d",
-          "text": "아무것도 출력되지 않으며 `404`는 `await`가 끝나지 않게 만든다"
+          "text": "처음에는 `show`만 숨겨진 채 DOM에 있고 출력은 `show`, `show`, `if`, `if` 순서이다"
         }
       ],
       "choiceExplanations": {
-        "a": "axios는 기본 설정에서 상태 코드가 2xx 범위를 벗어나면 약속을 거부한다. `catch`가 실행되고 `e.response.status`에 `404`가 담긴다.",
-        "b": "응답이 와도 상태가 2xx가 아니면 axios는 성공으로 처리하지 않는다. `try` 블록은 끝까지 가지 못한다.",
-        "c": "HTTP 오류 응답은 `e.response`에 상태와 본문을 담는다. `response`가 없는 것은 서버에 닿지 못한 네트워크 오류일 때이다.",
-        "d": "응답이 도착하면 `await`는 정상적으로 끝나고 오류이면 `catch`로 이어진다. 멈추는 일이 없다."
+        "a": "`v-show`는 거짓이어도 요소를 만들어 `display: none`으로 숨기므로 처음에 한 번 마운트된다. `v-if`는 참이 될 때마다 새로 만들어 두 번 마운트된다.",
+        "b": "`v-show`는 거짓이어도 DOM에 있다. 켜고 끌 때 새로 마운트하지도 않는다.",
+        "c": "처음 값이 `false`이므로 `v-if` 요소는 만들어지지 않는다. 반대로 `v-show` 요소가 DOM에 있다.",
+        "d": "`v-show`는 한 번 마운트된 뒤 `display`만 바꾸므로 `show`는 한 번만 출력된다."
       }
     },
     {
-      "title": "await 뒤에서 등록한 생명주기 훅",
+      "title": "원시 값을 reactive로 감싼 카운터",
       "topics": [
-        "async"
+        "compare"
       ],
       "tags": [
-        "composable-reuse"
+        "ref-vs-reactive"
       ],
-      "group": "async",
+      "group": "compare",
       "type": "mc",
-      "revision": 1,
+      "revision": 2,
       "sourceRefs": [
-        "VUE-L07 composable p.19-22",
-        "VUE-L03 생명주기 p.37-40"
+        "VUE-L01 반응성과 ref p.22-23",
+        "https://vuejs.org/guide/essentials/reactivity-fundamentals.html#limitations-of-reactive"
       ],
-      "difficulty": 3,
+      "difficulty": 2,
       "verification": "run",
       "correctChoiceId": "c",
       "id": "vue-03-q19",
-      "stem": "다음 컴포저블을 `<script setup>`에서 호출하고 컴포넌트를 마운트했다. 충분히 기다린 뒤의 결과로 알맞은 것은?\n\n```js\nimport { onMounted } from 'vue'\n\nexport async function useData() {\n  await Promise.resolve()\n  onMounted(() => {\n    console.log('ready')\n  })\n}\n```\n\n```vue\n<script setup>\nimport { useData } from './useData.js'\nuseData()\n</script>\n<template>\n  <p>화면</p>\n</template>\n```",
-      "solution": "정답 근거: `onMounted` 같은 훅은 `setup`이 동기적으로 실행되는 동안 호출해야 현재 컴포넌트에 연결된다. 풀이: `await Promise.resolve()` 뒤에서는 활성 컴포넌트가 없어 `onMounted is called when there is no active component instance` 경고가 나오고 `ready`는 출력되지 않는다. `await` 앞으로 훅 등록을 옮기면 `ready`가 출력된다.",
+      "stem": "다음 컴포넌트에서 버튼을 한 번 누른 뒤 `<p>`에 보이는 값과 개발 모드 콘솔의 내용으로 알맞은 것은?\n\n```vue\n<script setup>\nimport { reactive } from 'vue'\nlet count = reactive(0)\nfunction inc() {\n  count++\n}\n</script>\n<template>\n  <button @click=\"inc\">+</button>\n  <p>{{ count }}</p>\n</template>\n```",
+      "solution": "정답 근거: `reactive()`는 객체 타입만 반응형으로 만든다. 숫자 같은 원시 값을 넘기면 값을 그대로 돌려주고 `value cannot be made reactive` 경고를 낸다. 풀이: `count`는 그냥 숫자 `0`이라 `count++`로 값이 바뀌어도 화면을 갱신할 방법이 없어 `<p>`는 `0`으로 남는다. 고치려면 `const count = ref(0)`로 만들고 `count.value++`로 바꾼다. 실행하면 원본은 `0`과 경고이고 고친 코드는 `1`이다. 흔한 실수: `reactive`가 `ref`처럼 모든 값을 감싼다고 생각하는 것이다.",
       "choices": [
         {
           "id": "a",
-          "text": "`ready`가 마운트 직후 출력되며 `await`가 끝나면 훅이 등록된다"
+          "text": "`1`로 바뀐다. `reactive`가 숫자도 프록시로 감싸서 변경을 추적한다"
         },
         {
           "id": "b",
-          "text": "`ready`가 두 번 출력되며 컴포저블과 컴포넌트가 각각 훅을 등록한다"
+          "text": "`NaN`이 된다. 숫자를 감싼 반응형 객체에 `++`를 적용했기 때문이다"
         },
         {
           "id": "c",
-          "text": "`ready`는 출력되지 않으며 `await` 뒤라서 경고가 나온다"
+          "text": "`0` 그대로이고 원시 값은 반응형이 못 된다는 경고가 나온다. 원시 값은 `ref`를 쓴다"
         },
         {
           "id": "d",
-          "text": "오류가 나며 `onMounted`는 컴포저블 안에서 쓸 수 없다"
+          "text": "`TypeError`가 난다. `let`으로 선언한 변수는 반응형으로 쓸 수 없다"
         }
       ],
       "choiceExplanations": {
-        "a": "`await` 뒤에는 컴포넌트와의 연결이 끊겨 있어 훅이 등록되지 않는다. 출력되지 않는다.",
-        "b": "훅은 컴포넌트마다 등록되며 이 코드에서는 등록 자체가 실패한다. 출력은 없다.",
-        "c": "훅은 `setup`이 동기적으로 실행되는 동안에만 현재 컴포넌트에 등록된다. `await`로 기다린 뒤에는 활성 컴포넌트가 없어 `onMounted`가 등록되지 않고 경고가 난다.",
-        "d": "컴포저블 안에서 `onMounted`를 쓰는 것은 일반적인 방식이다. 문제는 호출 시점이 `await` 뒤라는 점이다."
+        "a": "프록시는 객체에만 만들 수 있다. 숫자 `0`은 프록시가 되지 않고 그대로이다.",
+        "b": "숫자는 객체로 감싸지지 않아 `count`는 그냥 `0`이다. `++`도 정상 동작하지만 화면에 반영되지 않을 뿐이다.",
+        "c": "`reactive`는 객체만 반응형으로 만들고 숫자는 그대로 돌려주며 경고한다. 그래서 `count++`는 일반 변수의 변경이라 화면이 다시 그려지지 않는다.",
+        "d": "예외는 발생하지 않는다. `let` 변수도 `<script setup>`에서 템플릿에 쓸 수 있다. 다만 반응형이 아니다."
       }
     },
     {
@@ -960,29 +962,31 @@
       }
     },
     {
-      "title": "Vite 개발 서버를 실행하는 스크립트 이름",
+      "title": "빈 HTML에 JavaScript로 화면을 그리는 렌더링 방식",
       "topics": [
         "foundation"
       ],
       "tags": [
-        "spa-vite"
+        "spa-csr"
       ],
       "group": "foundation",
       "type": "short",
-      "revision": 1,
+      "revision": 2,
       "sourceRefs": [
-        "VUE-L01 SPA와 Vite p.41-42",
-        "https://vite.dev/guide/"
+        "VUE-L01 SPA와 Vite p.38",
+        "https://vuejs.org/guide/extras/ways-of-using-vue.html"
       ],
       "difficulty": 1,
-      "verification": "review",
+      "verification": "run",
       "acceptedAnswers": [
-        "dev"
+        "CSR",
+        "클라이언트 사이드 렌더링",
+        "클라이언트사이드렌더링"
       ],
       "normalization": "caseFold",
       "id": "vue-03-q22",
-      "stem": "Vite로 만든 Vue 프로젝트에서 로컬 개발 서버를 실행하는 명령은 `npm run ___`이다. `package.json`의 `scripts`에 등록된 이 스크립트의 이름을 쓰시오.",
-      "solution": "정답: dev. 허용 표기: 대소문자는 구분하지 않는다. 근거: Vite의 Vue 프로젝트 템플릿은 `scripts`에 `dev`(개발 서버), `build`(배포 파일 생성), `preview`(빌드 결과 미리보기)를 둔다. 비교: `npm run build`는 서버를 띄우지 않고 `dist` 폴더를 만든다.",
+      "stem": "Vue 앱을 배포하면 서버는 `<div id=\"app\"></div>`만 든 HTML과 JavaScript 파일을 보내고 브라우저가 JavaScript를 실행해 이 요소 안에 화면을 만든다. 이렇게 브라우저에서 화면을 그리는 방식을 가리키는 영문 약어(세 글자)를 쓰시오.",
+      "solution": "정답: CSR. 허용 표기: `클라이언트 사이드 렌더링`도 정답이며 영문은 대소문자를 구분하지 않는다. 근거: CSR(Client-Side Rendering)은 브라우저가 JavaScript로 화면을 만드는 방식이다. 처음 받은 HTML은 비어 있고 `mount` 뒤에 `#app` 안이 채워진다. 실행하면 `mount` 전에는 빈 요소이고 뒤에는 `<h1>`이 들어 있다. 비교: 서버가 완성된 HTML을 보내는 방식은 SSR이다. SPA는 이 방식으로 화면 전환까지 브라우저에서 처리한다.",
       "choices": [],
       "choiceExplanations": {}
     },
@@ -1145,28 +1149,30 @@
       "choiceExplanations": {}
     },
     {
-      "title": "공통 설정을 가진 axios 인스턴스를 만드는 메서드",
+      "title": "원시 값을 담는 반응형 API",
       "topics": [
-        "async"
+        "compare"
       ],
       "tags": [
-        "axios-request"
+        "ref-vs-reactive"
       ],
-      "group": "async",
+      "group": "compare",
       "type": "short",
-      "revision": 1,
+      "revision": 2,
       "sourceRefs": [
-        "VUE-L07 Axios 요청 p.8-11"
+        "VUE-L01 반응성과 ref p.22-23",
+        "https://vuejs.org/guide/essentials/reactivity-fundamentals.html#ref"
       ],
       "difficulty": 1,
       "verification": "run",
       "acceptedAnswers": [
-        "create"
+        "ref",
+        "ref()"
       ],
-      "normalization": "caseFold",
+      "normalization": "trim",
       "id": "vue-03-q29",
-      "stem": "`const api = axios.___({ baseURL: '/api' })`처럼 기본 주소 같은 공통 설정을 가진 별도의 axios 인스턴스를 만드는 메서드의 이름을 쓰시오.",
-      "solution": "정답: create. 허용 표기: 대소문자는 구분하지 않는다. 근거: `axios.create(config)`는 `baseURL`과 `headers` 같은 공통 설정을 가진 새 인스턴스를 만들어 이후 요청마다 설정을 반복하지 않게 한다. 실행하면 만든 인스턴스의 기본 `baseURL`이 `/api`이다.",
+      "stem": "`const count = ___(0)`처럼 숫자 같은 원시 값도 담을 수 있고 스크립트에서 `.value`로 읽고 쓰는 반응형 API의 이름을 쓰시오.",
+      "solution": "정답: ref. 허용 표기: `ref()`도 정답이며 대소문자는 구분한다. 근거: `ref(값)`는 `.value`를 가진 객체를 돌려주고 원시 값과 객체를 모두 담는다. 템플릿에서는 최상위 `ref`가 자동으로 풀려 `.value`를 쓰지 않는다. 비교: `reactive()`는 객체만 반응형으로 만든다. 실행하면 `ref(0)`의 `.value`는 `0`이고 `isRef`는 참이다.",
       "choices": [],
       "choiceExplanations": {}
     },
@@ -1469,5 +1475,5 @@
       "d"
     ]
   },
-  "contentVersion": "96e71aed83ea4dfa"
+  "contentVersion": "1aef27065b74727b"
 }
