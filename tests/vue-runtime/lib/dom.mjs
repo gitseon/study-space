@@ -6,6 +6,11 @@ if (!globalThis.__vueRuntimeDom) {
   for (const key of ["window", "document", "HTMLElement", "Node", "Element", "Event", "MouseEvent", "KeyboardEvent", "InputEvent", "SVGElement", "MutationObserver", "history", "location"]) {
     Object.defineProperty(globalThis, key, { value: key === "window" ? window : window[key], configurable: true, writable: true });
   }
+  for (const key of Object.getOwnPropertyNames(window)) {
+    if (/^[A-Z]/.test(key) && typeof window[key] === "function" && !(key in globalThis)) {
+      Object.defineProperty(globalThis, key, { value: window[key], configurable: true, writable: true });
+    }
+  }
   Object.defineProperty(globalThis, "navigator", { value: window.navigator, configurable: true, writable: true });
   Object.defineProperty(globalThis, "__vueRuntimeDom", { value: window });
 }
