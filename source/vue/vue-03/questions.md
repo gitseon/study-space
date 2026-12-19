@@ -313,7 +313,9 @@ function reset() {
 }
 </script>
 <template>
-  <button @click="reset">초기화</button>
+  <button @click="reset">
+    초기화
+  </button>
   <p>{{ state.n }}</p>
 </template>
 ```
@@ -1441,6 +1443,8 @@ const memo = ref('')
 </script>
 <template>
   <textarea v-model="memo" />
-  <RouterLink to="/">목록</RouterLink>
+  <RouterLink to="/">
+    목록
+  </RouterLink>
 </template>
 ```
