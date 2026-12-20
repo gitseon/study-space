@@ -109,3 +109,11 @@ test('the Vue cheat sheet fits a 360px screen and its section link reaches the h
   await page.goto('pages/concepts.html?note=vue-cheatsheet&section=' + encodeURIComponent(section));
   await expect(page.locator('.note h2', {hasText: section})).toBeInViewport();
 });
+
+test('the Vue cheat sheet tables fit a 360px screen without sideways scrolling', async ({page}) => {
+  await page.setViewportSize({width: 360, height: 780});
+  await page.goto('pages/concepts.html?note=vue-cheatsheet');
+  await expect(page.locator('.note h2').first()).toBeVisible();
+  const clipped = await page.locator('.note-table').evaluateAll((list) => list.filter((el) => el.scrollWidth > el.clientWidth + 1).length);
+  expect(clipped).toBe(0);
+});
